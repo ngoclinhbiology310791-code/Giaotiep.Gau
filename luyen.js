@@ -8,6 +8,13 @@
    Máy không nghe rõ thì đổ cho máy. Sao chỉ cộng. Không màn hình thua.
    ============================================================ */
 (function(){
+/* Hình gấu hỏng hay tải thiếu không được kéo sập cả lớp luyện: trước đây
+   gauTrang() chạy ngay lúc khởi động, trước mọi nút bấm, nên một file gau.js
+   chưa về kịp (mạng chậm, GitHub Pages đang dựng) là thẻ Buổi luyện, Bốn
+   chặng và Cứu nguy hiện ra mà bấm không đi đâu. Thiếu gấu thì dùng 🐻‍❄️. */
+if (typeof window.gauTrang !== "function") window.gauTrang = function(pose, size){
+  return '<span style="font-size:' + Math.round((size || 90) * .8) + 'px;line-height:1">🐻‍❄️</span>';
+};
 var C = state.conf = (state.conf && typeof state.conf==="object" && !Array.isArray(state.conf)) ? state.conf : {};
 /* Chuẩn hóa theo kiểu chứ không chỉ "có hay chưa": dữ liệu cũ có thể thiếu
    conf hẳn, thiếu từng trường con (gates chưa có checkRetry thì cộng lên sẽ
