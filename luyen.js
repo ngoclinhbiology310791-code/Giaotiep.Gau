@@ -53,9 +53,9 @@ wrap.insertAdjacentHTML("beforeend",`
 <section class="screen" id="scr-luyen"><div class="topbar"><button class="icon-btn" id="lv-back">⬅️</button>
 <h2 class="ttl" id="lv-title">Buổi luyện</h2><span class="star-pill" id="lv-prog"></span></div>
 <div id="lv-body"></div></section>
-<section class="screen" id="scr-parent"><div class="topbar"><button class="icon-btn" data-back2="home">⬅️</button>
-<h2 class="ttl">👨‍👩‍👧 Khu phụ huynh</h2></div><div id="parent-body"></div></section>`);
-["map","luyen","parent"].forEach(function(s){ if(SCREENS.indexOf(s)<0) SCREENS.push(s); });
+<section class="screen" id="scr-settings"><div class="topbar"><button class="icon-btn" data-back2="home">⬅️</button>
+<h2 class="ttl">⚙️ Cài đặt</h2></div><div id="settings-body"></div></section>`);
+["map","luyen","settings"].forEach(function(s){ if(SCREENS.indexOf(s)<0) SCREENS.push(s); });
 document.querySelectorAll("[data-back2]").forEach(function(b){ b.addEventListener("click",function(){ show(b.getAttribute("data-back2")); }); });
 
 /* ---------- trang chủ: buổi luyện lên đầu ---------- */
@@ -74,15 +74,23 @@ home.insertAdjacentHTML("afterbegin",`
 <span class="md">24 nhiệm vụ · thử thách cuối chặng</span></span></button>
 <button class="mode-card" id="card-rescue"><span class="memo">🆘</span><span><span class="mt">Câu cứu nguy</span>
 <span class="md">8 câu, không bao giờ bị bí</span></span></button>`);
-document.getElementById("btn-home-settings").insertAdjacentHTML("beforebegin",
- '<button class="icon-btn" id="card-parent" title="Khu phụ huynh" aria-label="Khu phụ huynh">👨‍👩‍👧</button>');
+/* Không nút phụ huynh hay bánh răng nào trên trang chính: màn cài đặt gọn
+   (kiểm tra máy, chuyển tiến độ, xóa tiến độ) chỉ mở khi người lớn chạm
+   giữ lâu vào dòng "Chào Gấu!" ở đầu trang. */
+(function(){
+  var el=$("home-hello"), timer=null;
+  function stop(){ if(timer){ clearTimeout(timer); timer=null; } }
+  el.addEventListener("pointerdown",function(){ stop();
+    timer=setTimeout(function(){ timer=null; sfx("pop"); renderSettings(); show("settings"); },1200); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ el.addEventListener(ev,stop); });
+  el.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+})();
 document.getElementById("hero-bear").innerHTML=gauTrang("hello",74);
-var hero=document.querySelector(".bear-hero"); if(hero) hero.innerHTML=gauTrang("hello",190);
 ["bear-face","bear-face2","mc-bear-face","mc-bear-face2"].forEach(function(id){ var e=$(id); if(e){ e.innerHTML=gauTrang("listen",92); e.classList.add("gau-face"); }});
 function refreshSessionCard(){
   var t=$("session-title"), s=$("session-sub"); if(!t) return;
   var due=dueItems().length;
-  if(C.resume){ t.textContent="▶️ Tiếp buổi luyện đang dở"; s.textContent="Gấu giữ đúng chỗ con dừng. Mở ra là có một câu dễ để lấy đà."; }
+  if(C.resume){ t.textContent="▶️ Tiếp buổi luyện đang dở"; s.textContent="Mình giữ đúng chỗ Gấu dừng hôm trước. Mở ra là có một câu dễ để hai đứa mình lấy đà."; }
   else { t.textContent="💪 Buổi luyện hôm nay";
     s.textContent=(due?due+" câu cũ quay lại · ":"")+"2 cuộc trò chuyện · phản xạ có đồng hồ"; }
 }
@@ -102,7 +110,7 @@ function renderMap(){
     var ch=C.challenges[st.n];
     h+='<button class="btn '+(done>=6?"btn-orange":"btn-ghost")+' lv-chal" data-chal="'+st.n+'" '+(done>=6?"":"disabled")+'>🏆 Thử thách cuối chặng '+st.n+(ch?" · đã qua "+ch+" lần ✅":done>=6?" · không gợi ý, có bất ngờ":" · chơi đủ 6 nhiệm vụ là mở")+'</button></div>';
   });
-  h+='<div class="card"><b>🏅 Cột mốc của con</b><div id="milestones">'+(C.milestones.length?C.milestones.slice().reverse().map(function(m){return '<div class="lv-mile">'+m.emo+' '+esc(m.t)+' <span class="parent-note">'+m.d+'</span></div>'}).join(""):'<p class="parent-note">Chơi nhiệm vụ đầu tiên là có cột mốc ngay.</p>')+'</div></div>';
+  h+='<div class="card"><b>🏅 Cột mốc của Gấu</b><div id="milestones">'+(C.milestones.length?C.milestones.slice().reverse().map(function(m){return '<div class="lv-mile">'+m.emo+' '+esc(String(m.t).replace(/^Con /,"Gấu "))+' <span class="parent-note">'+m.d+'</span></div>'}).join(""):'<p class="parent-note">Gấu chơi nhiệm vụ đầu tiên là mình ghi cột mốc ngay.</p>')+'</div></div>';
   $("map-body").innerHTML=h;
   $("map-body").querySelectorAll("[data-mission]").forEach(function(b){ b.addEventListener("click",function(){ startMission(+b.getAttribute("data-mission"),{}); }); });
   $("map-body").querySelectorAll("[data-chal]").forEach(function(b){ b.addEventListener("click",function(){
@@ -149,9 +157,10 @@ function renderStep(){
   var l=LV.m[6][step.li];
   var en=fill(l[1],LV.slots), vi=l[2];
   if(l[0]===0){
-    $("lv-body").innerHTML=bearRow("hello",LV.m[3],en,LV.hint>=2?vi:"",LV.m[1])
-      +'<div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-ok">Con hiểu rồi ➡️</button>'
-      +'<button class="btn btn-ghost" id="lv-rescue">🆘 Con chưa hiểu</button></div><div id="lv-extra"></div>';
+    $("lv-body").innerHTML=(LV.idx===0?'<div class="lv-prev">🐻‍❄️ Gấu ơi, nhiệm vụ “'+esc(LV.m[2])+'” đây! Mình đi cùng bạn, bạn cứ mở lời nhé — bí thì mình đưa câu cứu nguy ngay.</div>':"")
+      +bearRow("hello",LV.m[3],en,LV.hint>=2?vi:"",LV.m[1])
+      +'<div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-ok">Gấu hiểu rồi ➡️</button>'
+      +'<button class="btn btn-ghost" id="lv-rescue">🆘 Gấu chưa hiểu</button></div><div id="lv-extra"></div>';
     speakEN(en);
     $("lv-again").addEventListener("click",function(){ speakEN(en); });
     $("lv-ok").addEventListener("click",function(){ LV.idx++; renderStep(); });
@@ -165,15 +174,15 @@ function hintText(en,vi){
   if(LV.hint>=3) return '<div class="lv-target" id="lv-target">'+esc(en)+'</div><div class="lv-vi">'+esc(vi)+'</div>';
   if(LV.hint===2) return '<div class="lv-target" id="lv-target">'+esc(en.split(" ").slice(0,3).join(" "))+' …</div><div class="lv-vi">'+esc(vi)+'</div>';
   if(LV.hint===1) return '<div class="lv-target" id="lv-target">'+LV.m[1]+'</div><div class="lv-vi">'+esc(vi)+'</div>';
-  return '<div class="lv-target" id="lv-target">🎯 Con tự nói nhé!</div><div class="lv-vi">Nói sao cho người kia hiểu là được. Không cần giống sách.</div>';
+  return '<div class="lv-target" id="lv-target">🎯 Gấu tự nói nhé!</div><div class="lv-vi">Nói sao cho người kia hiểu là được. Không cần giống sách.</div>';
 }
 function renderSpeak(o){
   LV.current=o;
   $("lv-body").innerHTML=
-    (o.prev?'<div class="lv-prev">🐻‍❄️ '+esc(o.who||"Gấu")+': “'+esc(o.prev)+'” <button class="replay" id="lv-prev-play">🔊</button></div>':"")
+    (o.prev?'<div class="lv-prev">🐻‍❄️ '+esc(o.who||"Gấu Trắng")+': “'+esc(o.prev)+'” <button class="replay" id="lv-prev-play">🔊</button></div>':"")
    +'<div class="card lv-speak"><div class="lv-speak-h"><div>'+gauTrang("listen",86)+'</div><div style="flex:1">'
-   +'<div class="lv-who">🗣️ Đến lượt con — cổng nói</div>'+hintText(o.en,o.vi)+'</div></div>'
-   +'<div class="lv-actions"><button class="btn btn-green btn-big" id="lv-mic">🎤 Con nói</button>'
+   +'<div class="lv-who">🗣️ Đến lượt Gấu — cổng nói</div>'+hintText(o.en,o.vi)+'</div></div>'
+   +'<div class="lv-actions"><button class="btn btn-green btn-big" id="lv-mic">🎤 Gấu nói</button>'
    +'<button class="btn btn-blue" id="lv-model">🔊 Mẫu</button>'
    +(LV.hint<3?'<button class="btn btn-ghost" id="lv-hint">💡 Gợi ý thêm</button>':"")
    +'<button class="btn btn-ghost" id="lv-rescue2">🆘 Cứu nguy</button></div>'
@@ -181,7 +190,7 @@ function renderSpeak(o){
    +'<div class="lv-rec"><div class="lv-rec-t">🎙️ Hoặc ghi âm: nói, nghe lại mình, rồi tự đối chiếu với mẫu</div>'
    +'<div class="lv-actions"><button class="btn btn-pink" id="lv-rec-start">⏺️ Ghi âm</button>'
    +'<button class="btn btn-yellow hidden" id="lv-rec-stop">⏹️ Dừng</button>'
-   +'<button class="btn btn-blue hidden" id="lv-rec-play">▶️ Nghe giọng con</button>'
+   +'<button class="btn btn-blue hidden" id="lv-rec-play">▶️ Nghe giọng Gấu</button>'
    +'<span id="lv-rec-time"></span></div><div id="lv-rec-note" class="parent-note"></div><div id="lv-self"></div></div>'
    +'<div id="lv-extra"></div></div>';
   if(o.prev) $("lv-prev-play").addEventListener("click",function(){ speakEN(o.prev); });
@@ -190,17 +199,17 @@ function renderSpeak(o){
     $("lv-target").outerHTML=hintText(o.en,o.vi); hb.remove(); speakEN(o.en); });
   $("lv-rescue2").addEventListener("click",function(){ showRescue($("lv-extra")); });
   $("lv-mic").addEventListener("click",function(){
-    var b=$("lv-mic"); b.textContent="🎧 Gấu đang nghe…"; b.disabled=true;
+    var b=$("lv-mic"); b.textContent="🎧 Mình đang nghe…"; b.disabled=true;
     listen(o.en,$("lv-heard"),function(said,score){
-      b.textContent="🎤 Con nói"; b.disabled=false;
+      b.textContent="🎤 Gấu nói"; b.disabled=false;
       if(said===null){ $("lv-fb").className="feedback try";
-        $("lv-fb").textContent=score<0?"🎙️ Máy này không có tai nhận dạng, nên mình ghi âm ở dưới nhé. Ghi xong nghe lại là qua cổng đầy đủ."
-          :"🐻‍❄️ Tai Gấu hôm nay hơi ù thôi, không phải lỗi của con. Nói lại gần hơn, hoặc ghi âm nhé.";
+        $("lv-fb").textContent=score<0?"🎙️ Máy này không có tai nhận dạng, nên hai đứa mình ghi âm ở dưới nhé. Ghi xong nghe lại là qua cổng đầy đủ."
+          :"🐻‍❄️ Tai mình hôm nay hơi ù thôi, không phải lỗi của Gấu. Bạn nói lại gần hơn, hoặc ghi âm nhé.";
         return; }
       LV.attempts++;
       if(score<0.3 && LV.attempts<2){ LV.fails++; noteStuck(o.en,o.vi,"vấp");
         $("lv-fb").className="feedback try";
-        $("lv-fb").innerHTML="🐻‍❄️ “Thank you for telling me!” Con dám nói là giỏi nhất. Mình làm phần dễ trước: chỉ nói <b>“"+esc(o.en.split(/[!?.,]/)[0])+"”</b> thôi.";
+        $("lv-fb").innerHTML="🐻‍❄️ “Thank you for telling me!” Gấu dám nói là giỏi nhất rồi. Hai đứa mình làm phần dễ trước: chỉ nói <b>“"+esc(o.en.split(/[!?.,]/)[0])+"”</b> thôi.";
         speakEN(o.en); maybeFatigue(); return; }
       C.gates.mic++; passSpeak(score,"mic",said);
     });
@@ -209,15 +218,18 @@ function renderSpeak(o){
 }
 function passSpeak(score,how,said){
   LV.turns++; LV.fails=0; noteTurn("mission",how==="mic"?score:null); persist();
+  /* Qua cổng là Gấu Trắng giơ nắm tay cổ vũ bạn mình, đúng khung cũ 86px
+     nên thẻ không nhúc nhích chút nào. */
+  var bear=document.querySelector(".lv-speak-h > div"); if(bear) bear.innerHTML=gauTrang("cheer",86);
   var fb=$("lv-fb");
   if(fb){ fb.className="feedback good";
-    fb.textContent=how==="rec"?"🐻‍❄️ “I heard you!” Con tự nghe lại mình và thấy ổn — thế là qua cổng thật. ⭐"
-      :how==="parent"?"🐻‍❄️ Bố mẹ xác nhận rồi. Con nói thật, Gấu tin! ⭐"
-      :(score>=0.6?"🐻‍❄️ “Oh, I love that!” Gấu hiểu con ngay! ⭐":"🐻‍❄️ “Yes! I understand you!” Ý của con tới nơi rồi. ⭐"); }
+    fb.textContent=how==="rec"?"🐻‍❄️ “I heard you!” Gấu tự nghe lại mình và thấy ổn — thế là qua cổng thật, bạn giỏi lắm. ⭐"
+      :how==="parent"?"🐻‍❄️ Bố mẹ xác nhận rồi. Gấu nói thật, mình tin bạn! ⭐"
+      :(score>=0.6?"🐻‍❄️ “Oh, I love that!” Mình hiểu Gấu ngay! ⭐":"🐻‍❄️ “Yes! I understand you!” Ý của Gấu tới nơi rồi. ⭐"); }
   sfx("good"); state.stars+=1; save(); refreshStars();
   var extra=$("lv-extra");
   extra.innerHTML='<div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-next">Tiếp ➡️</button>'
-    +(score!==null&&score<0.6?'<button class="btn btn-ghost" id="lv-model2">🔊 Nghe cách Gấu nói</button>':"")+'</div>';
+    +(score!==null&&score<0.6?'<button class="btn btn-ghost" id="lv-model2">🔊 Nghe cách mình nói</button>':"")+'</div>';
   var m2=$("lv-model2"); if(m2) m2.addEventListener("click",function(){ speakEN(LV.current.en); });
   $("lv-next").addEventListener("click",function(){ LV.idx++; saveResume(); renderStep(); });
   $("lv-next").focus();
@@ -227,7 +239,7 @@ function setupLvRecorder(o){
   $("lv-rec-start").addEventListener("click",function(){
     stopSpeaking();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
-      $("lv-rec-note").innerHTML='Máy này không mở được micro nào cả. Con vẫn nói to thành tiếng, rồi bố mẹ xác nhận giúp nhé. <button class="btn btn-ghost lv-small" id="lv-parent-ok">👨‍👩‍👧 Bố mẹ xác nhận</button>';
+      $("lv-rec-note").innerHTML='Máy này không mở được micro nào cả. Gấu vẫn nói to thành tiếng nhé, rồi bố mẹ xác nhận giúp hai đứa mình. <button class="btn btn-ghost lv-small" id="lv-parent-ok">👨‍👩‍👧 Bố mẹ xác nhận</button>';
       $("lv-parent-ok").addEventListener("click",parentConfirm); return; }
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
       stream=st; chunks=[];
@@ -237,13 +249,13 @@ function setupLvRecorder(o){
         blob=new Blob(chunks,{type:(mr&&mr.mimeType)||"audio/webm"}); url=URL.createObjectURL(blob);
         $("lv-rec-stop").classList.add("hidden"); $("lv-rec-start").classList.remove("hidden");
         $("lv-rec-play").classList.remove("hidden");
-        $("lv-rec-note").textContent="Ghi xong! Bấm ▶️ nghe giọng của chính con đã nhé."; };
+        $("lv-rec-note").textContent="Ghi xong! Bấm ▶️ nghe giọng của chính Gấu đã nhé."; };
       mr.start(200); t0=Date.now();
       $("lv-rec-start").classList.add("hidden"); $("lv-rec-stop").classList.remove("hidden");
-      $("lv-rec-note").textContent="🔴 Đang ghi… con nói đi nào!";
+      $("lv-rec-note").textContent="🔴 Đang ghi… Gấu nói đi nào, mình nghe đây!";
       timer=setInterval(function(){ var el=(Date.now()-t0)/1000; var e=$("lv-rec-time"); if(e) e.textContent=el.toFixed(0)+"s";
         if(el>=20 && mr && mr.state!=="inactive") mr.stop(); },250);
-    }).catch(function(){ $("lv-rec-note").innerHTML='Micro chưa được cho phép. Bố mẹ bấm Cho phép, hoặc xác nhận giúp con. <button class="btn btn-ghost lv-small" id="lv-parent-ok">👨‍👩‍👧 Bố mẹ xác nhận</button>';
+    }).catch(function(){ $("lv-rec-note").innerHTML='Micro chưa được cho phép. Bố mẹ bấm Cho phép, hoặc xác nhận giúp Gấu. <button class="btn btn-ghost lv-small" id="lv-parent-ok">👨‍👩‍👧 Bố mẹ xác nhận</button>';
       var b=$("lv-parent-ok"); if(b) b.addEventListener("click",parentConfirm); });
   });
   $("lv-rec-stop").addEventListener("click",function(){ if(mr&&mr.state!=="inactive") mr.stop(); });
@@ -254,21 +266,20 @@ function setupLvRecorder(o){
   });
 }
 function showSelfCheck(blob,o){
-  $("lv-self").innerHTML='<div class="lv-selfq">Con nghe mình có giống mẫu không?</div><div class="lv-actions">'
-   +'<button class="btn btn-green" id="lv-self-yes">✅ Giống rồi, con qua!</button>'
-   +'<button class="btn btn-ghost" id="lv-self-no">🔁 Chưa, con ghi lại</button>'
+  $("lv-self").innerHTML='<div class="lv-selfq">Gấu nghe mình có giống mẫu không?</div><div class="lv-actions">'
+   +'<button class="btn btn-green" id="lv-self-yes">✅ Giống rồi, Gấu qua!</button>'
+   +'<button class="btn btn-ghost" id="lv-self-no">🔁 Chưa, Gấu ghi lại</button>'
    +'<button class="btn btn-blue" id="lv-self-model">🔊 Nghe mẫu để so</button></div>';
   $("lv-self-model").addEventListener("click",function(){ speakEN(o.en); });
-  $("lv-self-no").addEventListener("click",function(){ $("lv-self").innerHTML=""; $("lv-rec-note").textContent="Tốt lắm, tự thấy chưa giống là tai con đang giỏi lên. Ghi lại nào!"; });
+  $("lv-self-no").addEventListener("click",function(){ $("lv-self").innerHTML=""; $("lv-rec-note").textContent="Tốt lắm, tự thấy chưa giống là tai Gấu đang giỏi lên đấy. Ghi lại nào, mình chờ!"; });
   $("lv-self-yes").addEventListener("click",function(){
     C.gates.rec++;
-    if(blob && window.idbAdd) idbAdd({t:Date.now(),label:(LV.challenge?"🏆 Thử thách: ":"")+LV.m[2]+" · “"+o.en+"”",blob:blob,type:blob.type}).catch(function(){});
     passSpeak(null,"rec");
   });
 }
 function parentConfirm(){
   var a=3+Math.floor(Math.random()*7), b=4+Math.floor(Math.random()*8);
-  var ans=prompt("Bố mẹ ơi: con đã nói to thành tiếng chưa? Nếu rồi, giải giúp Gấu: "+a+" + "+b+" = ?");
+  var ans=prompt("Bố mẹ ơi: bé đã nói to thành tiếng chưa? Nếu rồi, giải giúp Gấu Trắng: "+a+" + "+b+" = ?");
   if(ans!==null && +ans===a+b){ C.gates.parent++; passSpeak(null,"parent"); }
   else if(ans!==null) $("lv-rec-note").textContent="Chưa đúng phép tính. Bố mẹ thử lại nhé.";
 }
@@ -276,7 +287,7 @@ function renderCheck(step){
   var c=step.c, correct=LV.slots[c.s];
   var opts=shuffle(LV.m[5][c.s].slice());
   var src=LV.m[6][c.a]; var srcEn=fill(src[1],LV.slots);
-  $("lv-body").innerHTML='<div class="card lv-check"><div class="lv-who">👂 Cổng hiểu — con vừa nghe gì?</div>'
+  $("lv-body").innerHTML='<div class="card lv-check"><div class="lv-who">👂 Cổng hiểu — Gấu vừa nghe gì?</div>'
    +'<div class="lv-en">'+esc(c.q)+'</div><div class="lv-vi">'+esc(c.vi)+'</div>'
    +'<div class="lv-actions"><button class="btn btn-blue" id="lv-check-play">🔊 Nghe lại câu vừa rồi</button></div>'
    +'<div class="lv-opts">'+opts.map(function(o){return '<button class="lv-opt" data-v="'+esc(o[0])+'"><span class="lv-emo">'+o[1]+'</span><span>'+esc(o[0])+'</span></button>'}).join("")+'</div>'
@@ -285,7 +296,7 @@ function renderCheck(step){
   $("lv-check-play").addEventListener("click",function(){ speakEN(srcEn); });
   $("lv-body").querySelectorAll(".lv-opt").forEach(function(b){ b.addEventListener("click",function(){
     if(b.getAttribute("data-v")===correct[0]){ b.classList.add("right"); C.gates.check++; LV.checks++; LV.fails=0; sfx("ting"); state.stars+=1; save(); refreshStars(); persist();
-      $("lv-fb").className="feedback good"; $("lv-fb").textContent="⭐ Đúng rồi! Con nghe và hiểu thật, không phải đoán.";
+      $("lv-fb").className="feedback good"; $("lv-fb").textContent="⭐ Đúng rồi! Gấu nghe và hiểu thật, không phải đoán đâu.";
       $("lv-extra").innerHTML='<div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-next">Tiếp ➡️</button></div>';
       $("lv-next").addEventListener("click",function(){ LV.idx++; saveResume(); renderStep(); });
     } else { b.classList.add("dim"); b.disabled=true; C.gates.checkRetry++; LV.fails++; sfx("pop"); persist();
@@ -303,7 +314,7 @@ function renderSurprise(step){
   var keepHint=LV.hint; LV.hint=Math.min(keepHint,1);
   setTimeout(function(){
     var body=$("lv-body").innerHTML;
-    renderSpeak({en:s[2],vi:"Câu này không có đáp án đúng duy nhất. Nói sao cũng được, miễn là con nói! Câu cứu nguy cũng tính là thắng.",who:LV.m[3],prev:s[0],surprise:true});
+    renderSpeak({en:s[2],vi:"Câu này không có đáp án đúng duy nhất. Nói sao cũng được, miễn là Gấu nói! Câu cứu nguy cũng tính là thắng.",who:LV.m[3],prev:s[0],surprise:true});
     LV.hint=keepHint;
   },400);
 }
@@ -319,16 +330,16 @@ window.showRescue=function(el,after){
 $("card-rescue").addEventListener("click",function(){
   $("lv-title").textContent="🆘 Câu cứu nguy"; $("lv-prog").textContent="Đã dùng "+C.rescue+" lần"; LV=null;
   show("luyen");
-  $("lv-body").innerHTML=bearRow("hello","Gấu Trắng","Stuck? Use a rescue sentence. That's what brave speakers do!","Bí à? Dùng câu cứu nguy nhé. Người nói giỏi nào cũng làm thế!","🐻‍❄️")+'<div id="lv-extra"></div>'
-   +'<p class="parent-note">Chạm một câu để nghe, rồi nói lại thật to. Mỗi lần con dùng câu cứu nguy trong bài, Gấu đều ghi nhận như một kỹ năng — không bao giờ trừ gì cả.</p>';
+  $("lv-body").innerHTML=bearRow("think","Gấu Trắng","Stuck? Use a rescue sentence. That's what brave speakers do!","Bí à, Gấu? Cứ dùng câu cứu nguy nhé. Người nói giỏi nào cũng làm thế, mình cũng vậy!","🐻‍❄️")+'<div id="lv-extra"></div>'
+   +'<p class="parent-note">Chạm một câu để nghe, rồi nói lại thật to. Mỗi lần Gấu dùng câu cứu nguy trong bài, mình đều ghi nhận như một kỹ năng của bạn — không bao giờ trừ gì cả.</p>';
   $("lv-again").addEventListener("click",function(){ speakEN("Stuck? Use a rescue sentence!"); });
   showRescue($("lv-extra"));
 });
 function maybeFatigue(){
   if(LV && LV.fails>=3){
     var e=$("lv-extra"); if(!e||e.querySelector(".lv-rest")) return;
-    e.insertAdjacentHTML("beforeend",'<div class="card lv-rest">🐻‍❄️ Mình vừa làm được <b>'+LV.turns+' lượt nói</b> và <b>'+LV.checks+' cổng hiểu</b> rồi đấy. Mệt thì nghỉ ở đây cũng là thắng — Gấu giữ đúng chỗ này, buổi sau mở lại bằng một câu dễ.<div class="lv-actions"><button class="btn btn-orange" id="lv-rest-stop">🌙 Nghỉ ở đây</button><button class="btn btn-ghost" id="lv-rest-go">Con chơi tiếp được!</button></div></div>');
-    $("lv-rest-stop").addEventListener("click",function(){ saveResume(true); endSessionSummary("Con dừng đúng lúc, giỏi lắm."); });
+    e.insertAdjacentHTML("beforeend",'<div class="card lv-rest">🐻‍❄️ Mình vừa làm được <b>'+LV.turns+' lượt nói</b> và <b>'+LV.checks+' cổng hiểu</b> rồi đấy. Mệt thì hai đứa mình nghỉ ở đây cũng là thắng — mình giữ đúng chỗ này cho Gấu, buổi sau mở lại bằng một câu dễ.<div class="lv-actions"><button class="btn btn-orange" id="lv-rest-stop">🌙 Nghỉ ở đây</button><button class="btn btn-ghost" id="lv-rest-go">Gấu chơi tiếp được!</button></div></div>');
+    $("lv-rest-stop").addEventListener("click",function(){ saveResume(true); endSessionSummary("Gấu dừng đúng lúc, giỏi lắm. Mình cũng đi ngủ đây!"); });
     $("lv-rest-go").addEventListener("click",function(){ LV.fails=0; e.querySelector(".lv-rest").remove(); });
   }
 }
@@ -343,16 +354,16 @@ function finishMission(){
   else if(LV.hintsUsed<=1) ms.hint=Math.max(0,(ms.hint===undefined?3:ms.hint)-1);
   else if(LV.hintsUsed>=3) ms.hint=Math.min(3,(ms.hint||0)+0);
   ms.last=today(); C.missions[i]=ms;
-  var mile=LV.challenge?("Con đã qua thử thách cuối chặng "+LV.challenge+" không cần gợi ý"):LV.m[4];
+  var mile=LV.challenge?("Gấu đã qua thử thách cuối chặng "+LV.challenge+" không cần gợi ý"):LV.m[4];
   if(!C.milestones.some(function(x){return x.t===mile}) || LV.challenge)
     C.milestones.push({emo:LV.challenge?"🏆":LV.m[1],t:mile,d:today()});
   persist();
   var sess=LV.session, turns=LV.turns, checks=LV.checks;
   if(sess){ sess.turns+=turns; sess.checks+=checks; sess.done.push(i); }
   $("lv-body").innerHTML='<div class="card lv-done">'+gauTrang("party",170)
-   +'<h3>'+esc(mile)+'! 🎉</h3><p>Con nói <b>'+turns+' lượt</b>, qua <b>'+checks+' cổng hiểu</b>'
+   +'<h3>'+esc(mile)+'! 🎉</h3><p>Gấu nói <b>'+turns+' lượt</b>, qua <b>'+checks+' cổng hiểu</b>'
    +(LV.challenge?", không dùng gợi ý nào và xử lý cả câu bất ngờ":"")
-   +'. Lần sau chi tiết sẽ đổi khác, và gợi ý '+(ms.hint===0?"sẽ biến mất hẳn — con tự nói được rồi":"rút xuống mức "+ms.hint)+'.<br><span class="parent-note">Bản ghi của con nằm trong Album Giọng Nói, nghe lại tuần sau sẽ thấy mình khác hẳn.</span></p>'
+   +'. Lần sau chi tiết sẽ đổi khác, và gợi ý '+(ms.hint===0?"sẽ biến mất hẳn — Gấu tự nói được rồi":"rút xuống mức "+ms.hint)+'.</p>'
    +'<div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-cont">'+(sess?"Tiếp buổi luyện ➡️":"Về bản đồ 🗺️")+'</button>'
    +'<button class="btn btn-ghost" id="lv-replay">🔁 Chơi lại, chi tiết mới</button></div></div>';
   sfx("fanfare");
@@ -374,14 +385,14 @@ function startReflexRound(sess,stageN){
     clearInterval(timer);
     if(qi>=qs.length){
       if(sess){ sess.reflex=right+"/"+qs.length; }
-      $("lv-body").innerHTML='<div class="card lv-done">'+gauTrang("party",150)+'<h3>Phản xạ xong! ⚡</h3><p>Con chạm đúng <b>'+right+'/'+qs.length+'</b> câu trong '+secs+' giây mỗi câu. Hết giờ không sao cả — câu đó sẽ quay lại trong hộp ôn.</p><div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-rdone">'+(sess?"Xem tổng kết buổi 🎉":"Về trang chính")+'</button></div></div>';
+      $("lv-body").innerHTML='<div class="card lv-done">'+gauTrang("party",150)+'<h3>Phản xạ xong! ⚡</h3><p>Gấu chạm đúng <b>'+right+'/'+qs.length+'</b> câu trong '+secs+' giây mỗi câu. Hết giờ không sao cả — câu đó sẽ quay lại trong hộp ôn.</p><div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-rdone">'+(sess?"Xem tổng kết buổi 🎉":"Về trang chính")+'</button></div></div>';
       $("lv-rdone").addEventListener("click",function(){ if(sess) endSessionSummary(); else show("home"); });
       return;
     }
     var q=qs[qi], left=secs*10;
     $("lv-prog").textContent="Câu "+(qi+1)+"/"+qs.length;
     $("lv-body").innerHTML='<div class="card lv-check"><div class="lv-clock"><span id="lv-clock-n">'+secs+'</span><div class="lv-bar"><div id="lv-bar-fill"></div></div></div>'
-     +'<div class="lv-who">👂 Nghe Gấu nói rồi chạm đúng hình!</div>'
+     +'<div class="lv-who">👂 Nghe mình nói rồi chạm đúng hình, Gấu!</div>'
      +'<div class="lv-actions"><button class="btn btn-blue" id="lv-rplay">🔊 Nghe lại (đồng hồ vẫn chạy!)</button></div>'
      +'<div class="lv-opts">'+shuffle(q.opts.slice()).map(function(o){return '<button class="lv-opt" data-v="'+esc(o[0])+'"><span class="lv-emo">'+o[1]+'</span><span>'+esc(o[0])+'</span></button>'}).join("")+'</div>'
      +'<div class="feedback" id="lv-fb"></div><div id="lv-extra"></div></div>';
@@ -395,14 +406,14 @@ function startReflexRound(sess,stageN){
     function timeout(){
       noteStuck(q.say,"","hết giờ phản xạ");
       $("lv-body").querySelectorAll(".lv-opt").forEach(function(b){ b.disabled=true; if(b.getAttribute("data-v")===q.correct[0]) b.classList.add("right"); });
-      $("lv-fb").className="feedback try"; $("lv-fb").innerHTML="⏰ Hết giờ! Gấu nói là <b>“"+esc(q.say)+"”</b>. Câu này vào hộp ôn, lần sau con sẽ nhanh hơn.";
+      $("lv-fb").className="feedback try"; $("lv-fb").innerHTML="⏰ Hết giờ! Mình nói là <b>“"+esc(q.say)+"”</b>. Câu này mình cất vào hộp ôn, lần sau Gấu sẽ nhanh hơn.";
       speakEN(q.say);
       $("lv-extra").innerHTML='<div class="lv-actions"><button class="btn btn-orange" id="lv-rnext">Câu tiếp ➡️</button></div>';
       $("lv-rnext").addEventListener("click",function(){ qi++; step(); });
     }
     $("lv-body").querySelectorAll(".lv-opt").forEach(function(b){ b.addEventListener("click",function(){
       if(b.getAttribute("data-v")===q.correct[0]){ clearInterval(timer); right++; b.classList.add("right"); sfx("ting"); state.stars+=1; save(); refreshStars();
-        $("lv-fb").className="feedback good"; $("lv-fb").textContent="⭐ Nhanh thật! Tai con bắt được ngay.";
+        $("lv-fb").className="feedback good"; $("lv-fb").textContent="⭐ Nhanh thật! Tai Gấu bắt được ngay.";
         setTimeout(function(){ qi++; step(); },800);
       } else { b.classList.add("dim"); b.disabled=true; sfx("pop"); $("lv-fb").textContent="Gần rồi, nghe lại nhé — đồng hồ vẫn chạy đấy!"; }
     }); });
@@ -414,8 +425,9 @@ function startReflexRound(sess,stageN){
 function startSession(){
   if(C.resume && C.resume.i!==undefined){
     var r=C.resume; var sess=r.session||{d:today(),turns:0,checks:0,done:[],queue:[],started:Date.now()};
+    sess.started=Date.now();   /* quay lại hôm sau thì không tính cả đêm vào phút luyện */
     startMission(r.i,{session:sess,idx:Math.max(0,r.idx-1),slots:r.slots,challenge:r.challenge});
-    var e=$("lv-extra"); if(e) e.insertAdjacentHTML("afterbegin",'<p class="parent-note">🐻‍❄️ Mình quay lại đúng chỗ dở, lùi một bước cho dễ lấy đà nhé.</p>');
+    var e=$("lv-extra"); if(e) e.insertAdjacentHTML("afterbegin",'<p class="parent-note">🐻‍❄️ Gấu quay lại rồi! Mình giữ đúng chỗ dở đây, lùi một bước cho bạn dễ lấy đà nhé.</p>');
     return;
   }
   var due=dueItems().slice(0,3);
@@ -433,7 +445,7 @@ function runReview(items,sess){
   var it=items[0];
   LV={kind:"review",m:[1,"🔁","Ôn lại","","",{},[],[]],hint:3,idx:0,steps:[1],turns:0,checks:0,fails:0,session:sess,stage:STAGES[0]};
   $("lv-title").textContent="🔁 Câu cũ quay lại"; $("lv-prog").textContent=items.length+" câu"; show("luyen");
-  renderSpeak({en:it.en,vi:(it.vi||"")+" · Câu này con từng vấp, hôm nay mình thắng nó nhé.",who:"Gấu Trắng",prev:"Remember this one? You can do it now!"});
+  renderSpeak({en:it.en,vi:(it.vi||"")+" · Câu này Gấu từng vấp, hôm nay hai đứa mình thắng nó nhé.",who:"Gấu Trắng",prev:"Remember this one? You can do it now!"});
   var oldPass=passSpeak;
   // ghi đè nút Tiếp sau khi qua cổng
   var obs=setInterval(function(){ var n=$("lv-next"); if(n&&!n.__rev){ n.__rev=1; clearInterval(obs);
@@ -449,49 +461,60 @@ function nextInSession(sess){
 }
 function endSessionSummary(note){
   var sess=LV&&LV.session;
-  C.resume=null;
-  if(sess){ sess.minutes=Math.max(1,Math.round((Date.now()-sess.started)/60000)); C.sessions.push(sess); }
+  if(sess) sess.minutes=Math.max(1,Math.round((Date.now()-sess.started)/60000));
+  /* Nghỉ vì mệt không phải buổi xong. Bản trước xóa chỗ dở ở ngay đây, đúng
+     sau khi thẻ nghỉ hứa "mình giữ đúng chỗ này cho Gấu", nên bé quay lại là
+     mất chỗ; buổi dở cũng bị ghi thành buổi hoàn thành. Chỉ buổi trọn vẹn
+     mới dọn chỗ dở và vào sổ. */
+  if(!note){ C.resume=null; if(sess) C.sessions.push(sess); }
   persist(); refreshSessionCard();
   $("lv-title").textContent="🎉 Buổi luyện xong"; show("luyen");
   var rm=REAL_MISSIONS[Math.floor(Math.random()*REAL_MISSIONS.length)];
-  $("lv-body").innerHTML='<div class="card lv-done">'+gauTrang("party",180)+'<h3>'+(note||"Con vừa tập như một vận động viên!")+'</h3>'
-   +(sess?'<p>Hôm nay con nói <b>'+sess.turns+' lượt</b>, qua <b>'+sess.checks+' cổng hiểu</b>'+(sess.reviewed?", thắng lại <b>"+sess.reviewed+" câu cũ</b>":"")+(sess.reflex?", phản xạ <b>"+sess.reflex+"</b>":"")+' trong khoảng '+sess.minutes+' phút.</p>':"")
-   +'<div class="card lv-real"><b>'+rm[0]+' Nhiệm vụ đời thật (2 phút)</b><p>'+esc(rm[1])+'<br><span class="lv-en">“'+esc(rm[2])+'”</span></p><p class="parent-note">Bố mẹ nhắc nhẹ đúng câu này thôi, còn lại để con tự nói. Làm được thì ghi vào khu phụ huynh — đó là cột mốc lớn nhất trong app.</p></div>'
+  /* note chỉ có khi Gấu chọn "Nghỉ ở đây" vì mệt: lúc đó Gấu Trắng ôm bụng
+     ngủ cùng bạn, không ăn mừng ồn ào. Buổi trọn vẹn thì vẫn party. */
+  $("lv-body").innerHTML='<div class="card lv-done">'+gauTrang(note?"sleep":"party",180)+'<h3>'+(note||"Gấu vừa tập như một vận động viên!")+'</h3>'
+   +(sess?'<p>Hôm nay Gấu nói <b>'+sess.turns+' lượt</b>, qua <b>'+sess.checks+' cổng hiểu</b>'+(sess.reviewed?", thắng lại <b>"+sess.reviewed+" câu cũ</b>":"")+(sess.reflex?", phản xạ <b>"+sess.reflex+"</b>":"")+' trong khoảng '+sess.minutes+' phút.</p>':"")
+   +'<div class="card lv-real"><b>'+rm[0]+' Nhiệm vụ đời thật của Gấu (2 phút)</b><p>🐻‍❄️ Gấu ơi, mình giao cho bạn một nhiệm vụ ngoài đời thật đây: '+esc(rm[1])+'. Câu của bạn là:<br><span class="lv-en">“'+esc(rm[2])+'”</span></p><p class="parent-note">Bố mẹ nhắc nhẹ đúng câu này thôi, còn lại để Gấu tự nói nhé. Mình không đi theo được, nhưng mình tin bạn làm được.</p>'
+   +'<div class="lv-actions"><input id="real-input" class="name-input" placeholder="Gấu đã nói thật ngoài đời rồi? Kể mình nghe nào" style="flex:1;min-width:220px;font-size:1rem;text-align:left">'
+   +'<button class="btn btn-green" id="real-add">🏅 Kể cho Gấu Trắng</button></div><div id="real-msg" class="feedback"></div></div>'
    +'<div class="lv-actions"><button class="btn btn-orange btn-big" id="lv-home">🏠 Về trang chính</button></div></div>';
   sfx("fanfare");
   $("lv-home").addEventListener("click",function(){ show("home"); });
+  $("real-add").addEventListener("click",function(){ var t=$("real-input").value.trim(); if(!t) return;
+    C.real.push({t:t,d:today()}); C.milestones.push({emo:"🏅",t:"Ngoài đời thật: "+t,d:today()}); persist();
+    $("real-input").value=""; sfx("fanfare");
+    $("real-msg").className="feedback good";
+    $("real-msg").textContent="🐻‍❄️ Thật á? Gấu nói với người thật rồi! Đó là cột mốc lớn nhất trong app này, mình ghi vào bản đồ cho bạn rồi đấy. 🏅"; });
 }
 $("card-session").addEventListener("click",startSession);
 $("lv-back").addEventListener("click",function(){ if(LV&&LV.kind==="mission") saveResume(true); refreshSessionCard(); show("home"); });
 
-/* ---------- khu phụ huynh ---------- */
-function renderParent(){
-  var totalTurns=C.sessions.reduce(function(a,s){return a+(s.turns||0)},0);
-  var last=C.sessions.slice(-7).reverse();
-  var stuck=Object.keys(C.stuck).map(function(k){return C.stuck[k]}).sort(function(a,b){return b.n-a.n}).slice(0,8);
+/* ---------- màn cài đặt ẩn (người lớn) ----------
+   Khu phụ huynh đã bỏ (Linh chốt 21/12). Thống kê liều luyện không hiện
+   nữa, nhưng dữ liệu nền (hộp ôn, chỗ hay kẹt, buổi đang dở, cột mốc) vẫn
+   ghi như cũ vì cơ chế học cần. Nhiệm vụ đời thật sống ở cuối buổi luyện.
+   Ở đây chỉ còn ba việc của người lớn: kiểm tra máy, chuyển tiến độ giữa
+   APK và web, xóa tiến độ. */
+function renderSettings(){
   var v=window.__voiceInfo||{};
-  var rm=REAL_MISSIONS[new Date().getDate()%REAL_MISSIONS.length];
-  $("parent-body").innerHTML=`
-  <div class="card"><b>💪 Liều luyện thật</b>
-  <p>Con đã nói <b>${C.turns} lượt</b> trong app, qua <b>${C.gates.check} cổng hiểu</b> (${C.gates.checkRetry} lần phải nghe lại), dùng câu cứu nguy <b>${C.rescue} lần</b>. Cổng nói qua bằng micro ${C.gates.mic} lần, bằng ghi âm ${C.gates.rec} lần, bố mẹ xác nhận ${C.gates.parent} lần.</p>
-  <p class="parent-note">${C.heardN?("Khi micro nghe được, máy hiểu trung bình <b>"+Math.round(C.heardSum/C.heardN*100)+"% số từ chính</b> trong câu. Đây là số từ máy nhận ra, không phải điểm phát âm — và con không bao giờ nhìn thấy con số này."):"Chưa có lượt nào qua micro để tính số từ máy hiểu."}</p>
-  ${last.length?'<table class="lv-table"><tr><th>Ngày</th><th>Lượt nói</th><th>Cổng hiểu</th><th>Ôn lại</th><th>Phản xạ</th><th>Phút</th></tr>'+last.map(function(s){return '<tr><td>'+s.d+'</td><td>'+s.turns+'</td><td>'+s.checks+'</td><td>'+(s.reviewed||0)+'</td><td>'+(s.reflex||"—")+'</td><td>'+(s.minutes||"—")+'</td></tr>'}).join("")+'</table>':'<p class="parent-note">Chưa có buổi luyện nào.</p>'}
-  </div>
-  <div class="card"><b>🎯 Chỗ con hay kẹt</b>${stuck.length?stuck.map(function(s){return '<div class="lv-mile">“'+esc(s.en)+'” <span class="parent-note">'+esc(s.why)+' · '+s.n+' lần · sẽ quay lại trong hộp ôn 1-3-7 ngày</span></div>'}).join(""):'<p class="parent-note">Chưa kẹt chỗ nào.</p>'}
-  <p class="parent-note">Mức gợi ý hiện tại: ${MISSIONS.map(function(m,i){return missionState(i)}).filter(function(s){return s.plays}).length} nhiệm vụ đã chơi, gợi ý tự rút khi con qua sạch và đứng yên khi con cần nhiều gợi ý.</p></div>
-  <div class="card"><b>${rm[0]} Nhiệm vụ đời thật hôm nay (2 phút)</b><p>${esc(rm[1])}<br><span class="lv-en">“${esc(rm[2])}”</span></p>
-  <div class="lv-actions"><input id="real-input" class="name-input" placeholder="Con đã nói gì ngoài đời? Ví dụ: tự gọi kem ở siêu thị" style="flex:1;min-width:220px">
-  <button class="btn btn-green" id="real-add">🏅 Ghi cột mốc thật</button></div>
-  <div>${C.real.slice().reverse().map(function(r){return '<div class="lv-mile">🏅 '+esc(r.t)+' <span class="parent-note">'+r.d+'</span></div>'}).join("")}</div></div>
-  <div class="card"><b>🔊 Máy này</b><p class="parent-note">Giọng tiếng Anh: ${v.en?esc(v.en):"không tìm thấy — app sẽ hiện chữ để bố mẹ đọc cho con"}. Giọng tiếng Việt: ${v.vi?esc(v.vi):"không có — app im lặng phần tiếng Việt thay vì đọc sai bằng giọng Anh"}. Nhận dạng giọng nói: ${(window.SpeechRecognition||window.webkitSpeechRecognition)?"có":"không có — cổng nói đi bằng ghi âm, vẫn đầy đủ"}. Ghi âm: ${(navigator.mediaDevices&&window.MediaRecorder)?"có":"không có — bố mẹ xác nhận qua phép tính"}.</p></div>
+  $("settings-body").innerHTML=`
+  <div class="card"><b>🔊 Máy này</b>
+  <div class="lv-actions"><button class="btn btn-blue" id="btn-test-sound">🔊 Kiểm tra loa</button><span class="parent-note" id="sound-note">Bấm để nghe thử giọng đọc. Quyền micro app chỉ xin đúng lúc bé chạm micro lần đầu.</span></div>
+  <p class="parent-note">Giọng tiếng Anh: ${v.en?esc(v.en):"không tìm thấy — app sẽ hiện chữ để bố mẹ đọc cho bé"}. Giọng tiếng Việt: ${v.vi?esc(v.vi):"không có — app im lặng phần tiếng Việt thay vì đọc sai bằng giọng Anh"}. Nhận dạng giọng nói: ${(window.SpeechRecognition||window.webkitSpeechRecognition)?"có":"không có — cổng nói đi bằng ghi âm, vẫn đầy đủ"}. Ghi âm: ${(navigator.mediaDevices&&window.MediaRecorder)?"có":"không có — bố mẹ xác nhận qua phép tính"}.</p></div>
   <div class="card"><b>💾 Chuyển tiến độ giữa web và APK</b>
-  <p class="parent-note">Xuất ra file hoặc mã, rồi nhập ở máy kia. App gộp và giữ thành tích cao hơn, không ai mất sao. Bản ghi âm nằm trong máy nên không đi theo file này.</p>
+  <p class="parent-note">Xuất ra file hoặc mã, rồi nhập ở máy kia. App gộp và giữ thành tích cao hơn, không ai mất sao.</p>
   <div class="lv-actions"><button class="btn btn-blue" id="exp-file">⬇️ Xuất file</button><button class="btn btn-ghost" id="exp-code">📋 Hiện mã</button>
   <label class="btn btn-green" style="cursor:pointer">⬆️ Nhập từ file<input type="file" id="imp-file" accept=".json,application/json" hidden></label></div>
   <textarea id="io-code" rows="3" style="width:100%;margin-top:10px" placeholder="Mã tiến độ sẽ hiện ở đây, hoặc dán mã từ máy kia vào rồi bấm Nhập mã"></textarea>
-  <div class="lv-actions"><button class="btn btn-orange" id="imp-code">Nhập mã</button><span id="io-msg" class="parent-note"></span></div></div>`;
-  $("real-add").addEventListener("click",function(){ var t=$("real-input").value.trim(); if(!t) return;
-    C.real.push({t:t,d:today()}); C.milestones.push({emo:"🏅",t:"Ngoài đời thật: "+t,d:today()}); persist(); renderParent(); });
+  <div class="lv-actions"><button class="btn btn-orange" id="imp-code">Nhập mã</button><span id="io-msg" class="parent-note"></span></div></div>
+  <div class="card"><b>🗑️ Xóa tiến độ</b>
+  <p class="parent-note">Xóa toàn bộ sao, cột mốc và buổi luyện, chơi lại từ đầu. App hỏi xác nhận hai lần.</p>
+  <div class="lv-actions"><button class="btn btn-ghost" id="btn-reset">🗑️ Xóa tiến độ, chơi lại từ đầu</button></div></div>
+  <p class="parent-note" style="text-align:center">Màn này chỉ mở khi chạm giữ lâu vào dòng “Chào Gấu!” ở đầu trang chính.</p>`;
+  $("btn-test-sound").addEventListener("click",function(){ ac(); sfx("ting");
+    $("sound-note").textContent="Đang phát thử: một câu tiếng Việt (nếu máy có giọng Việt) rồi một câu tiếng Anh.";
+    speakVI("Chào Gấu! Mình là Gấu Trắng. Hai đứa mình cùng tập nói tiếng Anh nhé!",function(){ speakEN("Hello, Gau! Let's speak English!"); }); });
+  $("btn-reset").addEventListener("click",function(){ if(window.resetProgress) resetProgress(); renderSettings(); });
   $("exp-file").addEventListener("click",function(){
     var blob=new Blob([JSON.stringify(exportData(),null,1)],{type:"application/json"});
     var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="gau-trang-noi-chuyen-tien-do.json"; a.click(); });
@@ -510,7 +533,7 @@ function importData(d){
      kẹt, buổi đang dở, ngày đã luyện, Nghe & Chạm, số từ máy hiểu), nên
      chuyển máy là mất đúng phần bố mẹ hay xem nhất. */
   state.stars=Math.max(state.stars||0,s.stars||0);
-  if((!state.name||state.name==="Bé Yêu")&&s.name) state.name=s.name;
+  state.name="Gấu"; /* file cũ có thể mang tên đã gõ ngày trước; không nhập tên, chỉ nhập tiến độ */
   if(!state.costume&&typeof s.costume==="string") state.costume=s.costume;
   ["stickers","scriptStars","quickDone","dailyDone","weak","favs"].forEach(function(k){
     state[k]=state[k]||{}; Object.keys(s[k]||{}).forEach(function(x){
@@ -553,11 +576,10 @@ function importData(d){
     ["mic","rec","parent","check","checkRetry"].forEach(function(k){ C.gates[k]=Math.max(C.gates[k],o.gates[k]); });
     if(!C.resume&&o.resume) C.resume=o.resume;
   }
-  persist(); refreshStars(); refreshSessionCard(); renderParent();
+  persist(); refreshStars(); refreshSessionCard(); renderSettings();
   var sc=$("streak-count"); if(sc) sc.textContent=Object.keys(C.days).length;
   $("io-msg").textContent="Đã gộp tiến độ. Bản cũ của máy này được cất làm sao lưu.";
 }
-$("card-parent").addEventListener("click",function(){ renderParent(); show("parent"); });
 
 /* ---------- cổng ghi âm cho kịch bản quen và câu ngắn ---------- */
 var recPlayed={};
@@ -571,19 +593,19 @@ function injectGateButton(panelId,label,fn){
   b.addEventListener("click",fn);
   var rec=panel.querySelector("[data-recorder]")||panel; rec.appendChild(b);
 }
-injectGateButton("kid-panel","✅ Con ghi xong, nghe lại rồi",function(){
+injectGateButton("kid-panel","✅ Gấu ghi xong, nghe lại rồi",function(){
   if(!chat||chat.answered) return;
-  if(!recPlayed["scr-chat"]){ $("feedback").textContent="🐻‍❄️ Con ghi âm rồi bấm ▶️ nghe lại mình trước nhé. Nghe xong cổng mới mở."; return; }
+  if(!recPlayed["scr-chat"]){ $("feedback").textContent="🐻‍❄️ Gấu ghi âm rồi bấm ▶️ nghe lại mình trước nhé. Nghe xong cổng mới mở."; return; }
   recPlayed["scr-chat"]=0; C.gates.rec++; C.turns++; persist();
   var line=chat.script.lines[chat.idx];
   chat.answered=true; chat.scores.push(1); pushLog(1,line);
-  $("feedback").className="feedback good"; $("feedback").textContent="🐻‍❄️ “I heard you!” Con tự nghe lại mình rồi — qua cổng thật. ⭐";
+  $("feedback").className="feedback good"; $("feedback").textContent="🐻‍❄️ “I heard you!” Gấu tự nghe lại mình rồi — qua cổng thật. ⭐";
   state.stars+=1; save(); refreshStars(); $("btn-next-line").classList.remove("hidden");
 });
 var pracPanel=document.querySelector("#scr-practice .kid-panel");
-if(pracPanel){ var pb=document.createElement("button"); pb.className="btn btn-green lv-gate-rec"; pb.id="p-gate-rec"; pb.textContent="✅ Con ghi xong, nghe lại rồi";
+if(pracPanel){ var pb=document.createElement("button"); pb.className="btn btn-green lv-gate-rec"; pb.id="p-gate-rec"; pb.textContent="✅ Gấu ghi xong, nghe lại rồi";
   pb.addEventListener("click",function(){ if(!prac) return;
-    if(!recPlayed["scr-practice"]){ $("p-feedback").textContent="🐻‍❄️ Ghi âm rồi nghe lại mình trước nhé."; return; }
+    if(!recPlayed["scr-practice"]){ $("p-feedback").textContent="🐻‍❄️ Gấu ghi âm rồi nghe lại mình trước nhé."; return; }
     recPlayed["scr-practice"]=0; C.gates.rec++; C.turns++; persist(); prac.answered=true;
     var key=prac.gid+":"+prac.idx; if(!state.quickDone[key]){ state.quickDone[key]=1; state.stars+=1; }
     save(); refreshStars();
@@ -596,5 +618,5 @@ var hs=$("home-streak"); if(hs){ hs.title="Ngày đã luyện (không bao giờ 
   C.days=C.days||{}; C.days[today()]=1; persist();
   var sc=$("streak-count"); if(sc) sc.textContent=Object.keys(C.days).length; hs.style.opacity="1"; }
 refreshSessionCard();
-window.__LV={startMission:startMission,startSession:startSession,startReflexRound:startReflexRound,renderMap:renderMap,renderParent:renderParent,C:C,get LV(){return LV}};
+window.__LV={startMission:startMission,startSession:startSession,startReflexRound:startReflexRound,renderMap:renderMap,renderSettings:renderSettings,C:C,get LV(){return LV}};
 })();

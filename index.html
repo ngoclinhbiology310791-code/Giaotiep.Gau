@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-        <title>Gấu Trắng Nói Chuyện — Bé tự tin giao tiếp tiếng Anh</title>
-    <meta name="description" content="Bé hiểu thật, nói thật và tự tin giao tiếp tiếng Anh cùng gấu trắng Bắc Cực. Cổng hiểu, cổng nói, câu cứu nguy và buổi luyện nặng đô.">
+        <title>Gấu Trắng Nói Chuyện — Gấu tự tin giao tiếp tiếng Anh</title>
+    <meta name="description" content="Gấu hiểu thật, nói thật và tự tin giao tiếp tiếng Anh cùng bạn gấu trắng Bắc Cực. Cổng hiểu, cổng nói, câu cứu nguy và buổi luyện nặng đô.">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -106,25 +106,12 @@
       }
       .tile.locked{opacity:.75;}
 
-      /* ---------- Welcome ---------- */
-      .welcome{text-align:center;padding-top:10px;}
-      .bear-hero{
-        width:190px;height:190px;margin:8px auto 4px;border-radius:50%;
-        background:radial-gradient(circle at 35% 30%, #fff8ec, #ffe1b3);
-        display:flex;align-items:center;justify-content:center;font-size:7.2rem;
-        box-shadow:0 14px 30px rgba(229,111,29,.28), inset 0 -10px 0 rgba(229,111,29,.15);
-        border:6px solid #fff;
-      }
-      @media (prefers-color-scheme: dark){.bear-hero{border-color:#3a4f78;}}
-      .welcome h1{font-size:clamp(1.7rem,6vw,2.5rem);margin:.4rem 0 .2rem;font-weight:700;}
-      .welcome .sub{font-size:1.1rem;color:var(--ink-soft);font-weight:800;margin:0 0 16px;}
       .name-input{
         width:100%;font-size:1.5rem;font-weight:900;text-align:center;color:var(--ink);
         font-family:system-ui,sans-serif;padding:.9rem 1rem;border-radius:20px;
         border:3px dashed var(--orange);background:var(--card);outline:none;min-height:4rem;
       }
       .name-input:focus{border-style:solid;}
-      .name-label{font-weight:900;font-size:1.05rem;display:block;margin:14px 0 8px;}
 
       /* ---------- Home mode cards ---------- */
       .mode-card{
@@ -255,19 +242,6 @@
       .fly-star{position:fixed;z-index:90;font-size:2.2rem;pointer-events:none;
         transition:transform .85s cubic-bezier(.3,.7,.4,1),opacity .85s ease;}
 
-      /* 2) Khu vườn ở màn chào */
-      .garden{position:relative;padding-top:4px;overflow:visible;}
-      .garden .sun{position:absolute;top:2px;left:4%;font-size:3rem;line-height:1;}
-      .garden .cloud{position:absolute;line-height:1;opacity:.95;animation:drift 26s ease-in-out infinite alternate;}
-      .garden .cloud.c1{top:4px;right:6%;font-size:2.7rem;}
-      .garden .cloud.c2{top:56px;left:0;font-size:1.9rem;animation-duration:36s;}
-      @keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(14px)}}
-      .garden .rainbow{height:104px;margin-bottom:-88px;
-        background:radial-gradient(circle at 50% 118%, transparent 86px, #ff7676 87px, #ff7676 99px, #ffc531 100px, #ffc531 112px, #4cc96f 113px, #4cc96f 125px, #4db2ff 126px, #4db2ff 138px, transparent 139px);}
-      .garden .grass{font-size:1.7rem;letter-spacing:.45rem;margin-top:4px;line-height:1.3;}
-      .big-name{font-family:system-ui,sans-serif;font-size:1.9rem;font-weight:700;color:var(--orange-d);
-        min-height:2.4rem;margin-top:10px;}
-      @media (prefers-color-scheme: dark){.big-name{color:var(--yellow);}}
 
       /* 3) Bản đồ hành trình: đường mòn + đảo + viên đá bước — thẻ đảo gọn ngang, ít chiếm chiều dọc */
       .path-map{position:relative;gap:12px;padding:4px 0;}
@@ -293,10 +267,8 @@
 
       /* 4) Bong bóng thoại của Gấu to và rõ hơn + phụ kiện cho Gấu */
       .bear-face{position:relative;width:132px;height:132px;font-size:5rem;}
-      .bear-hero{position:relative;}
       .bear-acc{position:absolute;top:-15px;left:50%;transform:translateX(-50%);
         font-size:2.4rem;line-height:1;pointer-events:none;}
-      .bear-hero .bear-acc{top:-24px;font-size:3.6rem;}
       .bear-say{padding:18px 20px;border-radius:26px;border-bottom-left-radius:8px;}
       .bear-say .en{font-size:1.55rem;}
       .bear-say .vi{font-size:1rem;}
@@ -405,7 +377,7 @@
       .kid-panel .kp-en{font-size:1.65rem;}
       .msg .men{font-size:1.18rem;}
 
-      /* ================= BỔ SUNG v3: phản xạ, streak, ôn tập, album ================= */
+      /* ================= BỔ SUNG v3: phản xạ, streak, ôn tập ================= */
       /* Chạm vào từng từ để nghe riêng: từ khó tô cam */
       .word{display:inline-block;padding:.06em .18em;margin:.04em .05em;border-radius:10px;cursor:pointer;
         border-bottom:3px solid transparent;line-height:1.25;}
@@ -445,7 +417,7 @@
       .reflex-opt.right{border-color:var(--green);background:#eafff1;}
       .reflex-opt.wrong{border-color:#ffb3b3;background:#fff1f1;}
       @media (prefers-color-scheme: dark){.reflex-opt.right{background:#1d4030;}.reflex-opt.wrong{background:#46262e;}}
-      /* Danh sách ôn lại + album */
+      /* Danh sách ôn lại */
       .rev-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:2px dashed var(--line);}
       .rev-row:last-child{border-bottom:none;}
       .rev-row .ren{font-weight:900;line-height:1.3;}
@@ -453,16 +425,10 @@
       .rev-row .rscore{font-size:.8rem;font-weight:900;color:var(--orange-d);white-space:nowrap;}
       .small-btn{min-height:2.75rem;border-radius:999px;padding:.45rem .95rem;font-weight:900;font-size:.95rem;
         display:inline-flex;align-items:center;gap:.35rem;}
-      .alb-row{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px;}
-      .alb-row .at{font-weight:900;font-size:1.02rem;}
-      .alb-row .ad{color:var(--ink-soft);font-size:.85rem;font-weight:700;}
-      .alb-row audio{width:100%;margin-top:8px;}
       .mc-review{background:linear-gradient(135deg,#ff9d5c,#f06a1d);box-shadow:0 8px 0 var(--orange-d);}
-      .mc-album{background:linear-gradient(135deg,#c39bff,#8b5cf6);box-shadow:0 8px 0 #6d3fd4;}
 
       /* ================= v4: Trò Chuyện Cùng Gấu gọn trong 1 màn hình ================= */
       #scr-chat.on{display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 54px);}
-      #scr-chat.on:has(.album-details[open]){height:auto;min-height:calc(100dvh - 54px);}
       #scr-chat .topbar{flex:0 0 auto;margin:0;position:static;}
       #scr-chat .bear-stage{flex:0 0 auto;margin:0;align-items:center;gap:10px;}
       #scr-chat .bear-face{width:64px;height:64px;font-size:2.5rem;border-width:3px;}
@@ -520,7 +486,6 @@
       #scr-chat .chat-done .cd-text{font-size:.92rem;line-height:1.35;margin:3px 0 9px;}
       #scr-chat .chat-done .btn-row{gap:8px;margin:0;}
       #scr-chat .chat-done .btn-big{width:auto;flex:1 1 190px;min-height:3.1rem;font-size:1.08rem;padding:.55rem .8rem;}
-      @media (min-width:760px){#scr-chat.on{height:calc(100dvh - 76px);}#scr-chat.on:has(.album-details[open]){min-height:calc(100dvh - 76px);}}
       @media (max-width:420px){
         #scr-chat .bear-face{width:56px;height:56px;font-size:2.2rem;}
         #scr-chat .kp-en{font-size:1.22rem;}
@@ -564,17 +529,7 @@
       }
 
       /* ================= v6: rà soát gọn các màn còn lại ================= */
-      /* Màn chào: Gấu chào nhỏ lại, thẻ nhập tên gọn hơn */
-      .bear-hero{width:148px;height:148px;font-size:5.4rem;margin-top:4px;}
-      .bear-hero .bear-acc{top:-18px;font-size:2.7rem;}
-      .garden .grass{font-size:1.35rem;letter-spacing:.35rem;}
-      #scr-welcome h1{font-size:clamp(1.5rem,5.2vw,2rem);}
-      .welcome .sub{font-size:1rem;margin-bottom:10px;}
-      .welcome .card{padding:16px;}
-      .name-label{margin:6px 0;font-size:1rem;}
       .name-input{font-size:1.3rem;min-height:3.4rem;padding:.7rem 1rem;border-radius:18px;}
-      .big-name{font-size:1.55rem;min-height:2rem;margin-top:6px;}
-      #scr-welcome .btn-big{min-height:3.6rem;font-size:1.25rem;padding:.8rem 1.6rem;}
       /* Trang chính: thẻ chế độ + thẻ nhiệm vụ thấp lại */
       .mode-card{padding:14px 16px;border-radius:24px;gap:12px;}
       .mode-card .memo{font-size:2.7rem;}
@@ -604,10 +559,8 @@
       .reflex-grid{gap:10px;margin-top:10px;}
       .reflex-opt{padding:12px 4px 10px;border-radius:20px;}
       .reflex-opt .remo{font-size:2.6rem;}
-      /* Câu Cần Ôn Lại + Album: thẻ và hàng gọn lại */
-      #scr-review .card,#scr-album .card{padding:16px;}
+      /* Câu Cần Ôn Lại: thẻ gọn lại */
       .rev-row{padding:9px 2px;}
-      .alb-row{padding:12px 14px;margin-bottom:10px;}
       /* Bộ sưu tập + tủ đồ Gấu: ô nhỏ lại */
       #scr-stickers .card{padding:16px;}
       .sticker-grid{gap:8px;}
@@ -726,7 +679,6 @@
         .quiz-emo-grid{grid-template-columns:repeat(4,1fr);}
         .tile .emo{font-size:4.1rem;}
         .mode-card .mt{font-size:1.55rem;}
-        .welcome h1{font-size:2.7rem;}
         .island{width:64%;}
         .btn-row .btn{flex:1 1 180px;}
       }
@@ -740,7 +692,6 @@
         .trophy .cup{font-size:7rem;}
       }
       @media (prefers-reduced-motion: reduce){
-        .garden .cloud{animation:none;}
         .fly-star{display:none;}
       }
 
@@ -792,7 +743,7 @@
       @media (min-width:760px){
         .wrap{padding:12px 20px 18px;}
         .home-top{grid-template-columns:1.35fr 1fr;}
-        #home-modes{grid-template-columns:repeat(3,1fr);}
+        #home-modes{grid-template-columns:repeat(4,1fr);}
         .path-map{grid-template-columns:repeat(4,1fr);}
         #scr-qgroups .grid{grid-template-columns:repeat(4,1fr);}
         .stone-path{grid-template-columns:1fr 1fr;gap:10px;}
@@ -821,15 +772,22 @@
         .topbar .ttl{font-size:1.12rem;}
       }
 
-      #card-parent{background:var(--card)!important;color:inherit;}
       @media (min-width:760px){
-        #home-modes .mode-card{min-height:118px;}
+        /* Bỏ album và khu phụ huynh (21/12): 8 mục của Gấu thành 4x2, thẻ cao
+           và thoáng hơn, nhiệm vụ hôm nay cũng được thở. Vẫn một khung nhìn. */
+        .daily-card{padding:16px 18px;}
+        .daily-card .mt{font-size:1.28rem;}
+        .quest-step{font-size:.92rem;padding:7px 11px;}
+        #home-modes{gap:12px!important;}
+        #home-modes .mode-card{min-height:204px;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:16px;}
+        #home-modes .mode-card .memo{font-size:3rem;}
         .island{min-height:225px;} .island .emo{font-size:3.8rem;}
         #scr-qgroups .tile{min-height:200px;}
         #scr-scripts .list-row{min-height:96px;}
       }
       @media (min-width:760px) and (orientation:portrait){
-        #home-modes .mode-card{min-height:168px;}
+        #home-modes{grid-template-columns:1fr 1fr;}
+        #home-modes .mode-card{min-height:176px;flex-direction:row;align-items:center;}
         #home-modes .mode-card .memo{font-size:2.9rem;}
         .quest-step{font-size:.9rem;padding:7px 10px;}
         .path-map{grid-template-columns:1fr 1fr;}
@@ -840,7 +798,7 @@
         #scr-scripts .list-row{min-height:110px;}
       }
       @media (max-width:759px){
-        #home-modes .mode-card{min-height:70px;}
+        #home-modes .mode-card{min-height:88px;}
         .daily-card{padding:10px 12px;} .lv-hero{padding:8px 14px!important;}
         .lv-hero .gau-svg{width:56px;}
       }
@@ -855,44 +813,17 @@
     <canvas id="fw-canvas"></canvas>
     <div class="wrap">
 
-      <!-- ============ WELCOME ============ -->
-      <section class="screen on" id="scr-welcome">
-        <div class="welcome">
-          <div class="garden">
-            <div class="sun" aria-hidden="true">☀️</div>
-            <div class="cloud c1" aria-hidden="true">☁️</div>
-            <div class="cloud c2" aria-hidden="true">☁️</div>
-            <div class="rainbow" aria-hidden="true"></div>
-            <div class="bear-hero" aria-hidden="true">🧸<span class="bear-acc"></span></div>
-            <div class="grass" aria-hidden="true">🌷 🌼 🌻 🌷 🌼 🌷</div>
-          </div>
-          <h1>Chào bé! Mình là Gấu Trắng!</h1>
-          <p class="sub">Cùng Gấu tập nói tiếng Anh mỗi ngày nhé! 🎈</p>
-          <div class="card">
-            <label class="name-label" for="name-input">✏️ Bé tên là gì?</label>
-            <input class="name-input" id="name-input" type="text" maxlength="20" value="Bé Yêu" autocomplete="off" />
-            <div class="big-name" id="big-name">⭐ Bé Yêu ⭐</div>
-            <div style="height:8px"></div>
-            <button class="btn btn-orange btn-big" id="btn-start">▶️ Bắt đầu chơi!</button>
-            <div style="height:10px"></div>
-            <button class="btn btn-ghost" id="btn-test-sound" style="width:100%">🔊 Kiểm tra loa</button>
-            <p class="parent-note" style="margin:12px 0 0">Ba mẹ ơi: bấm "Kiểm tra loa" để chắc chắn bé nghe được giọng đọc. Khi bé tập nói, hãy cho phép dùng Micro nhé.</p>
-          </div>
-        </div>
-      </section>
-
       <!-- ============ HOME ============ -->
-      <section class="screen" id="scr-home">
+      <section class="screen on" id="scr-home">
         <div class="topbar">
           <span class="star-pill">⭐ <span id="home-stars">0</span></span>
           <span class="streak-pill" id="home-streak" title="Chuỗi ngày chăm chỉ">🔥 <span id="streak-count">0</span></span>
-          <h2 class="ttl" id="home-hello">Chào Bé Yêu!</h2>
-          <button class="icon-btn" id="btn-home-settings" aria-label="Đổi tên bé">✏️</button>
+          <h2 class="ttl" id="home-hello">Chào Gấu! 👋</h2>
         </div>
         <div class="grid" style="gap:10px" id="home-modes">
           <button class="mode-card mc-bear" data-go="groups">
             <span class="memo">🧸</span>
-            <span><span class="mt">Trò Chuyện Cùng Gấu</span>
+            <span><span class="mt">Trò Chuyện Cùng Gấu Trắng</span>
             <span class="md">40 kịch bản đóng vai</span></span>
           </button>
           <button class="mode-card mc-listen" data-go="qgroups">
@@ -907,18 +838,13 @@
           </button>
           <button class="mode-card mc-sticker" data-go="stickers">
             <span class="memo">🏆</span>
-            <span><span class="mt">Bộ Sưu Tập Của Bé</span>
+            <span><span class="mt">Bộ Sưu Tập Của Gấu</span>
             <span class="md">Sao · hình dán · tủ đồ</span></span>
           </button>
           <button class="mode-card mc-review" data-go="review">
             <span class="memo">📝</span>
             <span><span class="mt">Câu Cần Ôn Lại</span>
             <span class="md">Câu chưa rõ + yêu thích ⭐</span></span>
-          </button>
-          <button class="mode-card mc-album" data-go="album">
-            <span class="memo">🎙️</span>
-            <span><span class="mt">Album Giọng Nói</span>
-            <span class="md">Nghe lại giọng của con</span></span>
           </button>
           <button class="mode-card mc-mcnhi" data-go="mc">
             <span class="memo">🎤</span>
@@ -969,7 +895,7 @@
             <div class="en" id="bear-en">…</div>
             <div class="vi" id="bear-vi"></div>
           </div>
-          <button class="icon-btn chat-listen" id="btn-bear-again" aria-label="Nghe Gấu nói lại">🔊</button>
+          <button class="icon-btn chat-listen" id="btn-bear-again" aria-label="Nghe Gấu Trắng nói lại">🔊</button>
         </div>
         <div class="chat-tools">
           <div class="progress-dots" id="chat-dots"></div>
@@ -986,14 +912,14 @@
         <div class="kid-panel" id="kid-panel">
           <div class="kp-head">
             <span class="kp-emo" id="kp-emo">🗣️</span>
-            <span class="kp-label">Đến lượt bé nói:</span>
+            <span class="kp-label">Đến lượt Gấu nói:</span>
             <span class="kp-vi" id="kp-vi"></span>
           </div>
           <div class="kp-en" id="kp-en"></div>
           <div class="auto-count hidden" id="auto-count"></div>
           <div class="btn-row kp-btns">
             <button class="btn btn-blue" id="btn-model">🔊 Mẫu</button>
-            <button class="btn btn-green" id="btn-mic">🎤 Bé nói</button>
+            <button class="btn btn-green" id="btn-mic">🎤 Gấu nói</button>
             <button class="btn btn-orange hidden" id="btn-next-line">➡️ Tiếp</button>
             <button class="btn btn-ghost" id="btn-skip-line">🆘 Câu cứu nguy</button>
             <button class="btn btn-ghost" id="btn-fav-line">☆ Yêu thích</button>
@@ -1001,7 +927,7 @@
           <div class="heard" id="heard"></div>
           <div class="feedback" id="feedback"></div>
           <details class="rec-details">
-            <summary>🎙️ Ghi âm nghe lại giọng bé (tối đa 15 giây)</summary>
+            <summary>🎙️ Ghi âm nghe lại giọng Gấu (tối đa 15 giây)</summary>
             <div class="recorder" data-recorder>
               <div class="r-time" data-r-time>0:00 / 0:15</div>
               <div class="btn-row" style="margin-top:4px">
@@ -1010,13 +936,13 @@
                 <button class="btn btn-blue hidden" data-r-play>▶️ Nghe lại</button>
                 <button class="btn btn-ghost hidden" data-r-dl>⬇️ Tải về</button>
               </div>
-              <div class="rec-note" data-r-note>Bấm Ghi âm, bé nói câu trên rồi bấm Dừng.</div>
+              <div class="rec-note" data-r-note>Bấm Ghi âm, Gấu nói câu trên rồi bấm Dừng.</div>
             </div>
           </details>
         </div>
         <div class="kid-panel chat-done hidden" id="chat-done">
           <div class="cd-emo" aria-hidden="true">🎉</div>
-          <div class="cd-title">Bé trò chuyện xong rồi!</div>
+          <div class="cd-title">Hai đứa mình trò chuyện xong rồi!</div>
           <div class="cd-stars" id="chat-done-stars">⭐⭐⭐</div>
           <p class="cd-text" id="chat-done-text"></p>
           <div class="btn-row">
@@ -1024,19 +950,6 @@
             <button class="btn btn-green btn-big" id="btn-to-trophy">🏆 Nhận Cúp Vàng luôn</button>
           </div>
         </div>
-        <details class="card album-details">
-          <summary>🎙️ Ghi âm cả bài đóng vai — lưu vào Album kỷ niệm</summary>
-          <div class="recorder" style="margin-top:8px">
-            <div class="r-time" id="alb-time">0:00 / 3:00</div>
-            <div class="btn-row" style="margin-top:4px">
-              <button class="btn btn-pink" id="alb-start">⏺️ Ghi âm cả bài</button>
-              <button class="btn btn-yellow hidden" id="alb-stop">⏹️ Dừng</button>
-              <button class="btn btn-blue hidden" id="alb-play">▶️ Nghe thử</button>
-              <button class="btn btn-green hidden" id="alb-save">💾 Lưu vào Album</button>
-            </div>
-            <div class="rec-note" id="alb-note">Bấm Ghi âm cả bài, hai ba mẹ con cùng đóng vai như thật, xong bấm Dừng rồi Lưu vào Album nhé.</div>
-          </div>
-        </details>
       </section>
 
       <!-- ============ QUICK GROUPS ============ -->
@@ -1062,20 +975,20 @@
             <div class="en" id="p-bear-en">…</div>
             <div class="vi" id="p-bear-vi"></div>
           </div>
-          <button class="icon-btn p-listen" id="btn-p-bear-again" aria-label="Nghe lại câu của Gấu">🔊</button>
+          <button class="icon-btn p-listen" id="btn-p-bear-again" aria-label="Nghe lại câu của Gấu Trắng">🔊</button>
         </div>
         <div class="progress-dots" id="practice-dots"></div>
         <div class="kid-panel">
           <div class="kp-head">
             <span class="kp-emo" id="p-emo">🗣️</span>
-            <span class="kp-label">Bé nói câu này nhé:</span>
+            <span class="kp-label">Gấu nói câu này nhé:</span>
             <span class="kp-vi" id="p-vi"></span>
           </div>
           <div class="kp-en" id="p-en"></div>
           <div class="word-note">👆 Chạm vào từng từ để nghe riêng từ đó thật chậm — từ màu cam là từ khó, cần luyện thêm nhé!</div>
           <div class="btn-row kp-btns">
             <button class="btn btn-blue" id="btn-p-model">🔊 Nghe mẫu</button>
-            <button class="btn btn-green" id="btn-p-mic">🎤 Bé nói</button>
+            <button class="btn btn-green" id="btn-p-mic">🎤 Gấu nói</button>
           </div>
           <div class="heard" id="p-heard"></div>
           <div class="feedback" id="p-feedback"></div>
@@ -1085,7 +998,7 @@
             <button class="btn btn-ghost" id="btn-p-fav">☆ Đánh dấu yêu thích</button>
           </div>
           <details class="rec-details">
-            <summary>🎙️ Ghi âm nghe lại giọng bé (tối đa 15 giây)</summary>
+            <summary>🎙️ Ghi âm nghe lại giọng Gấu (tối đa 15 giây)</summary>
             <div class="recorder" data-recorder>
               <div class="r-time" data-r-time>0:00 / 0:15</div>
               <div class="btn-row" style="margin-top:4px">
@@ -1094,13 +1007,13 @@
                 <button class="btn btn-blue hidden" data-r-play>▶️ Nghe lại</button>
                 <button class="btn btn-ghost hidden" data-r-dl>⬇️ Tải về</button>
               </div>
-              <div class="rec-note" data-r-note>Bấm Ghi âm, bé nói câu trên rồi bấm Dừng.</div>
+              <div class="rec-note" data-r-note>Bấm Ghi âm, Gấu nói câu trên rồi bấm Dừng.</div>
             </div>
           </details>
         </div>
         <div class="card hist-card">
-          <div class="hist-title">🔊 Những câu bé đã luyện — bấm loa để nghe lại bất cứ lúc nào</div>
-          <div id="prac-history"><p class="parent-note" style="margin:4px 0">Các câu sẽ hiện ở đây khi bé bắt đầu luyện nhé.</p></div>
+          <div class="hist-title">🔊 Những câu Gấu đã luyện — bấm loa để nghe lại bất cứ lúc nào</div>
+          <div id="prac-history"><p class="parent-note" style="margin:4px 0">Các câu sẽ hiện ở đây khi Gấu bắt đầu luyện nhé.</p></div>
         </div>
       </section>
 
@@ -1157,7 +1070,7 @@
           <div class="feedback" id="reflex-feedback"></div>
         </div>
         <div class="reflex-grid" id="reflex-grid"></div>
-        <p class="parent-note" style="text-align:center;margin-top:14px">Nghe Gấu hỏi rồi chạm vào hình đúng thật nhanh nhé — không cần đọc chữ đâu, nghe và chạm thôi!</p>
+        <p class="parent-note" style="text-align:center;margin-top:14px">Nghe Gấu Trắng hỏi rồi chạm vào hình đúng thật nhanh nhé — không cần đọc chữ đâu, nghe và chạm thôi!</p>
       </section>
 
       <!-- ============ REVIEW: CÂU CẦN ÔN LẠI & YÊU THÍCH ============ -->
@@ -1168,30 +1081,17 @@
           <span class="star-pill">⭐ <span class="js-stars">0</span></span>
         </div>
         <div class="card" style="margin-bottom:14px">
-          <div class="hist-title">🔁 Câu Gấu muốn nghe lại</div>
-          <p class="parent-note" style="margin:0 0 6px">Những câu con từng vấp sẽ tự quay lại trong buổi luyện sau 1, 3 rồi 7 ngày. Ở đây con cũng luyện thêm được bất cứ lúc nào.</p>
+          <div class="hist-title">🔁 Câu Gấu Trắng muốn nghe lại</div>
+          <p class="parent-note" style="margin:0 0 6px">Những câu Gấu từng vấp sẽ tự quay lại trong buổi luyện sau 1, 3 rồi 7 ngày — mình giữ hộ Gấu đấy. Ở đây Gấu cũng luyện thêm được bất cứ lúc nào.</p>
           <div class="feedback" id="rev-feedback"></div>
           <div class="heard" id="rev-heard"></div>
           <div id="weak-list"></div>
         </div>
         <div class="card">
-          <div class="hist-title">⭐ Câu yêu thích của bé</div>
+          <div class="hist-title">⭐ Câu yêu thích của Gấu</div>
           <p class="parent-note" style="margin:0 0 6px">Bấm nút ☆ ở bất kỳ câu nào khi luyện để lưu vào đây.</p>
           <div id="fav-list"></div>
         </div>
-      </section>
-
-      <!-- ============ ALBUM GIỌNG NÓI (IndexedDB) ============ -->
-      <section class="screen" id="scr-album">
-        <div class="topbar">
-          <button class="icon-btn" data-back="home" aria-label="Quay lại">⬅️</button>
-          <h2 class="ttl">🎙️ Album Giọng Nói</h2>
-          <span class="star-pill">⭐ <span class="js-stars">0</span></span>
-        </div>
-        <div class="card" style="margin-bottom:14px">
-          <p class="parent-note" style="margin:0">Các bản thu đóng vai cả bài của ba mẹ và bé được lưu ngay trong trình duyệt của máy này (IndexedDB), xếp theo ngày tháng. Bấm ▶️ để nghe lại, ⬇️ để tải về giữ lâu dài, 🗑️ để xóa. Muốn ghi thêm bản mới, ba mẹ vào một bài Trò Chuyện Cùng Gấu và dùng hộp “Album Giọng Nói Kỷ Niệm” ở cuối màn hình bài học nhé.</p>
-        </div>
-        <div id="album-list"></div>
       </section>
 
       <!-- ============ STICKERS ============ -->
@@ -1203,16 +1103,14 @@
         </div>
         <div class="card" style="text-align:center;margin-bottom:14px">
           <div style="font-size:2rem;font-weight:900" class="qfont"><span id="col-stars">0</span> ⭐ • <span id="col-count">0</span>/40 hình dán</div>
-          <p class="parent-note" style="margin:6px 0 0">Hoàn thành mỗi kịch bản trò chuyện cùng Gấu, bé nhận 1 hình dán. Chơi lại để gom đủ 40 hình nhé!</p>
+          <p class="parent-note" style="margin:6px 0 0">Hoàn thành mỗi kịch bản trò chuyện cùng Gấu Trắng, Gấu nhận 1 hình dán. Hai đứa mình gom đủ 40 hình nhé!</p>
         </div>
         <div class="sticker-grid" id="sticker-grid"></div>
         <div class="card" style="margin-bottom:14px">
-          <div style="font-size:1.35rem;font-weight:900" class="qfont">🧢 Tủ đồ của Gấu</div>
-          <p class="parent-note" style="margin:6px 0 12px">Bé gom đủ sao là Gấu mở được mũ và kính mới. Bấm vào món đã mở để Gấu đội ngay — Gấu vẫn đứng yên, chỉ đổi đồ thôi nhé!</p>
+          <div style="font-size:1.35rem;font-weight:900" class="qfont">🧢 Tủ đồ của Gấu Trắng</div>
+          <p class="parent-note" style="margin:6px 0 12px">Gấu gom đủ sao là mình mở được mũ và kính mới. Bấm vào món đã mở để Gấu Trắng đội ngay — mình vẫn đứng yên, chỉ đổi đồ thôi nhé!</p>
           <div class="hat-grid" id="hat-grid"></div>
         </div>
-        <div style="height:16px"></div>
-        <button class="btn btn-ghost" id="btn-reset" style="width:100%">🗑️ Ba mẹ: Xóa tiến độ, chơi lại từ đầu</button>
       </section>
 
       <!-- ============ MC NHÍ: DANH SÁCH 18 BÀI ============ -->
@@ -1224,8 +1122,8 @@
         </div>
         <div class="card" style="margin-bottom:6px;padding:14px 16px">
           <div class="hist-title">🎤 Sân khấu MC Nhí — 18 bài, mỗi bài 10 câu</div>
-          <p class="parent-note" style="margin:4px 0 8px">Mỗi bài bé học 3 cách: <b>🔤 Từng câu</b> — nghe mẫu, nói lại, Gấu nghe và đáp lại • <b>🧸 Đối thoại</b> — Gấu đóng vai MC hỏi, bé trả lời • <b>🎤 Lên Sân Khấu</b> — nói liền cả bài, vỗ tay và nhận Cúp MC Nhí. Các chỗ trống như tên bố mẹ, biệt danh, món ăn yêu thích… ba mẹ điền <b>một lần</b> ở Thông tin của bé, app tự điền vào tất cả các bài.</p>
-          <button class="btn btn-pink" id="btn-mc-profile" style="width:100%">✏️ Thông tin của bé — điền một lần cho mọi bài</button>
+          <p class="parent-note" style="margin:4px 0 8px">Mỗi bài Gấu học 3 cách: <b>🔤 Từng câu</b> — nghe mẫu, nói lại, Gấu Trắng nghe và đáp lại • <b>🧸 Đối thoại</b> — Gấu Trắng đóng vai MC hỏi, Gấu trả lời • <b>🎤 Lên Sân Khấu</b> — nói liền cả bài, vỗ tay và nhận Cúp MC Nhí. Các chỗ trống như tên bố mẹ, biệt danh, món ăn yêu thích… ba mẹ điền <b>một lần</b> ở Thông tin của Gấu, app tự điền vào tất cả các bài.</p>
+          <button class="btn btn-pink" id="btn-mc-profile" style="width:100%">✏️ Thông tin của Gấu — điền một lần cho mọi bài</button>
           <div class="parent-note" id="mc-profile-note" style="margin-top:6px"></div>
         </div>
         <div id="mc-list"></div>
@@ -1235,11 +1133,11 @@
       <section class="screen" id="scr-mcprofile">
         <div class="topbar">
           <button class="icon-btn" data-back="mc" aria-label="Quay lại">⬅️</button>
-          <h2 class="ttl">✏️ Thông tin của bé</h2>
+          <h2 class="ttl">✏️ Thông tin của Gấu</h2>
           <span class="star-pill">⭐ <span class="js-stars">0</span></span>
         </div>
         <div class="card">
-          <p class="parent-note" style="margin:0 0 10px">Ba mẹ điền một lần ở đây, app sẽ tự điền vào đúng chỗ trống trong cả 18 bài MC Nhí (tên bé, tuổi và lớp app lấy sẵn từ thông tin bé đã nhập). Hầu hết các ô nên điền bằng <b>tiếng Anh</b> để câu mẫu đọc đúng — mỗi ô đều có gợi ý ngay bên dưới. Ô nào chưa điền, app tạm dùng một cách nói chung chung, không tự bịa tên riêng của gia đình mình đâu ạ.</p>
+          <p class="parent-note" style="margin:0 0 10px">Ba mẹ điền một lần ở đây, app sẽ tự điền vào đúng chỗ trống trong cả 18 bài MC Nhí (tên Gấu app đã biết sẵn rồi). Hầu hết các ô nên điền bằng <b>tiếng Anh</b> để câu mẫu đọc đúng — mỗi ô đều có gợi ý ngay bên dưới. Ô nào chưa điền, app tạm dùng một cách nói chung chung, không tự bịa tên riêng của gia đình mình đâu ạ.</p>
           <div id="mc-profile-form"></div>
           <button class="btn btn-green btn-big" id="btn-mc-profile-save">💾 Lưu thông tin</button>
           <div class="feedback" id="mc-profile-feedback"></div>
@@ -1264,7 +1162,7 @@
             <div class="en" id="mc-bear-en">…</div>
             <div class="vi" id="mc-bear-vi"></div>
           </div>
-          <button class="icon-btn chat-listen" id="mc-btn-bear-again" aria-label="Nghe Gấu nói lại" style="width:3rem;height:3rem;min-width:3rem;font-size:1.3rem">🔊</button>
+          <button class="icon-btn chat-listen" id="mc-btn-bear-again" aria-label="Nghe Gấu Trắng nói lại" style="width:3rem;height:3rem;min-width:3rem;font-size:1.3rem">🔊</button>
         </div>
         <div class="card dlg-card">
           <div class="dlg-head">
@@ -1277,14 +1175,14 @@
         <div class="kid-panel" id="mc-kid-panel">
           <div class="kp-head">
             <span class="kp-emo" id="mc-kp-emo">🗣️</span>
-            <span class="kp-label">Đến lượt bé nói:</span>
+            <span class="kp-label">Đến lượt Gấu nói:</span>
             <span class="kp-vi" id="mc-kp-vi"></span>
           </div>
           <div class="kp-en" id="mc-kp-en"></div>
           <div class="word-note" style="text-align:left;font-size:.8rem">👆 Chạm vào từng từ để nghe riêng từ đó thật chậm — từ màu cam là từ khó nhé!</div>
           <div class="btn-row kp-btns">
             <button class="btn btn-blue" id="mc-btn-model">🔊 Mẫu</button>
-            <button class="btn btn-green" id="mc-btn-mic">🎤 Bé nói</button>
+            <button class="btn btn-green" id="mc-btn-mic">🎤 Gấu nói</button>
             <button class="btn btn-orange hidden" id="mc-btn-next">➡️ Tiếp</button>
             <button class="btn btn-ghost" id="mc-btn-fav">☆ Yêu thích</button>
           </div>
@@ -1296,7 +1194,7 @@
           <div class="heard" id="mc-heard"></div>
           <div class="feedback" id="mc-feedback"></div>
           <details class="rec-details">
-            <summary>🎙️ Ghi âm nghe lại giọng bé (tối đa 15 giây)</summary>
+            <summary>🎙️ Ghi âm nghe lại giọng Gấu (tối đa 15 giây)</summary>
             <div class="recorder" data-recorder>
               <div class="r-time" data-r-time>0:00 / 0:15</div>
               <div class="btn-row" style="margin-top:4px">
@@ -1305,13 +1203,13 @@
                 <button class="btn btn-blue hidden" data-r-play>▶️ Nghe lại</button>
                 <button class="btn btn-ghost hidden" data-r-dl>⬇️ Tải về</button>
               </div>
-              <div class="rec-note" data-r-note>Bấm Ghi âm, bé nói câu trên rồi bấm Dừng.</div>
+              <div class="rec-note" data-r-note>Bấm Ghi âm, Gấu nói câu trên rồi bấm Dừng.</div>
             </div>
           </details>
         </div>
         <div class="kid-panel chat-done hidden" id="mc-done">
           <div class="cd-emo" aria-hidden="true">🎉</div>
-          <div class="cd-title">Bé đối thoại xong rồi!</div>
+          <div class="cd-title">Gấu đối thoại xong rồi!</div>
           <div class="cd-stars" id="mc-done-stars">⭐⭐⭐</div>
           <p class="cd-text" id="mc-done-text"></p>
           <div class="btn-row">
@@ -1332,28 +1230,28 @@
           <div class="bear-face" id="mc-bear-face2" aria-hidden="true">🎤<span class="bear-acc"></span></div>
           <div class="bear-say">
             <div class="en" id="mcstage-intro-en">Welcome to the stage!</div>
-            <div class="vi" id="mcstage-intro-vi">Chào mừng bé lên sân khấu! Nói liền cả bài từ đầu đến cuối như một MC nhí thật nhé.</div>
+            <div class="vi" id="mcstage-intro-vi">Chào mừng Gấu lên sân khấu! Nói liền cả bài từ đầu đến cuối như một MC nhí thật nhé.</div>
           </div>
         </div>
         <div class="card dlg-card">
           <div class="dlg-head">
             <span class="hist-title">🎙️ Bài biểu diễn</span>
             <button class="btn btn-blue playall-btn" id="mcstage-btn-playall">▶️ Nghe cả bài</button>
-            <span class="dlg-tip">Câu đang biểu diễn sáng lên. Chạm vào một câu của bé để nhảy tới biểu diễn câu đó, hoặc bấm ⬅️ ➡️ bên dưới để chuyển câu.</span>
+            <span class="dlg-tip">Câu đang biểu diễn sáng lên. Chạm vào một câu của Gấu để nhảy tới biểu diễn câu đó, hoặc bấm ⬅️ ➡️ bên dưới để chuyển câu.</span>
           </div>
           <div id="mcstage-lines"></div>
         </div>
         <div class="kid-panel" id="mcstage-panel">
           <div class="kp-head">
             <span class="kp-emo" id="mcstage-kp-emo">🎤</span>
-            <span class="kp-label">Bé đang biểu diễn:</span>
+            <span class="kp-label">Gấu đang biểu diễn:</span>
             <span class="kp-vi" id="mcstage-kp-vi"></span>
           </div>
           <div class="kp-en" id="mcstage-kp-en"></div>
           <div class="btn-row kp-btns">
             <button class="btn btn-blue" id="mcstage-btn-model">🔊 Mẫu</button>
-            <button class="btn btn-green" id="mcstage-btn-mic">🎤 Bé nói</button>
-            <button class="btn btn-orange" id="mcstage-btn-done">✔️ Bé nói xong</button>
+            <button class="btn btn-green" id="mcstage-btn-mic">🎤 Gấu nói</button>
+            <button class="btn btn-orange" id="mcstage-btn-done">✔️ Gấu nói xong</button>
           </div>
           <div class="btn-row kp-btns kp-nav">
             <button class="btn btn-ghost" id="mcstage-btn-prev">⬅️ Câu trước</button>
@@ -1364,16 +1262,15 @@
           <div class="feedback" id="mcstage-feedback"></div>
         </div>
         <details class="card album-details">
-          <summary>🎙️ Ghi âm cả bài biểu diễn — lưu vào Album kỷ niệm</summary>
+          <summary>🎙️ Ghi âm cả bài biểu diễn — nghe lại giọng Gấu ngay tại đây</summary>
           <div class="recorder" style="margin-top:8px">
             <div class="r-time" id="mc-alb-time">0:00 / 3:00</div>
             <div class="btn-row" style="margin-top:4px">
               <button class="btn btn-pink" id="mc-alb-start">⏺️ Ghi âm cả bài</button>
               <button class="btn btn-yellow hidden" id="mc-alb-stop">⏹️ Dừng</button>
               <button class="btn btn-blue hidden" id="mc-alb-play">▶️ Nghe thử</button>
-              <button class="btn btn-green hidden" id="mc-alb-save">💾 Lưu vào Album</button>
             </div>
-            <div class="rec-note" id="mc-alb-note">Bấm Ghi âm cả bài trước khi bé biểu diễn, bé nói hết bài rồi bấm Dừng và Lưu vào Album nhé.</div>
+            <div class="rec-note" id="mc-alb-note">Bấm Ghi âm cả bài trước khi Gấu biểu diễn, nói hết bài rồi bấm Dừng và nghe lại mình nhé.</div>
           </div>
         </details>
       </section>
@@ -1383,7 +1280,7 @@
 <script>
 "use strict";
 /* ================= DATA: 40 kịch bản đóng vai (Phần 3 của cẩm nang) =================
-   Mỗi dòng: [người nói, tiếng Anh, tiếng Việt] — 0 = Gấu (vai người lớn/bạn), 1 = Bé */
+   Mỗi dòng: [người nói, tiếng Anh, tiếng Việt] — 0 = Gấu Trắng (vai người lớn/bạn), 1 = Gấu */
 const GROUPS = [
   {id:"home",  emo:"🏠", name:"Ở nhà",            sub:"At Home"},
   {id:"shop",  emo:"🛒", name:"Mua sắm & Ăn uống", sub:"Shopping & Eating"},
@@ -1397,27 +1294,27 @@ const GROUPS = [
 const SCRIPTS = [
 /* ---- Ở nhà ---- */
 {g:"home",emo:"🥗",t:"Giúp mẹ nấu ăn",te:"Helping Mom Cook",tip:"💡 Mẹo phát âm: chú ý âm cuối /s/ trong tomatoes và âm /ʃ/ (chu môi) trong wash.",lines:[
-[0,"I'm making a salad. Can you help me?","Mẹ đang làm sa-lát. Con giúp mẹ nhé?"],
-[1,"Yes! What can I do?","Vâng ạ! Con làm được gì ạ?"],
-[0,"Please wash these tomatoes.","Con rửa mấy quả cà chua này nhé."],
-[1,"Okay! Do I use cold water?","Vâng! Con dùng nước lạnh phải không ạ?"],
+[0,"I'm making a salad. Can you help me?","Mẹ đang làm sa-lát. Gấu giúp mẹ nhé?"],
+[1,"Yes! What can I do?","Vâng ạ! Gấu làm được gì ạ?"],
+[0,"Please wash these tomatoes.","Gấu rửa mấy quả cà chua này nhé."],
+[1,"Okay! Do I use cold water?","Vâng! Gấu dùng nước lạnh phải không ạ?"],
 [0,"Yes, wash them carefully.","Đúng rồi, rửa cẩn thận nhé."],
 [1,"All done! They are so clean now.","Xong rồi ạ! Giờ chúng sạch lắm rồi."],
-[0,"Thank you! You are a great chef!","Cảm ơn con! Con là đầu bếp tuyệt vời!"]]},
+[0,"Thank you! You are a great chef!","Cảm ơn Gấu! Gấu là đầu bếp tuyệt vời!"]]},
 {g:"home",emo:"🧸",t:"Tìm đồ chơi bị mất",te:"Finding a Lost Toy",tip:"💡 Mẹo phát âm: luyện âm cuối /t/ trong can't, not, backpack — bật hơi nhẹ ở cuối từ.",lines:[
-[1,"Mom, I can't find my teddy bear!","Mẹ ơi, con không tìm thấy gấu bông!"],
+[1,"Mom, I can't find my teddy bear!","Mẹ ơi, Gấu không tìm thấy gấu bông!"],
 [0,"Let's look for it together. Is it on your bed?","Mình cùng tìm nhé. Nó có trên giường không?"],
 [1,"No, it's not there.","Không ạ, nó không ở đó."],
 [0,"How about under the table?","Thế dưới gầm bàn thì sao?"],
-[1,"Let me check... No, just my ball.","Để con xem... Không, chỉ có quả bóng thôi."],
-[0,"Look! It's inside your backpack!","Nhìn kìa! Nó ở trong ba lô của con kìa!"],
-[1,"Yay! Thank you, Mom!","Hoan hô! Con cảm ơn mẹ!"]]},
+[1,"Let me check... No, just my ball.","Để Gấu xem... Không, chỉ có quả bóng thôi."],
+[0,"Look! It's inside your backpack!","Nhìn kìa! Nó ở trong ba lô của Gấu kìa!"],
+[1,"Yay! Thank you, Mom!","Hoan hô! Gấu cảm ơn mẹ!"]]},
 {g:"home",emo:"👕",t:"Chọn quần áo đi chơi",te:"Choosing Clothes",tip:"💡 Mẹo phát âm: chú ý âm /ʃ/ trong shirt, should và âm cuối /t/ trong jacket, white.",lines:[
 [0,"We are going to the park. Let's get dressed!","Mình sắp đi công viên. Thay đồ thôi!"],
-[1,"Can I wear my red T-shirt?","Con mặc áo phông đỏ được không ạ?"],
+[1,"Can I wear my red T-shirt?","Gấu mặc áo phông đỏ được không ạ?"],
 [0,"Sure! It's a bit windy today.","Được chứ! Hôm nay hơi có gió đấy."],
-[1,"Should I wear a jacket?","Con có nên mặc áo khoác không ạ?"],
-[0,"Good idea! Put on your yellow jacket.","Ý hay đấy! Mặc áo khoác vàng đi con."],
+[1,"Should I wear a jacket?","Gấu có nên mặc áo khoác không ạ?"],
+[0,"Good idea! Put on your yellow jacket.","Ý hay đấy! Mặc áo khoác vàng đi Gấu."],
 [1,"Okay! And my white sneakers too!","Vâng! Và cả giày thể thao trắng nữa!"]]},
 {g:"home",emo:"🩺",t:"Chơi bác sĩ khám bệnh",te:"Playing Doctor",tip:"💡 Mẹo phát âm: ache đọc là /eɪk/ với âm /k/ ở cuối, giống cake.",lines:[
 [1,"Hello! What's wrong with you today?","Chào cô! Hôm nay cô bị làm sao thế?"],
@@ -1427,33 +1324,33 @@ const SCRIPTS = [
 [1,"Don't worry. Drink warm water and rest.","Đừng lo. Cô hãy uống nước ấm và nghỉ ngơi nhé."],
 [0,"Thank you, Doctor! I feel better already.","Cảm ơn bác sĩ! Tôi thấy đỡ hơn rồi."]]},
 {g:"home",emo:"📖",t:"Chọn sách trước khi ngủ",te:"Bedtime Story",tip:"💡 Mẹo phát âm: âm /ð/ trong that, this, the — đặt lưỡi nhẹ giữa hai hàm răng.",lines:[
-[0,"Time for bed! Pick one book, please.","Đến giờ ngủ rồi! Chọn một quyển sách đi con."],
-[1,"I want to read the dinosaur book!","Con muốn đọc quyển khủng long cơ!"],
+[0,"Time for bed! Pick one book, please.","Đến giờ ngủ rồi! Chọn một quyển sách đi Gấu."],
+[1,"I want to read the dinosaur book!","Gấu muốn đọc quyển khủng long cơ!"],
 [0,"We read that last night. How about this one?","Tối qua mình đọc rồi mà. Quyển này thì sao?"],
 [1,"Oh, it's about a little bunny!","Ồ, nó nói về một chú thỏ nhỏ!"],
 [0,"Yes! Hop under the blanket and listen.","Đúng rồi! Chui vào chăn và nghe mẹ đọc nhé."],
 [1,"Yay! Please do the funny voices, Mom!","Hoan hô! Mẹ giả giọng hài hước nhé!"]]},
 /* ---- Mua sắm & Ăn uống ---- */
 {g:"shop",emo:"🍦",t:"Mua kem",te:"Buying Ice Cream",tip:"💡 Mẹo phát âm: âm /s/ trong ice và trọng âm của chocolate — đọc gọn 2 âm tiết: CHOC-late.",lines:[
-[0,"Hello! Welcome to my ice cream shop!","Chào bé! Chào mừng đến tiệm kem!"],
-[1,"Hi! Can I have some ice cream, please?","Chào cô! Cho con một cây kem nhé ạ?"],
-[0,"Sure! What flavor would you like?","Được chứ! Con thích vị gì nào?"],
+[0,"Hello! Welcome to my ice cream shop!","Chào Gấu! Chào mừng Gấu đến tiệm kem của cô!"],
+[1,"Hi! Can I have some ice cream, please?","Chào cô! Cho Gấu một cây kem nhé ạ?"],
+[0,"Sure! What flavor would you like?","Được chứ! Gấu thích vị gì nào?"],
 [1,"Chocolate and strawberry, please!","Vị sô-cô-la và dâu tây ạ!"],
-[0,"In a cup or a cone?","Đựng trong cốc hay ốc quế con?"],
+[0,"In a cup or a cone?","Đựng trong cốc hay ốc quế Gấu?"],
 [1,"A cone, please! How much is it?","Ốc quế ạ! Bao nhiêu tiền thế cô?"],
-[0,"Two dollars. Here you go!","2 đô la. Của con đây!"],
-[1,"Thank you! Yummy!","Con cảm ơn ạ! Ngon quá!"]]},
+[0,"Two dollars. Here you go!","2 đô la. Của Gấu đây!"],
+[1,"Thank you! Yummy!","Gấu cảm ơn ạ! Ngon quá!"]]},
 {g:"shop",emo:"🍎",t:"Đi siêu thị mua hoa quả",te:"At the Supermarket",tip:"💡 Mẹo phát âm: nhấn rõ âm cuối số nhiều /z/ hoặc /s/ trong apples, bananas, grapes.",lines:[
-[0,"We need some fruit. What do you like?","Mình cần mua ít hoa quả. Con thích gì?"],
-[1,"I love apples and bananas!","Con thích táo và chuối!"],
-[0,"Okay, can you pick four red apples?","Được, con chọn 4 quả táo đỏ giúp mẹ nhé?"],
+[0,"We need some fruit. What do you like?","Mình cần mua ít hoa quả. Gấu thích gì?"],
+[1,"I love apples and bananas!","Gấu thích táo và chuối!"],
+[0,"Okay, can you pick four red apples?","Được, Gấu chọn 4 quả táo đỏ giúp mẹ nhé?"],
 [1,"One, two, three, four. Here they are!","Một, hai, ba, bốn. Đây ạ!"],
-[0,"Great job! Put them in the basket.","Giỏi lắm! Bỏ vào giỏ đi con."],
+[0,"Great job! Put them in the basket.","Giỏi lắm! Bỏ vào giỏ đi Gấu."],
 [1,"Can we buy grapes too, please?","Mình mua thêm nho nữa được không ạ?"],
 [0,"Yes, let's get the green ones.","Được, lấy chùm màu xanh nhé."]]},
 {g:"shop",emo:"🍝",t:"Gọi món ở nhà hàng",te:"At a Restaurant",tip:"💡 Mẹo phát âm: luyện âm /dʒ/ (giống 'gi' cong lưỡi) trong orange juice.",lines:[
 [0,"Good evening! Are you ready to order?","Chào quý khách! Quý khách sẵn sàng gọi món chưa?"],
-[1,"Yes! I would like some spaghetti, please.","Rồi ạ! Cho con một đĩa mì Ý nhé."],
+[1,"Yes! I would like some spaghetti, please.","Rồi ạ! Cho Gấu một đĩa mì Ý nhé."],
 [0,"Anything to drink?","Quý khách có muốn gọi đồ uống không?"],
 [1,"Orange juice, please. No ice!","Nước cam ạ. Không đá nhé!"],
 [0,"Okay, one spaghetti and one orange juice.","Vâng, một mì Ý và một nước cam."],
@@ -1461,18 +1358,18 @@ const SCRIPTS = [
 [0,"Just ten minutes!","Chỉ 10 phút thôi ạ!"]]},
 {g:"shop",emo:"🚒",t:"Ở cửa hàng đồ chơi",te:"At the Toy Store",tip:"💡 Mẹo phát âm: luyện cụm phụ âm /tr/ trong truck và /sm/ trong small.",lines:[
 [1,"Wow! Look at that big fire truck!","Oa! Nhìn chiếc xe cứu hỏa to kia kìa!"],
-[0,"It's very cool! Do you like it?","Ngầu quá! Con thích nó à?"],
-[1,"Yes! Can I buy it, please?","Vâng! Mẹ mua cho con được không ạ?"],
-[0,"Remember our rule? Only one small toy today.","Con nhớ quy tắc không? Hôm nay chỉ mua một món nhỏ thôi."],
+[0,"It's very cool! Do you like it?","Ngầu quá! Gấu thích nó à?"],
+[1,"Yes! Can I buy it, please?","Vâng! Mẹ mua cho Gấu được không ạ?"],
+[0,"Remember our rule? Only one small toy today.","Gấu nhớ quy tắc không? Hôm nay chỉ mua một món nhỏ thôi."],
 [1,"Oh, okay. How about this little race car?","Ồ, vâng ạ. Thế chiếc xe đua nhỏ này thì sao?"],
 [0,"That one is great! Let's go pay for it.","Chiếc đó tuyệt đấy! Ra quầy thanh toán thôi."]]},
 {g:"shop",emo:"🧁",t:"Mua bánh ở tiệm bánh",te:"At the Bakery",tip:"💡 Mẹo phát âm: chú ý âm cuối /d/ trong round và âm /k/ trong cake.",lines:[
 [0,"Good morning! Everything smells so good, right?","Chào buổi sáng! Bánh thơm quá phải không?"],
 [1,"Yes! What is that round cake?","Vâng ạ! Cái bánh tròn kia là bánh gì thế ạ?"],
 [0,"That's a blueberry muffin.","Đó là bánh nướng việt quất."],
-[1,"Can I have two muffins, please?","Cho con 2 cái bánh nướng nhé ạ?"],
-[0,"Sure! One for you and one for Mom?","Được chứ! Một cái cho con và một cái cho mẹ à?"],
-[1,"Yes! Here is the money. Thank you!","Đúng rồi ạ! Tiền đây ạ. Con cảm ơn ạ!"]]},
+[1,"Can I have two muffins, please?","Cho Gấu 2 cái bánh nướng nhé ạ?"],
+[0,"Sure! One for you and one for Mom?","Được chứ! Một cái cho Gấu và một cái cho mẹ à?"],
+[1,"Yes! Here is the money. Thank you!","Đúng rồi ạ! Tiền đây ạ. Gấu cảm ơn ạ!"]]},
 /* ---- Trường học & Bạn bè ---- */
 {g:"school",emo:"👋",t:"Làm quen bạn mới",te:"Making a New Friend",tip:"💡 Mẹo phát âm: nối âm tự nhiên trong How old are you? và âm cuối /v/ trong five.",lines:[
 [1,"Hi! Are you new here?","Chào bạn! Bạn mới đến đây à?"],
@@ -1490,10 +1387,10 @@ const SCRIPTS = [
 [0,"No problem!","Không có gì đâu!"]]},
 {g:"school",emo:"🙋",t:"Xin phép cô giáo",te:"Asking the Teacher",tip:"💡 Mẹo phát âm: luyện âm /θ/ (thè lưỡi nhẹ) trong bathroom.",lines:[
 [1,"Excuse me, teacher!","Thưa cô ạ!"],
-[0,"Yes, sweetie? What do you need?","Sao thế con? Con cần gì nào?"],
-[1,"May I go to the bathroom, please?","Cho con đi vệ sinh được không ạ?"],
-[0,"Sure, go ahead. Remember to wash your hands!","Được chứ, con đi đi. Nhớ rửa tay nhé!"],
-[1,"Yes, teacher! And can I drink some water too?","Vâng ạ! Và con uống chút nước nữa được không ạ?"],
+[0,"Yes, sweetie? What do you need?","Sao thế Gấu? Gấu cần gì nào?"],
+[1,"May I go to the bathroom, please?","Cho Gấu đi vệ sinh được không ạ?"],
+[0,"Sure, go ahead. Remember to wash your hands!","Được chứ, Gấu đi đi. Nhớ rửa tay nhé!"],
+[1,"Yes, teacher! And can I drink some water too?","Vâng ạ! Và Gấu uống chút nước nữa được không ạ?"],
 [0,"Of course! Come back quickly.","Tất nhiên rồi! Quay lại nhanh nhé."]]},
 {g:"school",emo:"🍪",t:"Chia sẻ đồ ăn giờ ra chơi",te:"Sharing Snacks",tip:"💡 Mẹo phát âm: luyện âm /ʃ/ trong delicious và sharing.",lines:[
 [0,"Mmm, your cookies look delicious!","Ừm, bánh quy của bạn trông ngon quá!"],
@@ -1513,18 +1410,18 @@ const SCRIPTS = [
 {g:"out",emo:"🎠",t:"Chơi ở công viên",te:"At the Playground",tip:"💡 Mẹo phát âm: luyện âm /sw/ trong swing và /fl/ trong flying.",lines:[
 [1,"Look! The swing is free!","Nhìn kìa! Xích đu đang trống kìa!"],
 [0,"Let's run over there!","Chạy ra đó thôi!"],
-[1,"Can you push me, please?","Mẹ đẩy con đi ạ?"],
+[1,"Can you push me, please?","Mẹ đẩy Gấu đi ạ?"],
 [0,"Hold on tight! Ready? One, two, three!","Bám chặt vào nhé! Sẵn sàng chưa? Một, hai, ba!"],
-[1,"Wheee! Higher, please! I can touch the sky!","Ôi đã quá! Cao hơn nữa đi ạ! Con chạm được bầu trời rồi!"],
-[0,"You're flying like a bird!","Con đang bay như một chú chim vậy!"]]},
+[1,"Wheee! Higher, please! I can touch the sky!","Ôi đã quá! Cao hơn nữa đi ạ! Gấu chạm được bầu trời rồi!"],
+[0,"You're flying like a bird!","Gấu đang bay như một chú chim vậy!"]]},
 {g:"out",emo:"🦒",t:"Đi sở thú",te:"At the Zoo",tip:"💡 Mẹo phát âm: chú ý âm /dʒ/ trong giraffe và âm /v/ trong leaves.",lines:[
 [1,"Look at the giraffe! Its neck is so long!","Nhìn con hươu cao cổ kìa! Cổ nó dài quá!"],
 [0,"Yes! What is it eating?","Đúng rồi! Nó đang ăn gì thế?"],
 [1,"It's eating green leaves from the tree.","Nó đang ăn lá xanh trên cây ạ."],
-[0,"What animal do you want to see next?","Tiếp theo con muốn xem con vật nào?"],
+[0,"What animal do you want to see next?","Tiếp theo Gấu muốn xem con vật nào?"],
 [1,"Let's go see the monkeys! They are so funny.","Đi xem khỉ đi ạ! Chúng hài hước lắm."],
 [0,"Good idea! Follow the sign this way.","Ý hay đấy! Đi theo biển chỉ dẫn lối này nhé."]]},
-{g:"out",emo:"🆘",t:"Khi bị lạc — an toàn",te:"Safety: Getting Lost",tip:"💡 Mẹo phát âm: tập nói rõ ràng, chậm rãi cụm I can't find my mom — đây là kỹ năng an toàn quan trọng cho bé.",lines:[
+{g:"out",emo:"🆘",t:"Khi bị lạc — an toàn",te:"Safety: Getting Lost",tip:"💡 Mẹo phát âm: tập nói rõ ràng, chậm rãi cụm I can't find my mom — đây là kỹ năng an toàn quan trọng cho Gấu.",lines:[
 [1,"Excuse me, I can't find my mom.","Cô/chú ơi, cháu không tìm thấy mẹ."],
 [0,"Don't cry, I can help you. What's your name?","Đừng khóc, chú sẽ giúp cháu. Cháu tên gì?"],
 [1,"I'm seven. My name is on my backpack.","Cháu 7 tuổi. Tên cháu ở trên ba lô ạ."],
@@ -1539,26 +1436,26 @@ const SCRIPTS = [
 [1,"Yes, open it!","Được chứ, mở đi!"],
 [0,"A puzzle! I love it! Let's eat some cake!","Một bộ xếp hình! Mình thích lắm! Đi ăn bánh kem thôi!"]]},
 {g:"out",emo:"🦷",t:"Đi khám nha sĩ",te:"At the Dentist",tip:"💡 Mẹo phát âm: luyện âm /θ/ trong teeth và âm /ʃ/ trong shiny, brush.",lines:[
-[0,"Hello! Hop up on the big chair, please.","Chào con! Trèo lên chiếc ghế lớn này nào."],
+[0,"Hello! Hop up on the big chair, please.","Chào Gấu! Trèo lên chiếc ghế lớn này nào."],
 [1,"Okay! Will it hurt?","Vâng! Có đau không ạ?"],
 [0,"Not at all! Open wide like a lion, please!","Không đau chút nào! Há to như chú sư tử nào!"],
 [1,"Ahhhh!","Aaaaa!"],
-[0,"Wow, your teeth are so shiny and clean!","Oa, răng con sáng bóng và sạch quá!"],
-[1,"Yay! I brush them twice a day!","Hoan hô! Con đánh răng 2 lần mỗi ngày đấy!"]]},
+[0,"Wow, your teeth are so shiny and clean!","Oa, răng Gấu sáng bóng và sạch quá!"],
+[1,"Yay! I brush them twice a day!","Hoan hô! Gấu đánh răng 2 lần mỗi ngày đấy!"]]},
 /* ---- Người thân ---- */
 {g:"family",emo:"📱",t:"Gọi video cho ông bà",te:"Video Calling Grandparents",tip:"💡 Mẹo phát âm: chú ý âm cuối /s/ trong miss, kiss và âm /dr/ trong drawing.",lines:[
-[0,"Hello, my sweetie! I miss you so much!","Chào cháu yêu! Bà nhớ cháu quá!"],
-[1,"Hi Grandma! I miss you too!","Con chào bà ạ! Con cũng nhớ bà lắm!"],
+[0,"Hello, my sweetie! I miss you so much!","Chào Gấu yêu! Bà nhớ Gấu quá!"],
+[1,"Hi Grandma! I miss you too!","Gấu chào bà ạ! Gấu cũng nhớ bà lắm!"],
 [0,"What are you doing right now?","Cháu đang làm gì thế?"],
-[1,"I'm drawing a picture of a big cat.","Con đang vẽ tranh một chú mèo to ạ."],
+[1,"I'm drawing a picture of a big cat.","Gấu đang vẽ tranh một chú mèo to ạ."],
 [0,"Oh, show me! Wow, it's so colorful!","Ồ, cho bà xem nào! Oa, nhiều màu sắc quá!"],
-[1,"When will you visit us, Grandma?","Bao giờ bà sang thăm nhà con ạ?"],
+[1,"When will you visit us, Grandma?","Bao giờ bà sang thăm nhà Gấu ạ?"],
 [0,"This Sunday! Blow me a kiss!","Chủ nhật này nhé! Hôn gió bà một cái nào!"]]},
 {g:"family",emo:"🏡",t:"Đến thăm nhà ông bà",te:"Visiting Grandparents",tip:"💡 Mẹo phát âm: từ knock không đọc âm /k/ câm ở đầu — đọc là /nɑːk/.",lines:[
 [1,"Knock, knock! Surprise!","Cốc, cốc! Bất ngờ chưa ạ!"],
-[0,"Oh! Welcome! Give Grandpa a big hug!","Ồ! Chào mừng cháu! Ôm ông một cái thật chặt nào!"],
-[1,"Here are some oranges from Mom.","Đây là mấy quả cam mẹ con gửi biếu ông ạ."],
-[0,"Thank you! Are you hungry?","Cảm ơn cháu! Cháu có đói không?"],
+[0,"Oh! Welcome! Give Grandpa a big hug!","Ồ, Gấu đến rồi! Ôm ông một cái thật chặt nào!"],
+[1,"Here are some oranges from Mom.","Đây là mấy quả cam mẹ Gấu gửi biếu ông ạ."],
+[0,"Thank you! Are you hungry?","Cảm ơn Gấu! Gấu có đói không?"],
 [1,"A little bit. Do you have any cookies?","Một chút ạ. Ông có bánh quy không ạ?"],
 [0,"Always! Come to the kitchen with me.","Lúc nào cũng có! Vào bếp với ông nào."]]},
 {g:"family",emo:"🏎️",t:"Chơi cùng anh chị em họ",te:"Playing with a Cousin",tip:"💡 Mẹo phát âm: âm cuối /st/ trong fast và âm /r/ cong lưỡi nhẹ trong race, red.",lines:[
@@ -1569,50 +1466,50 @@ const SCRIPTS = [
 [0,"Whoa, your car is winning!","Ôi, xe của em sắp thắng rồi!"],
 [1,"Yay! I won! Let's race again!","Hoan hô! Em thắng rồi! Đua lại lần nữa đi!"]]},
 {g:"family",emo:"🎁",t:"Nhận quà từ cô chú",te:"Receiving a Gift",tip:"💡 Mẹo phát âm: luyện âm /θ/ trong something, thank và âm cuối /ts/ trong paints.",lines:[
-[0,"Hi kiddo! I brought something for you.","Chào nhóc! Cô/chú có mang quà cho con nè."],
+[0,"Hi kiddo! I brought something for you.","Chào nhóc! Cô/chú có mang quà cho Gấu nè."],
 [1,"Really? What is it?","Thật ạ? Cái gì thế ạ?"],
-[0,"Open it and see!","Mở ra xem đi con!"],
+[0,"Open it and see!","Mở ra xem đi Gấu!"],
 [1,"Wow! A set of watercolor paints!","Oa! Một bộ màu nước!"],
-[0,"Do you like it?","Con có thích không?"],
-[1,"I love it! Thank you so much!","Con thích lắm ạ! Con cảm ơn cô/chú nhiều lắm!"]]},
+[0,"Do you like it?","Gấu có thích không?"],
+[1,"I love it! Thank you so much!","Gấu thích lắm ạ! Gấu cảm ơn cô/chú nhiều lắm!"]]},
 {g:"family",emo:"🌈",t:"Kể cho bố nghe về trường",te:"Telling Dad About School",tip:"💡 Mẹo phát âm: chú ý âm cuối /d/ trong painted, proud và âm /ŋ/ trong sang, song.",lines:[
-[0,"Welcome home! How was school today?","Chào mừng về nhà! Hôm nay đi học thế nào con?"],
+[0,"Welcome home! How was school today?","Chào mừng về nhà! Hôm nay đi học thế nào Gấu?"],
 [1,"It was awesome, Dad!","Tuyệt lắm bố ạ!"],
-[0,"What did you do?","Con đã làm những gì thế?"],
-[1,"We sang a song and painted a rainbow.","Bọn con hát một bài hát và vẽ cầu vồng."],
-[0,"Did you eat all your lunch?","Con có ăn hết bữa trưa không?"],
+[0,"What did you do?","Gấu đã làm những gì thế?"],
+[1,"We sang a song and painted a rainbow.","Bọn Gấu hát một bài hát và vẽ cầu vồng."],
+[0,"Did you eat all your lunch?","Gấu có ăn hết bữa trưa không?"],
 [1,"Yes! Even the broccoli!","Có ạ! Ăn hết cả bông cải xanh luôn!"],
-[0,"High five! I'm so proud of you!","Đập tay nào! Bố tự hào về con lắm!"]]},
+[0,"High five! I'm so proud of you!","Đập tay nào! Bố tự hào về Gấu lắm!"]]},
 /* ---- Dịch vụ & An toàn ---- */
 {g:"service",emo:"💇",t:"Đi cắt tóc",te:"At the Hair Salon",tip:"💡 Mẹo phát âm: luyện âm /ʃ/ trong short, brush và âm cuối /t/ trong cut, sit.",lines:[
-[0,"Hello! Are you ready for a cool haircut?","Chào con! Sẵn sàng cho một kiểu tóc thật ngầu chưa?"],
+[0,"Hello! Are you ready for a cool haircut?","Chào Gấu! Sẵn sàng cho một kiểu tóc thật ngầu chưa?"],
 [1,"Yes, please! Don't cut it too short.","Vâng ạ! Đừng cắt ngắn quá nhé ạ."],
-[0,"Deal! Please sit very still, okay?","Chốt nhé! Con ngồi thật yên nhé?"],
-[1,"Okay! Oops, the hair is tickling my nose!","Vâng! Ối, tóc làm nhột mũi con quá!"],
-[0,"Haha, let me brush it off. All done! Look in the mirror!","Haha, để cô/chú phủi đi. Xong rồi! Nhìn vào gương đi con!"],
-[1,"Wow, I look so pretty! Thank you!","Oa, trông con xinh quá! Con cảm ơn ạ!"]]},
+[0,"Deal! Please sit very still, okay?","Chốt nhé! Gấu ngồi thật yên nhé?"],
+[1,"Okay! Oops, the hair is tickling my nose!","Vâng! Ối, tóc làm nhột mũi Gấu quá!"],
+[0,"Haha, let me brush it off. All done! Look in the mirror!","Haha, để cô/chú phủi đi. Xong rồi! Nhìn vào gương đi Gấu!"],
+[1,"Wow, I look so pretty! Thank you!","Oa, trông Gấu xinh quá! Gấu cảm ơn ạ!"]]},
 {g:"service",emo:"📚",t:"Đi thư viện mượn sách",te:"At the Library",tip:"💡 Mẹo phát âm: luyện âm /kw/ trong quiet và âm cuối /lf/ trong shelf.",lines:[
 [1,"Shhh! We have to be quiet here.","Suỵt! Ở đây mình phải giữ yên lặng."],
-[0,"Hello! Can I help you find a book?","Chào con! Cô giúp con tìm sách nhé?"],
+[0,"Hello! Can I help you find a book?","Chào Gấu! Cô giúp Gấu tìm sách nhé?"],
 [1,"Yes, please. Where are the animal books?","Vâng ạ. Sách về động vật ở đâu ạ?"],
 [0,"They are on that low shelf over there.","Chúng ở trên cái kệ thấp đằng kia kìa."],
-[1,"I found one! Can I borrow this book?","Con tìm thấy rồi! Con mượn quyển này được không ạ?"],
-[0,"Sure! Give me your library card, please.","Được chứ! Đưa cô thẻ thư viện của con nào."]]},
+[1,"I found one! Can I borrow this book?","Gấu tìm thấy rồi! Gấu mượn quyển này được không ạ?"],
+[0,"Sure! Give me your library card, please.","Được chứ! Đưa cô thẻ thư viện của Gấu nào."]]},
 {g:"service",emo:"🐶",t:"Chào hỏi bác hàng xóm",te:"Greeting a Neighbor",tip:"💡 Mẹo phát âm: walk không đọc âm /l/ — đọc là /wɔːk/, chú ý âm cuối /k/.",lines:[
-[0,"Good afternoon! Walking your dog?","Chào buổi chiều! Con đang dắt chó đi dạo à?"],
+[0,"Good afternoon! Walking your dog?","Chào buổi chiều! Gấu đang dắt chó đi dạo à?"],
 [1,"Yes! His name is Milo.","Vâng ạ! Bạn ấy tên là Milo."],
 [0,"What a cute puppy! How old is he?","Chú cún dễ thương quá! Nó mấy tuổi rồi?"],
 [1,"He is one year old. He loves to run!","Bạn ấy 1 tuổi ạ. Bạn ấy thích chạy lắm!"],
 [0,"Have a nice walk, you two!","Hai bạn đi dạo vui vẻ nhé!"],
-[1,"Thank you! Have a nice day!","Con cảm ơn! Chúc bác một ngày tốt lành ạ!"]]},
+[1,"Thank you! Have a nice day!","Gấu cảm ơn! Chúc bác một ngày tốt lành ạ!"]]},
 {g:"service",emo:"🚌",t:"Đi xe buýt",te:"Taking the Bus",tip:"💡 Mẹo phát âm: âm /dr/ trong driver và âm dài /iː/ trong seat — đừng nhầm với sit.",lines:[
 [0,"Good morning! Step up carefully!","Chào buổi sáng! Bước lên cẩn thận nhé!"],
-[1,"Good morning!","Con chào bác ạ!"],
-[0,"Where are you going today?","Hôm nay con đi đâu thế?"],
-[1,"I'm going to the museum with my mom!","Con đi bảo tàng với mẹ con ạ!"],
+[1,"Good morning!","Gấu chào bác ạ!"],
+[0,"Where are you going today?","Hôm nay Gấu đi đâu thế?"],
+[1,"I'm going to the museum with my mom!","Gấu đi bảo tàng với mẹ ạ!"],
 [0,"That sounds fun! Find a seat and hold on!","Nghe vui đấy! Tìm chỗ ngồi và bám chắc nhé!"],
-[1,"Yay! I got the window seat!","Hoan hô! Con ngồi được chỗ cạnh cửa sổ rồi!"]]},
-{g:"service",emo:"🍬",t:"An toàn: Người lạ cho kẹo",te:"Safety: Stranger Danger",tip:"💡 Mẹo an toàn: dạy bé nói thật to, dứt khoát chữ No! và Stop! để tạo phản xạ tự vệ.",lines:[
+[1,"Yay! I got the window seat!","Hoan hô! Gấu ngồi được chỗ cạnh cửa sổ rồi!"]]},
+{g:"service",emo:"🍬",t:"An toàn: Người lạ cho kẹo",te:"Safety: Stranger Danger",tip:"💡 Mẹo an toàn: dạy Gấu nói thật to, dứt khoát chữ No! và Stop! để tạo phản xạ tự vệ.",lines:[
 [0,"Hey little one, do you want some candy?","Này bé ơi, cháu có muốn ăn kẹo không?"],
 [1,"No, thank you!","Không, cháu cảm ơn ạ!"],
 [0,"Come here, I have more in my car!","Lại đây đi, chú có nhiều lắm ở trong xe kìa!"],
@@ -1649,7 +1546,7 @@ const SCRIPTS = [
 [1,"Don't cry. Let's ask the teacher for a Band-Aid.","Đừng khóc nhé. Đi bảo cô giáo dán băng cá nhân nào."],
 [0,"Thank you. You're a good friend.","Cảm ơn bạn. Bạn là một người bạn tốt."]]},
 {g:"friends",emo:"🦸",t:"Siêu anh hùng giải cứu",te:"Pretend Play: Superheroes",tip:"💡 Mẹo phát âm: luyện âm /dʒ/ trong giant và âm /θ/ ở cuối từ strength.",lines:[
-[1,"Look out! A giant monster is coming!","Coi chừng! Một con quái vật khổng lồ đang tới kìa!"],
+[1,"Look out! A giant monster is coming!","Coi chừng! Một Gấu quái vật khổng lồ đang tới kìa!"],
 [0,"Oh no! What is your superpower?","Ôi không! Siêu năng lực của bạn là gì?"],
 [1,"I can fly and freeze things! Whoosh!","Mình có thể bay và đóng băng mọi thứ! Vù!"],
 [0,"Cool! I have super strength!","Ngầu quá! Mình có siêu sức mạnh!"],
@@ -1657,21 +1554,21 @@ const SCRIPTS = [
 [0,"We did it! High five, partner!","Mình làm được rồi! Đập tay nào, đồng đội!"]]},
 /* ---- Khám phá Thế giới ---- */
 {g:"world",emo:"🐰",t:"Đưa thú cưng đi thú y",te:"At the Vet",tip:"💡 Mẹo phát âm: luyện âm /ʃ/ trong patient và âm cuối /d/ trong cold.",lines:[
-[0,"Hello! Who is this cute little patient?","Chào con! Bệnh nhân nhỏ dễ thương này là ai thế?"],
-[1,"This is my bunny, Snowball.","Đây là chú thỏ của con, tên là Snowball ạ."],
+[0,"Hello! Who is this cute little patient?","Chào Gấu! Bệnh nhân nhỏ dễ thương này là ai thế?"],
+[1,"This is my bunny, Snowball.","Đây là chú thỏ của Gấu, tên là Snowball ạ."],
 [0,"What's wrong with Snowball?","Snowball bị làm sao thế?"],
 [1,"He doesn't want to eat his carrots.","Bạn ấy không chịu ăn cà rốt ạ."],
 [0,"Let me check his ears and tummy. Oh, he just has a tiny cold.","Để bác kiểm tra tai và bụng nhé. Ồ, bạn ấy chỉ bị cảm nhẹ thôi."],
 [1,"Phew! I'm so glad he's okay!","Phù! May quá, bạn ấy không sao!"]]},
 {g:"world",emo:"🏖️",t:"Đi biển",te:"At the Beach",tip:"💡 Mẹo phát âm: luyện âm /ʃ/ trong seashells và âm /tʃ/ trong beach, touch, pinch.",lines:[
 [1,"Yay, we're at the beach! The water is so blue!","Hoan hô, đến biển rồi! Nước xanh quá!"],
-[0,"Wait! Let's put on sunscreen first.","Đợi đã! Bôi kem chống nắng trước đã con."],
+[0,"Wait! Let's put on sunscreen first.","Đợi đã! Bôi kem chống nắng trước đã Gấu."],
 [1,"Okay! Can we collect seashells after?","Vâng ạ! Xong rồi mình đi nhặt vỏ sò nhé?"],
 [0,"Sure! Look, there's a tiny crab!","Được chứ! Nhìn kìa, có một chú cua nhỏ kìa!"],
 [1,"Whoa, it's walking sideways! So funny!","Ôi, nó đi ngang kìa! Hài hước quá!"],
 [0,"Don't touch it, or it might pinch you!","Đừng chạm vào nhé, kẻo nó kẹp đấy!"]]},
 {g:"world",emo:"🍿",t:"Đi xem phim ở rạp",te:"At the Movie Theater",tip:"💡 Mẹo phát âm: chú ý âm cuối /ts/ trong tickets, lights và âm /p/ bật hơi trong popcorn.",lines:[
-[0,"Here are our tickets! Are you excited?","Vé của mình đây! Con có hào hứng không?"],
+[0,"Here are our tickets! Are you excited?","Vé của mình đây! Gấu có hào hứng không?"],
 [1,"Super excited! Can we buy some popcorn?","Siêu hào hứng luôn! Mình mua ít bỏng ngô được không ạ?"],
 [0,"Sure! Sweet or salty?","Được chứ! Vị ngọt hay vị mặn?"],
 [1,"Sweet caramel, please!","Vị caramel ngọt ạ!"],
@@ -1679,10 +1576,10 @@ const SCRIPTS = [
 [1,"Shhh! Let's enjoy the show!","Suỵt! Cùng xem phim thôi!"]]},
 {g:"world",emo:"🦋",t:"Tưới cây trong vườn",te:"Watering the Plants",tip:"💡 Mẹo phát âm: luyện âm /θ/ trong thirsty và cụm phụ âm /pl/ trong plant.",lines:[
 [0,"The flowers look thirsty today.","Hôm nay mấy bông hoa trông có vẻ khát nước rồi."],
-[1,"I can help! Where is the watering can?","Con giúp được ạ! Bình tưới cây ở đâu ạ?"],
+[1,"I can help! Where is the watering can?","Gấu giúp được ạ! Bình tưới cây ở đâu ạ?"],
 [0,"It's right next to the red pot.","Nó ở ngay cạnh cái chậu màu đỏ kìa."],
-[1,"Got it! Should I pour a lot of water?","Thấy rồi ạ! Con có nên đổ nhiều nước không ạ?"],
-[0,"Just a little bit for each plant.","Mỗi cây một chút thôi con."],
+[1,"Got it! Should I pour a lot of water?","Thấy rồi ạ! Gấu có nên đổ nhiều nước không ạ?"],
+[0,"Just a little bit for each plant.","Mỗi cây một chút thôi Gấu."],
 [1,"Look! A little butterfly just landed on the flower!","Nhìn kìa! Một chú bướm nhỏ vừa đậu lên bông hoa kìa!"]]},
 {g:"world",emo:"🧺",t:"Đi dã ngoại",te:"Going on a Picnic",tip:"💡 Mẹo phát âm: luyện âm cuối /ts/ trong ants và âm /dʒ/ trong juice.",lines:[
 [0,"What a sunny day for a picnic!","Một ngày nắng thật đẹp để đi dã ngoại!"],
@@ -1695,7 +1592,7 @@ const SCRIPTS = [
 SCRIPTS.forEach(function(s,i){ s.id = i; });
 
 /* ================= DATA: 80 câu ngắn (Phần 1 + 2) =================
-   Mỗi mục: [emoji, [người nói, EN, VI] x2] — 0 = Gấu/người lớn, 1 = Bé */
+   Mỗi mục: [emoji, [người nói, EN, VI] x2] — 0 = Gấu Trắng/người lớn, 1 = Gấu */
 const QGROUPS = [
   {id:"q-morning", emo:"🌅", name:"Buổi sáng đi học", sub:"Morning Routine"},
   {id:"q-food",    emo:"🍚", name:"Bữa ăn & Đồ ăn",  sub:"Meals & Food"},
@@ -1708,89 +1605,89 @@ const QGROUPS = [
 ];
 const QUICK = {
 "q-morning":[
-["⏰",[0,"Good morning! Time to wake up.","Chào buổi sáng! Dậy thôi con."],[1,"Five more minutes, please!","Cho con thêm 5 phút nữa đi ạ!"]],
-["🪥",[0,"Did you brush your teeth?","Con đánh răng chưa?"],[1,"Yes, I did! Look, so clean!","Rồi ạ! Nhìn nè, sạch lắm!"]],
+["⏰",[0,"Good morning! Time to wake up.","Chào buổi sáng! Dậy thôi Gấu."],[1,"Five more minutes, please!","Cho Gấu thêm 5 phút nữa đi ạ!"]],
+["🪥",[0,"Did you brush your teeth?","Gấu đánh răng chưa?"],[1,"Yes, I did! Look, so clean!","Rồi ạ! Nhìn nè, sạch lắm!"]],
 ["💦",[0,"Wash your face with warm water.","Rửa mặt bằng nước ấm nhé."],[1,"Okay, Mom!","Vâng ạ!"]],
-["👕",[0,"Which shirt do you want to wear?","Con muốn mặc áo nào?"],[1,"The blue one with the dinosaur!","Cái màu xanh có hình khủng long ạ!"]],
-["🧦",[0,"Can you put on your socks?","Con tự đi tất được không?"],[1,"Yes, I can do it myself!","Được ạ, con tự làm được!"]],
+["👕",[0,"Which shirt do you want to wear?","Gấu muốn mặc áo nào?"],[1,"The blue one with the dinosaur!","Cái màu xanh có hình khủng long ạ!"]],
+["🧦",[0,"Can you put on your socks?","Gấu tự đi tất được không?"],[1,"Yes, I can do it myself!","Được ạ, Gấu tự làm được!"]],
 ["💇",[0,"Let's comb your hair.","Để mẹ chải tóc cho nhé."],[1,"Ouch, be gentle!","Á, nhẹ tay thôi ạ!"]],
-["👟",[0,"Put on your shoes, please.","Đi giày vào nào con."],[1,"Wait, where is my left shoe?","Đợi chút, chiếc giày bên trái của con đâu rồi?"]],
-["🎒",[0,"Do you have your water bottle?","Con mang bình nước chưa?"],[1,"Yes, it's in my backpack.","Rồi ạ, nó ở trong ba lô con."]],
+["👟",[0,"Put on your shoes, please.","Đi giày vào nào Gấu."],[1,"Wait, where is my left shoe?","Đợi chút, chiếc giày bên trái của Gấu đâu rồi?"]],
+["🎒",[0,"Do you have your water bottle?","Gấu mang bình nước chưa?"],[1,"Yes, it's in my backpack.","Rồi ạ, nó ở trong ba lô Gấu."]],
 ["☀️",[0,"How's the weather today?","Hôm nay thời tiết thế nào?"],[1,"It's sunny!","Trời nắng ạ!"]],
-["👋",[0,"Have a great day at school!","Chúc con một ngày đi học vui vẻ!"],[1,"Bye-bye! Love you!","Tạm biệt! Con yêu ba mẹ!"]]],
+["👋",[0,"Have a great day at school!","Chúc Gấu một ngày đi học vui vẻ!"],[1,"Bye-bye! Love you!","Tạm biệt! Gấu yêu ba mẹ!"]]],
 "q-food":[
-["🧼",[0,"Wash your hands before eating.","Rửa tay trước khi ăn nhé."],[1,"I'm washing them with soap!","Con đang rửa bằng xà phòng đây ạ!"]],
-["🍳",[1,"What's for breakfast?","Bữa sáng có món gì ạ?"],[0,"Eggs and bread.","Trứng và bánh mì con nhé."]],
-["😋",[1,"I'm so hungry!","Con đói quá!"],[0,"Dinner is ready. Sit down, please.","Cơm tối xong rồi. Ngồi xuống nào."]],
-["🥤",[1,"Can I have some water, please?","Cho con xin ít nước với ạ?"],[0,"Here you go.","Của con đây."]],
-["🍲",[0,"How is the soup?","Món canh thế nào con?"],[1,"It's yummy!","Ngon lắm ạ!"]],
-["🍚",[1,"Can I have some more rice?","Con xin thêm ít cơm được không ạ?"],[0,"Sure, pass me your bowl.","Được chứ, đưa bát cho mẹ nào."]],
-["🥕",[0,"Eat your carrots, please.","Ăn cà rốt đi con."],[1,"I don't like carrots. Just one bite, okay?","Con không thích cà rốt, ăn một miếng thôi nhé?"]],
-["🔥",[0,"Be careful, it's hot!","Cẩn thận, nóng đấy!"],[1,"I will blow on it.","Con sẽ thổi cho nguội."]],
-["🍽️",[0,"Are you full?","Con no chưa?"],[1,"Yes, I'm full. Thank you for the meal!","Con no rồi ạ. Cảm ơn vì bữa ăn!"]],
-["🥣",[0,"Put your bowl in the sink, please.","Để bát vào bồn rửa giúp mẹ nhé."],[1,"Okay, I'm on it!","Vâng, con làm ngay đây!"]]],
+["🧼",[0,"Wash your hands before eating.","Rửa tay trước khi ăn nhé."],[1,"I'm washing them with soap!","Gấu đang rửa bằng xà phòng đây ạ!"]],
+["🍳",[1,"What's for breakfast?","Bữa sáng có món gì ạ?"],[0,"Eggs and bread.","Trứng và bánh mì Gấu nhé."]],
+["😋",[1,"I'm so hungry!","Gấu đói quá!"],[0,"Dinner is ready. Sit down, please.","Cơm tối xong rồi. Ngồi xuống nào."]],
+["🥤",[1,"Can I have some water, please?","Cho Gấu xin ít nước với ạ?"],[0,"Here you go.","Của Gấu đây."]],
+["🍲",[0,"How is the soup?","Món canh thế nào Gấu?"],[1,"It's yummy!","Ngon lắm ạ!"]],
+["🍚",[1,"Can I have some more rice?","Gấu xin thêm ít cơm được không ạ?"],[0,"Sure, pass me your bowl.","Được chứ, đưa bát cho mẹ nào."]],
+["🥕",[0,"Eat your carrots, please.","Ăn cà rốt đi Gấu."],[1,"I don't like carrots. Just one bite, okay?","Gấu không thích cà rốt, ăn một miếng thôi nhé?"]],
+["🔥",[0,"Be careful, it's hot!","Cẩn thận, nóng đấy!"],[1,"I will blow on it.","Gấu sẽ thổi cho nguội."]],
+["🍽️",[0,"Are you full?","Gấu no chưa?"],[1,"Yes, I'm full. Thank you for the meal!","Gấu no rồi ạ. Cảm ơn vì bữa ăn!"]],
+["🥣",[0,"Put your bowl in the sink, please.","Để bát vào bồn rửa giúp mẹ nhé."],[1,"Okay, I'm on it!","Vâng, Gấu làm ngay đây!"]]],
 "q-play":[
-["🧸",[1,"Can you play with me?","Ba mẹ chơi với con được không?"],[0,"Sure! What do you want to play?","Được chứ! Con muốn chơi gì?"]],
-["🏰",[0,"What are you building?","Con đang xếp cái gì thế?"],[1,"I'm building a big castle!","Con đang xây một lâu đài to!"]],
-["🎨",[0,"What color is this?","Đây là màu gì?"],[1,"It's purple! My favorite color.","Màu tím ạ! Màu con thích nhất."]],
-["🚗",[1,"Where is my red car?","Xe ô tô đỏ của con đâu rồi?"],[0,"Look under the sofa.","Thử tìm dưới ghế sofa xem."]],
-["🤝",[0,"Let's share with your friend.","Chia sẻ với bạn nhé con."],[1,"Okay, it's your turn!","Vâng, đến lượt bạn đấy!"]],
-["📖",[0,"Which book do you want to read?","Con muốn đọc quyển sách nào?"],[1,"This one about animals!","Quyển này về các con vật ạ!"]],
-["🛝",[0,"Do you want to go to the park?","Con có muốn đi công viên không?"],[1,"Yes! I want to play on the slide.","Có ạ! Con muốn chơi cầu trượt."]],
+["🧸",[1,"Can you play with me?","Ba mẹ chơi với Gấu được không?"],[0,"Sure! What do you want to play?","Được chứ! Gấu muốn chơi gì?"]],
+["🏰",[0,"What are you building?","Gấu đang xếp cái gì thế?"],[1,"I'm building a big castle!","Gấu đang xây một lâu đài to!"]],
+["🎨",[0,"What color is this?","Đây là màu gì?"],[1,"It's purple! My favorite color.","Màu tím ạ! Màu Gấu thích nhất."]],
+["🚗",[1,"Where is my red car?","Xe ô tô đỏ của Gấu đâu rồi?"],[0,"Look under the sofa.","Thử tìm dưới ghế sofa xem."]],
+["🤝",[0,"Let's share with your friend.","Chia sẻ với bạn nhé Gấu."],[1,"Okay, it's your turn!","Vâng, đến lượt bạn đấy!"]],
+["📖",[0,"Which book do you want to read?","Gấu muốn đọc quyển sách nào?"],[1,"This one about animals!","Quyển này về các con vật ạ!"]],
+["🛝",[0,"Do you want to go to the park?","Gấu có muốn đi công viên không?"],[1,"Yes! I want to play on the slide.","Có ạ! Gấu muốn chơi cầu trượt."]],
 ["🍎",[0,"How many apples are there?","Có bao nhiêu quả táo ở đây?"],[1,"One, two, three... Five apples!","Một, hai, ba... Năm quả táo ạ!"]],
-["📺",[1,"Can I watch cartoons?","Con xem hoạt hình được không ạ?"],[0,"Only for 20 minutes, okay?","Chỉ 20 phút thôi nhé?"]],
+["📺",[1,"Can I watch cartoons?","Gấu xem hoạt hình được không ạ?"],[0,"Only for 20 minutes, okay?","Chỉ 20 phút thôi nhé?"]],
 ["🧹",[0,"Time to clean up your toys!","Đến giờ dọn đồ chơi rồi!"],[1,"Let's clean up together!","Mình cùng dọn nhé!"]]],
 "q-feel":[
-["😊",[0,"How do you feel today?","Hôm nay con thấy thế nào?"],[1,"I'm super happy!","Con siêu vui luôn!"]],
-["😢",[0,"Why are you sad?","Sao con buồn thế?"],[1,"Because my toy is broken.","Vì đồ chơi của con bị hỏng rồi."]],
-["😴",[0,"Are you tired?","Con mệt rồi à?"],[1,"Yes, I want to rest.","Vâng, con muốn nghỉ một lát."]],
-["😨",[1,"I'm scared of the dark!","Con sợ bóng tối!"],[0,"Don't worry, I'm right here.","Đừng lo, ba mẹ ở ngay đây mà."]],
-["⭐",[0,"Here is a sticker for you.","Tặng con một hình dán nè."],[1,"Thank you so much!","Con cảm ơn nhiều ạ!"]],
-["🙏",[0,"Thank you for helping me!","Cảm ơn con đã giúp mẹ nhé!"],[1,"You're welcome!","Không có gì ạ!"]],
-["😮",[1,"Oops! I'm sorry.","Ối! Con xin lỗi ạ."],[0,"It's okay. Be careful next time.","Không sao đâu. Lần sau cẩn thận hơn nhé."]],
-["🆘",[1,"Excuse me, can you help me?","Ba mẹ ơi, giúp con với được không?"],[0,"Of course! What's wrong?","Tất nhiên rồi! Có chuyện gì thế?"]],
-["🏅",[0,"Good job! You did it!","Giỏi lắm! Con làm được rồi!"],[1,"Yay! High five!","Hoan hô! Đập tay nào!"]],
-["🤗",[0,"Give me a big hug!","Ôm ba mẹ một cái thật chặt nào!"],[1,"I love you to the moon and back!","Con yêu ba mẹ nhiều lắm!"]]],
+["😊",[0,"How do you feel today?","Hôm nay Gấu thấy thế nào?"],[1,"I'm super happy!","Gấu siêu vui luôn!"]],
+["😢",[0,"Why are you sad?","Sao Gấu buồn thế?"],[1,"Because my toy is broken.","Vì đồ chơi của Gấu bị hỏng rồi."]],
+["😴",[0,"Are you tired?","Gấu mệt rồi à?"],[1,"Yes, I want to rest.","Vâng, Gấu muốn nghỉ một lát."]],
+["😨",[1,"I'm scared of the dark!","Gấu sợ bóng tối!"],[0,"Don't worry, I'm right here.","Đừng lo, ba mẹ ở ngay đây mà."]],
+["⭐",[0,"Here is a sticker for you.","Tặng Gấu một hình dán nè."],[1,"Thank you so much!","Gấu cảm ơn nhiều ạ!"]],
+["🙏",[0,"Thank you for helping me!","Cảm ơn Gấu đã giúp mẹ nhé!"],[1,"You're welcome!","Không có gì ạ!"]],
+["😮",[1,"Oops! I'm sorry.","Ối! Gấu xin lỗi ạ."],[0,"It's okay. Be careful next time.","Không sao đâu. Lần sau cẩn thận hơn nhé."]],
+["🆘",[1,"Excuse me, can you help me?","Ba mẹ ơi, giúp Gấu với được không?"],[0,"Of course! What's wrong?","Tất nhiên rồi! Có chuyện gì thế?"]],
+["🏅",[0,"Good job! You did it!","Giỏi lắm! Gấu làm được rồi!"],[1,"Yay! High five!","Hoan hô! Đập tay nào!"]],
+["🤗",[0,"Give me a big hug!","Ôm ba mẹ một cái thật chặt nào!"],[1,"I love you to the moon and back!","Gấu yêu ba mẹ nhiều lắm!"]]],
 "q-night":[
-["🛁",[0,"It's bath time!","Đến giờ đi tắm rồi!"],[1,"Can I bring my rubber duck?","Con mang vịt cao su vào được không ạ?"]],
-["🫧",[0,"Close your eyes, please.","Nhắm mắt lại nhé con."],[1,"Okay, don't let soap get in my eyes!","Vâng, đừng để xà phòng vào mắt con nhé!"]],
-["🩳",[0,"Put on your pajamas.","Mặc đồ ngủ vào nào."],[1,"Done! I'm ready for bed.","Xong rồi! Con sẵn sàng đi ngủ rồi."]],
-["🚽",[0,"Do you need to pee?","Con có cần đi vệ sinh không?"],[1,"Yes, wait for me!","Có ạ, đợi con chút!"]],
-["🛏️",[0,"Hop into bed!","Nhảy lên giường nào!"],[1,"Yay! Cover me with the blanket.","Hoan hô! Đắp chăn cho con đi ạ."]],
-["📚",[1,"Can you tell me a story?","Kể chuyện cho con nghe đi ạ?"],[0,"Sure, once upon a time...","Được chứ, ngày xửa ngày xưa..."]],
+["🛁",[0,"It's bath time!","Đến giờ đi tắm rồi!"],[1,"Can I bring my rubber duck?","Gấu mang vịt cao su vào được không ạ?"]],
+["🫧",[0,"Close your eyes, please.","Nhắm mắt lại nhé Gấu."],[1,"Okay, don't let soap get in my eyes!","Vâng, đừng để xà phòng vào mắt Gấu nhé!"]],
+["🩳",[0,"Put on your pajamas.","Mặc đồ ngủ vào nào."],[1,"Done! I'm ready for bed.","Xong rồi! Gấu sẵn sàng đi ngủ rồi."]],
+["🚽",[0,"Do you need to pee?","Gấu có cần đi vệ sinh không?"],[1,"Yes, wait for me!","Có ạ, đợi Gấu chút!"]],
+["🛏️",[0,"Hop into bed!","Nhảy lên giường nào!"],[1,"Yay! Cover me with the blanket.","Hoan hô! Đắp chăn cho Gấu đi ạ."]],
+["📚",[1,"Can you tell me a story?","Kể chuyện cho Gấu nghe đi ạ?"],[0,"Sure, once upon a time...","Được chứ, ngày xửa ngày xưa..."]],
 ["💡",[0,"Turn off the light, please.","Tắt đèn giúp mẹ nhé."],[1,"Leave the night light on, please.","Để đèn ngủ bật nhé ạ."]],
-["🌟",[0,"Did you have fun today?","Hôm nay con có vui không?"],[1,"Yes, I played with my friends!","Có ạ, con đã chơi với các bạn!"]],
+["🌟",[0,"Did you have fun today?","Hôm nay Gấu có vui không?"],[1,"Yes, I played with my friends!","Có ạ, Gấu đã chơi với các bạn!"]],
 ["🌙",[0,"Good night, sweet dreams!","Chúc ngủ ngon, mơ đẹp nhé!"],[1,"Good night! See you tomorrow!","Chúc ngủ ngon! Hẹn gặp lại ngày mai!"]],
 ["😘",[0,"Kiss good night!","Hôn chúc ngủ ngon nào!"],[1,"Mwah! Sleep tight!","Chụt! Ngủ ngon nhé ạ!"]]],
 "q-school":[
-["🏫",[1,"Good morning, teacher!","Con chào cô buổi sáng ạ!"],[0,"Good morning! Come on in.","Chào con! Vào lớp nào."]],
+["🏫",[1,"Good morning, teacher!","Gấu chào cô buổi sáng ạ!"],[0,"Good morning! Come on in.","Chào Gấu! Vào lớp nào."]],
 ["👋",[1,"Hi! What's your name?","Chào bạn! Bạn tên gì?"],[0,"I'm Tom. Nice to meet you!","Mình là Tom. Rất vui được gặp bạn!"]],
-["🚻",[1,"Teacher, may I go to the bathroom?","Cô ơi, cho con đi vệ sinh với ạ?"],[0,"Yes, you may.","Được chứ con."]],
+["🚻",[1,"Teacher, may I go to the bathroom?","Cô ơi, cho Gấu đi vệ sinh với ạ?"],[0,"Yes, you may.","Được chứ Gấu."]],
 ["🖍️",[1,"Can I borrow your red crayon?","Cho mình mượn bút sáp màu đỏ được không?"],[0,"Sure, here you go!","Được chứ, của bạn đây!"]],
-["🙋",[1,"Excuse me, I need help with this.","Cô ơi, con cần giúp làm cái này ạ."],[0,"Let me see. What's the problem?","Để cô xem nào. Có chuyện gì thế?"]],
-["✋",[0,"Who knows the answer?","Ai biết câu trả lời nào?"],[1,"Me! Me! I know!","Con ạ! Con biết!"]],
-["🚶",[0,"Line up, everyone!","Các con xếp hàng nào!"],[1,"Okay! Stand behind me!","Vâng ạ! Đứng sau mình nè!"]],
+["🙋",[1,"Excuse me, I need help with this.","Cô ơi, Gấu cần giúp làm cái này ạ."],[0,"Let me see. What's the problem?","Để cô xem nào. Có chuyện gì thế?"]],
+["✋",[0,"Who knows the answer?","Ai biết câu trả lời nào?"],[1,"Me! Me! I know!","Gấu ạ! Gấu biết!"]],
+["🚶",[0,"Line up, everyone!","Các Gấu xếp hàng nào!"],[1,"Okay! Stand behind me!","Vâng ạ! Đứng sau mình nè!"]],
 ["🍱",[0,"What do you have for lunch?","Bữa trưa bạn có món gì thế?"],[1,"I have rice and chicken.","Mình có cơm và thịt gà."]],
 ["✏️",[1,"Oops, I dropped my pencil!","Ối, mình làm rơi bút chì rồi!"],[0,"Here it is. I got it for you.","Đây nè. Mình nhặt cho bạn rồi."]],
-["👋",[1,"Goodbye, teacher! See you tomorrow!","Con chào cô! Hẹn gặp cô ngày mai ạ!"],[0,"Bye! Go home safely!","Tạm biệt con! Về nhà cẩn thận nhé!"]]],
+["👋",[1,"Goodbye, teacher! See you tomorrow!","Gấu chào cô! Hẹn gặp cô ngày mai ạ!"],[0,"Bye! Go home safely!","Tạm biệt Gấu! Về nhà cẩn thận nhé!"]]],
 "q-park":[
 ["🎠",[1,"Can I play with you guys?","Cho mình chơi cùng với được không?"],[0,"Yes! Come join us!","Được chứ! Lại đây chơi cùng đi!"]],
 ["🛝",[1,"Watch me! I'm going down the slide!","Nhìn mình nè! Mình đang trượt xuống đây!"],[0,"Woohoo! So fast!","Ôi! Nhanh quá!"]],
-["🎡",[1,"Push me higher, please!","Đẩy con cao hơn nữa đi ạ!"],[0,"Hold on tight! Here we go!","Bám chặt vào nhé! Lên nào!"]],
+["🎡",[1,"Push me higher, please!","Đẩy Gấu cao hơn nữa đi ạ!"],[0,"Hold on tight! Here we go!","Bám chặt vào nhé! Lên nào!"]],
 ["⏱️",[1,"Can I have a turn next?","Lượt tiếp theo đến mình được không?"],[0,"Okay, five more seconds!","Được, thêm 5 giây nữa nhé!"]],
 ["🙈",[1,"Let's play hide-and-seek! You count!","Chơi trốn tìm đi! Bạn đếm nhé!"],[0,"One, two, three... Ready or not, here I come!","Một, hai, ba... Xong chưa, mình đi tìm đây!"]],
 ["💧",[1,"Watch out! There's a puddle!","Cẩn thận! Có vũng nước kìa!"],[0,"Whoa, thanks!","Ối, cảm ơn nhé!"]],
 ["🩹",[1,"Are you okay? Let me help you up.","Bạn có sao không? Để mình đỡ bạn dậy."],[0,"I'm fine, thank you.","Mình không sao, cảm ơn bạn."]],
 ["🏖️",[1,"Let's make a sandcastle!","Mình cùng xây lâu đài cát đi!"],[0,"Pass me the bucket, please.","Đưa cho mình cái xô với."]],
-["🥤",[1,"I'm tired. Let's take a break.","Con mệt rồi. Nghỉ một chút đi ạ."],[0,"Good idea. Drink some water.","Ý hay đấy. Uống chút nước nào."]],
-["🏠",[0,"Time to go home now!","Đến giờ về nhà rồi con!"],[1,"One last slide, please!","Cho con trượt thêm một lần cuối thôi ạ!"]]],
+["🥤",[1,"I'm tired. Let's take a break.","Gấu mệt rồi. Nghỉ một chút đi ạ."],[0,"Good idea. Drink some water.","Ý hay đấy. Uống chút nước nào."]],
+["🏠",[0,"Time to go home now!","Đến giờ về nhà rồi Gấu!"],[1,"One last slide, please!","Cho Gấu trượt thêm một lần cuối thôi ạ!"]]],
 "q-out":[
-["👋",[0,"Hello! How are you today?","Chào con! Hôm nay con thế nào?"],[1,"I'm great, thank you!","Con rất vui, con cảm ơn ạ!"]],
-["🍦",[1,"Can I have a chocolate ice cream, please?","Cho con một cây kem sô-cô-la với ạ?"],[0,"Sure! Here you go.","Được chứ! Của con đây."]],
-["🍓",[1,"Can we buy some strawberries?","Mình mua ít dâu tây được không ạ?"],[0,"Yes, put them in the cart.","Được, con bỏ vào xe đẩy đi."]],
-["🐶",[1,"Cute dog! Can I pet him?","Chú chó dễ thương quá! Con vuốt ve bạn ấy được không?"],[0,"Yes, he's very friendly.","Được chứ, bạn ấy thân thiện lắm."]],
-["👟",[0,"I love your shoes!","Cô thích đôi giày của con quá!"],[1,"Thank you! They light up too!","Con cảm ơn ạ! Nó còn phát sáng nữa đấy!"]],
-["🚶",[1,"Excuse me, may I pass?","Cho con đi nhờ một chút ạ?"],[0,"Oh, sorry! Go ahead.","Ồ, xin lỗi nhé! Con đi đi."]],
+["👋",[0,"Hello! How are you today?","Chào Gấu! Hôm nay Gấu thế nào?"],[1,"I'm great, thank you!","Gấu rất vui, Gấu cảm ơn ạ!"]],
+["🍦",[1,"Can I have a chocolate ice cream, please?","Cho Gấu một cây kem sô-cô-la với ạ?"],[0,"Sure! Here you go.","Được chứ! Của Gấu đây."]],
+["🍓",[1,"Can we buy some strawberries?","Mình mua ít dâu tây được không ạ?"],[0,"Yes, put them in the cart.","Được, Gấu bỏ vào xe đẩy đi."]],
+["🐶",[1,"Cute dog! Can I pet him?","Chú chó dễ thương quá! Gấu vuốt ve bạn ấy được không?"],[0,"Yes, he's very friendly.","Được chứ, bạn ấy thân thiện lắm."]],
+["👟",[0,"I love your shoes!","Cô thích đôi giày của Gấu quá!"],[1,"Thank you! They light up too!","Gấu cảm ơn ạ! Nó còn phát sáng nữa đấy!"]],
+["🚶",[1,"Excuse me, may I pass?","Cho Gấu đi nhờ một chút ạ?"],[0,"Oh, sorry! Go ahead.","Ồ, xin lỗi nhé! Gấu đi đi."]],
 ["🤖",[1,"Look at that robot! It's so cool!","Nhìn con rô-bốt kia kìa! Ngầu quá!"],[0,"We're just looking today, okay?","Hôm nay mình chỉ đi xem thôi nhé?"]],
 ["🚦",[0,"Hold my hand when we cross the street.","Nắm tay ba mẹ khi qua đường nhé."],[1,"Look left, look right! Safe to go!","Nhìn trái, nhìn phải! An toàn để đi rồi!"]],
 ["🌧️",[1,"Oh no, it's raining!","Ôi không, trời mưa rồi!"],[0,"Put on your raincoat!","Mặc áo mưa vào nào!"]],
@@ -1807,141 +1704,141 @@ const WORDS = [
 ];
 
 /* ================= DATA: MC NHÍ — 18 bài từ file Preschool English Speaking Scripts =================
-   Mỗi dòng: [người nói, tiếng Anh, tiếng Việt, cử chỉ (tùy chọn)] — 0 = MC/Gấu, 1 = Bé.
+   Mỗi dòng: [người nói, tiếng Anh, tiếng Việt, cử chỉ (tùy chọn)] — 0 = MC/Gấu Trắng, 1 = Gấu.
    Các chỗ trống trong tài liệu gốc viết dạng {từ khóa} và được điền tự động:
-   {name} {age} {class} lấy từ thông tin của bé; các chỗ còn lại lấy từ mục "Thông tin của bé". */
+   {name} {age} {class} lấy từ thông tin của Gấu; các chỗ còn lại lấy từ mục "Thông tin của Gấu". */
 const MC_PARTS = [
-  {id:"mcp1", emo:"👨‍👩‍👧", name:"Phần 1 • Về bé và gia đình", sub:"About Me & My Family"},
-  {id:"mcp2", emo:"🧸", name:"Phần 2 • Chủ đề vui quanh bé", sub:"Fun Topics Around Me"},
-  {id:"mcp3", emo:"🎤", name:"Phần 3 • MC hỏi — Bé trả lời", sub:"MC & Kid Interaction"}
+  {id:"mcp1", emo:"👨‍👩‍👧", name:"Phần 1 • Về Gấu và gia đình", sub:"About Me & My Family"},
+  {id:"mcp2", emo:"🧸", name:"Phần 2 • Chủ đề vui quanh Gấu", sub:"Fun Topics Around Me"},
+  {id:"mcp3", emo:"🎤", name:"Phần 3 • MC hỏi — Gấu trả lời", sub:"MC & Kid Interaction"}
 ];
 const MC_TOPICS = [
 /* ---- PHẦN 1: VỀ BÉ VÀ GIA ĐÌNH ---- */
 {p:"mcp1",emo:"👋",t:"Tự giới thiệu",te:"Basic Self-Introduction",gesture:"👋 Vẫy tay và mỉm cười",tip:"💡 Mẹo phát âm: nói chậm, rõ từng câu, mỉm cười khi chào nhé.",lines:[
 [1,"Hello teachers and friends!","Chào các thầy cô và các bạn!"],
-[1,"My name is {name}.","Tên con là {name}."],
-[1,"I am {age} years old.","Con {age} tuổi."],
-[1,"I am in class {class}.","Con học lớp {class}."],
-[1,"I like smiling, and I talk a lot!","Con có đôi mắt to và nụ cười tươi."],
-[1,"I love eating yummy ice cream.","Con thích ăn kem ngon."],
-[1,"I also like playing with Lego blocks.","Con cũng thích chơi xếp hình Lego."],
-[1,"I like singing and dancing with my friends.","Con thích hát và nhảy cùng các bạn."],
-[1,"Going to school makes me very happy.","Đi học làm con rất vui."],
+[1,"My name is {name}.","Tên Gấu là {name}."],
+[1,"I am {age} years old.","Gấu {age} tuổi."],
+[1,"I am in class {class}.","Gấu học lớp {class}."],
+[1,"I like smiling, and I talk a lot!","Gấu có đôi mắt to và nụ cười tươi."],
+[1,"I love eating yummy ice cream.","Gấu thích ăn kem ngon."],
+[1,"I also like playing with Lego blocks.","Gấu cũng thích chơi xếp hình Lego."],
+[1,"I like singing and dancing with my friends.","Gấu thích hát và nhảy cùng các bạn."],
+[1,"Going to school makes me very happy.","Đi học làm Gấu rất vui."],
 [1,"Thank you for listening!","Cảm ơn mọi người đã lắng nghe!","🙇 Cúi chào"]]},
-{p:"mcp1",emo:"🐰",t:"Biệt danh của bé",te:"My Nickname",gesture:"😊 Mỉm cười vui vẻ",tip:"💡 Mẹo phát âm: nickname đọc là NICK-name, nhấn âm đầu.",lines:[
+{p:"mcp1",emo:"🐰",t:"Biệt danh của Gấu",te:"My Nickname",gesture:"😊 Mỉm cười vui vẻ",tip:"💡 Mẹo phát âm: nickname đọc là NICK-name, nhấn âm đầu.",lines:[
 [1,"Hello everyone!","Chào mọi người!"],
-[1,"My real name is {name}.","Tên thật của con là {name}."],
-[1,"At home, my parents call me {nickname}.","Ở nhà, ba mẹ gọi con là {nickname}."],
-[1,"They gave me this name because I am very cute.","Ba mẹ đặt tên này cho con vì con rất dễ thương."],
-[1,"I really love my nickname.","Con rất thích biệt danh của mình."],
+[1,"My name is {name}.","Tên của Gấu là {name}."],
+[1,"At home, my parents call me {nickname}.","Ở nhà, ba mẹ vẫn gọi Gấu như thế: {nickname}."],
+[1,"They gave me this name because I am very cute.","Ba mẹ đặt tên này cho Gấu vì Gấu rất dễ thương."],
+[1,"I really love my nickname.","Gấu rất thích biệt danh của mình."],
 [1,"It sounds very warm and sweet.","Nghe thật ấm áp và ngọt ngào."],
-[1,"When Mommy calls \"{nickname}, dinner is ready!\", I run super fast.","Khi mẹ gọi “{nickname} ơi, cơm chín rồi!”, con chạy thật nhanh."],
-[1,"You can call me {nickname} too.","Các bạn cũng gọi con là {nickname} nhé."],
-[1,"I will smile brightly at you.","Con sẽ cười thật tươi với các bạn."],
-[1,"Thank you so much!","Con cảm ơn rất nhiều!"]]},
-{p:"mcp1",emo:"🏠",t:"Gia đình nhỏ của bé",te:"My Little Family",gesture:"🔢 Đếm trên đầu ngón tay",tip:"💡 Mẹo phát âm: family đọc là FAM-i-ly, gọn 3 âm tiết.",lines:[
+[1,"When Mommy calls \"{nickname}, dinner is ready!\", I run super fast.","Khi mẹ gọi “{nickname} ơi, cơm chín rồi!”, Gấu chạy thật nhanh."],
+[1,"You can call me {nickname} too.","Các bạn cũng gọi Gấu là {nickname} nhé."],
+[1,"I will smile brightly at you.","Gấu sẽ cười thật tươi với các bạn."],
+[1,"Thank you so much!","Gấu cảm ơn rất nhiều!"]]},
+{p:"mcp1",emo:"🏠",t:"Gia đình nhỏ của Gấu",te:"My Little Family",gesture:"🔢 Đếm trên đầu ngón tay",tip:"💡 Mẹo phát âm: family đọc là FAM-i-ly, gọn 3 âm tiết.",lines:[
 [1,"Hello teachers and friends!","Chào các thầy cô và các bạn!"],
-[1,"Today I want to talk about my happy family.","Hôm nay con muốn kể về gia đình hạnh phúc của con."],
-[1,"There are {familyNum} people in my family.","Gia đình con có {familyNum} người."],
-[1,"They are my dad, my mom, my {sibling}, and me.","Đó là bố con, mẹ con, {sibling} của con và con."],
-[1,"My dad is very strong and kind.","Bố con rất khỏe và tốt bụng."],
-[1,"My mom is pretty and cooks yummy food.","Mẹ con xinh đẹp và nấu ăn ngon."],
-[1,"My {sibling} always plays with me.","{sibling} của con luôn chơi đồ chơi cùng con."],
+[1,"Today I want to talk about my happy family.","Hôm nay Gấu muốn kể về gia đình hạnh phúc của mình."],
+[1,"There are {familyNum} people in my family.","Gia đình Gấu có {familyNum} người."],
+[1,"They are my dad, my mom, my {sibling}, and me.","Đó là bố Gấu, mẹ Gấu, {sibling} của Gấu và Gấu."],
+[1,"My dad is very strong and kind.","Bố Gấu rất khỏe và tốt bụng."],
+[1,"My mom is pretty and cooks yummy food.","Mẹ Gấu xinh đẹp và nấu ăn ngon."],
+[1,"My {sibling} always plays with me.","{sibling} của Gấu luôn chơi đồ chơi cùng Gấu."],
 [1,"At night, we eat dinner and watch TV together.","Buổi tối, cả nhà cùng ăn tối và xem TV."],
 [1,"On weekends, we go to the park.","Cuối tuần, cả nhà đi công viên."],
-[1,"I love my family so much!","Con yêu gia đình mình lắm!","❤️ Làm hình trái tim bằng tay"]]},
-{p:"mcp1",emo:"🦸",t:"Về bố của bé",te:"About My Dad",gesture:"💪 Đứng thẳng, tự hào",tip:"💡 Mẹo phát âm: superhero đọc là SU-per-he-ro, nhấn âm đầu.",lines:[
+[1,"I love my family so much!","Gấu yêu gia đình mình lắm!","❤️ Làm hình trái tim bằng tay"]]},
+{p:"mcp1",emo:"🦸",t:"Về bố của Gấu",te:"About My Dad",gesture:"💪 Đứng thẳng, tự hào",tip:"💡 Mẹo phát âm: superhero đọc là SU-per-he-ro, nhấn âm đầu.",lines:[
 [1,"Hello my friends!","Chào các bạn!"],
 [1,"Who is the strongest superhero?","Ai là siêu anh hùng khỏe nhất?"],
-[1,"For me, it is my dad!","Với con, đó là bố con!"],
-[1,"My dad's name is {dadName}.","Bố con tên là {dadName}."],
+[1,"For me, it is my dad!","Với Gấu, đó là bố Gấu!"],
+[1,"My dad's name is {dadName}.","Bố Gấu tên là {dadName}."],
 [1,"He is very tall and strong.","Bố cao lớn và rất khỏe."],
 [1,"He works hard every day for our family.","Bố làm việc chăm chỉ mỗi ngày vì gia đình."],
-[1,"When he comes home, he always plays with me.","Khi bố về nhà, bố luôn chơi với con."],
-[1,"I love sitting on his shoulders at the park.","Con thích ngồi trên vai bố ở công viên."],
-[1,"At bedtime, he tells me fun stories.","Trước giờ ngủ, bố kể cho con những câu chuyện vui."],
-[1,"I love my dad very much!","Con yêu bố rất nhiều!"]]},
-{p:"mcp1",emo:"💐",t:"Về mẹ của bé",te:"About My Mom",gesture:"😊 Mỉm cười ngọt ngào",tip:"💡 Mẹo phát âm: prettiest đọc là PRIT-ti-est, chú ý âm /pr/ ở đầu.",lines:[
+[1,"When he comes home, he always plays with me.","Khi bố về nhà, bố luôn chơi với Gấu."],
+[1,"I love sitting on his shoulders at the park.","Gấu thích ngồi trên vai bố ở công viên."],
+[1,"At bedtime, he tells me fun stories.","Trước giờ ngủ, bố kể cho Gấu những câu chuyện vui."],
+[1,"I love my dad very much!","Gấu yêu bố rất nhiều!"]]},
+{p:"mcp1",emo:"💐",t:"Về mẹ của Gấu",te:"About My Mom",gesture:"😊 Mỉm cười ngọt ngào",tip:"💡 Mẹo phát âm: prettiest đọc là PRIT-ti-est, chú ý âm /pr/ ở đầu.",lines:[
 [1,"Hello teachers and friends!","Chào các thầy cô và các bạn!"],
-[1,"Today I will talk about my mom.","Hôm nay con sẽ kể về mẹ con."],
+[1,"Today I will talk about my mom.","Hôm nay Gấu sẽ kể về mẹ Gấu."],
 [1,"Her name is {momName}.","Mẹ tên là {momName}."],
-[1,"She has the warmest smile in our house.","Mẹ là người phụ nữ xinh nhất nhà con."],
+[1,"She has the warmest smile in our house.","Mẹ là người phụ nữ xinh nhất nhà Gấu."],
 [1,"She has long hair and a sweet voice.","Mẹ có mái tóc dài và giọng nói ngọt ngào."],
-[1,"My mom is a great cook.","Mẹ con nấu ăn rất giỏi."],
-[1,"I love her {momDish} the most.","Con thích nhất món {momDish} của mẹ."],
-[1,"Every morning, she helps me get ready for school.","Mỗi sáng, mẹ giúp con chuẩn bị đi học."],
-[1,"At night, I love giving her big hugs and kisses.","Buổi tối, con thích ôm và hôn mẹ thật nhiều."],
-[1,"I love you, Mommy!","Con yêu mẹ!"]]},
+[1,"My mom is a great cook.","Mẹ Gấu nấu ăn rất giỏi."],
+[1,"I love her {momDish} the most.","Gấu thích nhất món {momDish} của mẹ."],
+[1,"Every morning, she helps me get ready for school.","Mỗi sáng, mẹ giúp Gấu chuẩn bị đi học."],
+[1,"At night, I love giving her big hugs and kisses.","Buổi tối, Gấu thích ôm và hôn mẹ thật nhiều."],
+[1,"I love you, Mommy!","Gấu yêu mẹ!"]]},
 /* ---- PHẦN 2: CHỦ ĐỀ VUI QUANH BÉ ---- */
 {p:"mcp2",emo:"🧸",t:"Đồ chơi yêu thích",te:"My Favorite Toy",gesture:"🎁 Giơ món đồ chơi lên",tip:"💡 Mẹo phát âm: favorite đọc là FAY-vrit, gọn 2 âm tiết.",lines:[
 [1,"Ta-da!","Ta-da! Đây nè!"],
-[1,"Look at what I have today!","Nhìn xem hôm nay con có gì này!"],
-[1,"This is my favorite {toy}.","Đây là {toy} — đồ chơi con thích nhất."],
+[1,"Look at what I have today!","Nhìn xem hôm nay Gấu có gì này!"],
+[1,"This is my favorite {toy}.","Đây là {toy} — đồ chơi Gấu thích nhất."],
 [1,"It is {toyColor} and very cool.","Nó màu {toyColor} và rất ngầu."],
-[1,"My {toyGiver} gave it to me on my birthday.","{toyGiver} tặng nó cho con vào ngày sinh nhật."],
-[1,"I love it because it is {toyFeel}.","Con thích nó vì nó {toyFeel}."],
-[1,"I play with it every day after school.","Con chơi với nó mỗi ngày sau giờ học."],
-[1,"When I finish playing, I put it back neatly.","Chơi xong, con cất nó lại gọn gàng."],
-[1,"I can share it with you at playtime.","Con có thể chia sẻ nó với các bạn lúc chơi."],
+[1,"My {toyGiver} gave it to me on my birthday.","{toyGiver} tặng nó cho Gấu vào ngày sinh nhật."],
+[1,"I love it because it is {toyFeel}.","Gấu thích nó vì nó {toyFeel}."],
+[1,"I play with it every day after school.","Gấu chơi với nó mỗi ngày sau giờ học."],
+[1,"When I finish playing, I put it back neatly.","Chơi xong, Gấu cất nó lại gọn gàng."],
+[1,"I can share it with you at playtime.","Gấu có thể chia sẻ nó với các bạn lúc chơi."],
 [1,"Thanks for listening, everyone!","Cảm ơn các bạn đã xem!"]]},
 {p:"mcp2",emo:"🐶",t:"Con vật yêu thích",te:"My Favorite Animal",gesture:"🐾 Bắt chước con vật khi đến câu tiếng kêu",tip:"💡 Mẹo phát âm: animals đọc là AN-i-mals, nhấn âm đầu.",lines:[
 [1,"Hello everyone!","Chào mọi người!"],
-[1,"I love animals, especially {animalPlural}.","Con yêu động vật, nhất là {animalPlural}."],
+[1,"I love animals, especially {animalPlural}.","Gấu yêu động vật, nhất là {animalPlural}."],
 [1,"They are so cute and fun.","Chúng rất dễ thương và vui."],
 [1,"A {animalSingular} has soft fur and big round eyes.","Một bạn {animalSingular} có bộ lông mềm và đôi mắt to tròn."],
 [1,"When it is happy, it says \"{animalSound}!\"","Khi vui, bạn ấy kêu “{animalSound}!”","🎭 Bắt chước tiếng kêu và cử động của con vật"],
 [1,"Its favorite food is {animalFood}.","Món bạn ấy thích nhất là {animalFood}."],
-[1,"I love watching it run and jump.","Con thích ngắm bạn ấy chạy và nhảy."],
+[1,"I love watching it run and jump.","Gấu thích ngắm bạn ấy chạy và nhảy."],
 [1,"My teacher says animals are our friends.","Cô giáo nói động vật là bạn của chúng ta."],
-[1,"I will always be gentle and kind to them.","Con sẽ luôn nhẹ nhàng và tốt bụng với chúng."],
+[1,"I will always be gentle and kind to them.","Gấu sẽ luôn nhẹ nhàng và tốt bụng với chúng."],
 [1,"Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]]},
 {p:"mcp2",emo:"🍗",t:"Món ăn yêu thích",te:"My Favorite Food",gesture:"😋 Xoa bụng",tip:"💡 Mẹo phát âm: hungry đọc là HUNG-gry, chú ý âm /ŋ/ trong họng.",lines:[
-[1,"Can you guess my favorite food?","Các bạn đoán xem món con thích nhất là gì?"],
+[1,"Can you guess my favorite food?","Các bạn đoán xem món Gấu thích nhất là gì?"],
 [1,"It is {favFood}!","Đó là {favFood}!"],
 [1,"It looks {foodLook} and very yummy.","Nó trông {foodLook} và rất ngon."],
-[1,"It smells so good and makes me hungry.","Nó thơm lắm, làm con thấy đói."],
+[1,"It smells so good and makes me hungry.","Nó thơm lắm, làm Gấu thấy đói."],
 [1,"When I take a bite, it tastes {foodTaste}.","Khi cắn một miếng, nó có vị {foodTaste}."],
-[1,"My mom makes it for me on weekends.","Mẹ làm món này cho con vào cuối tuần."],
-[1,"I also eat vegetables and meat to stay healthy.","Con cũng ăn rau và thịt để khỏe mạnh."],
-[1,"I try to eat a little of everything.","Con luôn ăn hết phần ăn của mình."],
-[1,"Eating well helps me grow big and strong!","Ăn ngon giúp con lớn nhanh và khỏe mạnh!"],
+[1,"My mom makes it for me on weekends.","Mẹ làm món này cho Gấu vào cuối tuần."],
+[1,"I also eat vegetables and meat to stay healthy.","Gấu cũng ăn rau và thịt để khỏe mạnh."],
+[1,"I try to eat a little of everything.","Gấu luôn ăn hết phần ăn của mình."],
+[1,"Eating well helps me grow big and strong!","Ăn ngon giúp Gấu lớn nhanh và khỏe mạnh!"],
 [1,"Let's eat well together!","Mình cùng ăn ngon nhé!","💪 Khoe cơ bắp khỏe mạnh"]]},
 {p:"mcp2",emo:"🎨",t:"Màu yêu thích",te:"My Favorite Color",gesture:"👕 Chỉ vào chiếc áo đang mặc",tip:"💡 Mẹo phát âm: color đọc là CUL-er, âm cuối nhẹ.",lines:[
 [1,"Hello my friends!","Chào các bạn!"],
 [1,"There are many pretty colors in the world.","Trên thế giới có nhiều màu đẹp."],
-[1,"My favorite color is {colorName}.","Màu con thích nhất là {colorName}."],
-[1,"Look, I am wearing a {colorAdj} shirt today!","Nhìn nè, hôm nay con mặc áo màu {colorAdj}!"],
+[1,"My favorite color is {colorName}.","Màu Gấu thích nhất là {colorName}."],
+[1,"Look, I am wearing a {colorAdj} shirt today!","Nhìn nè, hôm nay Gấu mặc áo màu {colorAdj}!"],
 [1,"This color looks like {colorLike}.","Màu này trông giống {colorLike}."],
-[1,"My backpack and my water bottle are {colorAdj} too.","Ba lô và bình nước của con cũng màu {colorAdj}."],
-[1,"When I draw pictures, I always use this color first.","Khi vẽ tranh, con luôn dùng màu này đầu tiên."],
-[1,"Seeing this color makes me feel very happy.","Nhìn thấy màu này con thấy rất vui."],
+[1,"My backpack and my water bottle are {colorAdj} too.","Ba lô và bình nước của Gấu cũng màu {colorAdj}."],
+[1,"When I draw pictures, I always use this color first.","Khi vẽ tranh, Gấu luôn dùng màu này đầu tiên."],
+[1,"Seeing this color makes me feel very happy.","Nhìn thấy màu này Gấu thấy rất vui."],
 [1,"What is your favorite color?","Màu bạn thích nhất là gì?"],
-[1,"Tell me after class!","Tan học kể cho con nghe nhé!"]]},
+[1,"Tell me after class!","Tan học kể cho Gấu nghe nhé!"]]},
 {p:"mcp2",emo:"🚀",t:"Nghề mơ ước",te:"My Dream Job",gesture:"🧍 Đứng thật thẳng",tip:"💡 Mẹo phát âm: dream đọc là /driːm/ với âm /dr/ cong lưỡi nhẹ.",lines:[
 [1,"Hello teachers and friends!","Chào các thầy cô và các bạn!"],
 [1,"Every kid has a big dream.","Bạn nhỏ nào cũng có một ước mơ lớn."],
-[1,"When I grow up, I want to be a {dreamJob}.","Lớn lên, con muốn làm {dreamJob}."],
-[1,"I will wear a very cool uniform.","Con sẽ mặc bộ đồng phục thật ngầu."],
-[1,"I want to {dreamAction}.","Con muốn {dreamAction}."],
-[1,"At home, I love playing pretend with my toys.","Ở nhà, con thích chơi đóng vai với đồ chơi."],
-[1,"To make my dream come true, I will work hard.","Để ước mơ thành sự thật, con sẽ cố gắng chăm chỉ."],
-[1,"I will eat well and listen to my teachers.","Con sẽ ăn ngon và nghe lời thầy cô."],
-[1,"I know I can do it!","Con biết con làm được!"],
-[1,"Please cheer for me!","Hãy cổ vũ cho con nhé!"]]},
+[1,"When I grow up, I want to be a {dreamJob}.","Lớn lên, Gấu muốn làm {dreamJob}."],
+[1,"I will wear a very cool uniform.","Gấu sẽ mặc bộ đồng phục thật ngầu."],
+[1,"I want to {dreamAction}.","Gấu muốn {dreamAction}."],
+[1,"At home, I love playing pretend with my toys.","Ở nhà, Gấu thích chơi đóng vai với đồ chơi."],
+[1,"To make my dream come true, I will work hard.","Để ước mơ thành sự thật, Gấu sẽ cố gắng chăm chỉ."],
+[1,"I will eat well and listen to my teachers.","Gấu sẽ ăn ngon và nghe lời thầy cô."],
+[1,"I know I can do it!","Gấu biết mình làm được!"],
+[1,"Please cheer for me!","Hãy cổ vũ cho Gấu nhé!"]]},
 {p:"mcp2",emo:"🏫",t:"Một ngày vui ở trường",te:"A Happy Day at School",gesture:"🎒 Mỉm cười, vẫy chào",tip:"💡 Mẹo phát âm: kindergarten đọc gọn là KIN-der-gar-ten.",lines:[
 [1,"Hello everyone!","Chào mọi người!"],
 [1,"Going to school is so much fun!","Đi học mầm non vui lắm!"],
-[1,"In the morning, I wave goodbye to my parents with a smile.","Buổi sáng, con cười và vẫy tay chào ba mẹ."],
-[1,"First, I do morning exercise with my friends.","Đầu tiên, con tập thể dục buổi sáng cùng các bạn."],
-[1,"Then, my teacher teaches me songs, letters, and drawing.","Sau đó, cô dạy con hát, học chữ và vẽ."],
-[1,"At lunchtime, I eat yummy food and take a nice nap.","Giờ trưa, con ăn ngon và ngủ trưa thật ngoan."],
-[1,"In the afternoon, I play on the slide and build blocks.","Buổi chiều, con chơi cầu trượt và xếp hình."],
-[1,"When my parents pick me up, I tell them all about my day.","Khi ba mẹ đón, con kể cho ba mẹ nghe về ngày hôm nay."],
-[1,"I love my school and my teachers!","Con yêu trường và các thầy cô của con!"],
+[1,"In the morning, I wave goodbye to my parents with a smile.","Buổi sáng, Gấu cười và vẫy tay chào ba mẹ."],
+[1,"First, I do morning exercise with my friends.","Đầu tiên, Gấu tập thể dục buổi sáng cùng các bạn."],
+[1,"Then, my teacher teaches me songs, letters, and drawing.","Sau đó, cô dạy Gấu hát, học chữ và vẽ."],
+[1,"At lunchtime, I eat yummy food and take a nice nap.","Giờ trưa, Gấu ăn ngon và ngủ trưa thật ngoan."],
+[1,"In the afternoon, I play on the slide and build blocks.","Buổi chiều, Gấu chơi cầu trượt và xếp hình."],
+[1,"When my parents pick me up, I tell them all about my day.","Khi ba mẹ đón, Gấu kể cho ba mẹ nghe về ngày hôm nay."],
+[1,"I love my school and my teachers!","Gấu yêu trường và các thầy cô của mình!"],
 [1,"Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]]},
-{p:"mcp2",emo:"🌦️",t:"Bé làm phóng viên thời tiết",te:"Little Weather Reporter",gesture:"🎤 Cầm micro giả vờ",tip:"💡 Mẹo phát âm: weather đọc là WE-ther, âm /ð/ đặt lưỡi nhẹ giữa hai hàm răng.",lines:[
+{p:"mcp2",emo:"🌦️",t:"Gấu làm phóng viên thời tiết",te:"Little Weather Reporter",gesture:"🎤 Cầm micro giả vờ",tip:"💡 Mẹo phát âm: weather đọc là WE-ther, âm /ð/ đặt lưỡi nhẹ giữa hai hàm răng.",lines:[
 [1,"Welcome to the kids' weather news!","Chào mừng đến với bản tin thời tiết nhí!"],
-[1,"I am reporter {name} from class {class}.","Con là phóng viên {name} đến từ lớp {class}."],
+[1,"I am reporter {name} from class {class}.","Gấu là phóng viên {name} đến từ lớp {class}."],
 [1,"Let's look outside the window today!","Hôm nay mình cùng nhìn ra ngoài cửa sổ nhé!"],
 [1,"Today is {weatherToday}.","Hôm nay trời {weatherToday}."],
 [1,"The weather feels {weatherFeel}.","Thời tiết cảm giác {weatherFeel}."],
@@ -1951,72 +1848,72 @@ const MC_TOPICS = [
 [1,"Have a wonderful day, everyone.","Chúc mọi người một ngày tuyệt vời."],
 [1,"Goodbye and see you next time!","Tạm biệt và hẹn gặp lại lần sau!"]]},
 /* ---- PHẦN 3: MC HỎI — BÉ TRẢ LỜI ---- */
-{p:"mcp3",emo:"🦸",t:"Bé ngoan giúp việc nhà",te:"Little Helper at Home",gesture:"🎤 Gấu đóng vai MC hỏi, bé trả lời",tip:"💡 Mẹo phát âm: chores đọc là /tʃɔːrz/ với âm /tʃ/ ở đầu.",lines:[
-[0,"Hello, little superhero {name}! Do you help your parents at home?","Chào siêu anh hùng nhí {name}! Con có giúp ba mẹ việc nhà không?"],
-[1,"Yes, I do! I am a cleanup superhero!","Có ạ! Con là siêu anh hùng dọn dẹp!"],
-[0,"Wow! What chores can you do?","Oa! Con làm được việc nhà gì nào?"],
-[1,"I put away my toys and fold my clothes.","Con cất đồ chơi và gấp quần áo ạ."],
-[0,"That is amazing! What do you do when your parents are tired?","Tuyệt quá! Khi ba mẹ mệt, con làm gì?"],
-[1,"I give them a big hug and bring them some water.","Con ôm ba mẹ thật chặt và mang nước cho ba mẹ ạ."],
-[0,"How do your parents feel when you do that?","Khi con làm vậy, ba mẹ cảm thấy thế nào?"],
-[1,"They feel very happy and give me big kisses!","Ba mẹ rất vui và hôn con thật nhiều!"],
-[0,"What do you want to tell your friends today?","Hôm nay con muốn nói gì với các bạn?"],
+{p:"mcp3",emo:"🦸",t:"Gấu ngoan giúp việc nhà",te:"Little Helper at Home",gesture:"🎤 Gấu Trắng đóng vai MC hỏi, Gấu trả lời",tip:"💡 Mẹo phát âm: chores đọc là /tʃɔːrz/ với âm /tʃ/ ở đầu.",lines:[
+[0,"Hello, little superhero {name}! Do you help your parents at home?","Chào siêu anh hùng nhí {name}! Gấu có giúp ba mẹ việc nhà không?"],
+[1,"Yes, I do! I am a cleanup superhero!","Có ạ! Gấu là siêu anh hùng dọn dẹp!"],
+[0,"Wow! What chores can you do?","Oa! Gấu làm được việc nhà gì nào?"],
+[1,"I put away my toys and fold my clothes.","Gấu cất đồ chơi và gấp quần áo ạ."],
+[0,"That is amazing! What do you do when your parents are tired?","Tuyệt quá! Khi ba mẹ mệt, Gấu làm gì?"],
+[1,"I give them a big hug and bring them some water.","Gấu ôm ba mẹ thật chặt và mang nước cho ba mẹ ạ."],
+[0,"How do your parents feel when you do that?","Khi Gấu làm vậy, ba mẹ cảm thấy thế nào?"],
+[1,"They feel very happy and give me big kisses!","Ba mẹ rất vui và hôn Gấu thật nhiều!"],
+[0,"What do you want to tell your friends today?","Hôm nay Gấu muốn nói gì với các bạn?"],
 [1,"Friends, let's all help our parents at home!","Các bạn ơi, mình cùng giúp ba mẹ việc nhà nhé!"]]},
-{p:"mcp3",emo:"🎒",t:"Ba lô kỳ diệu",te:"My Magic Backpack",gesture:"🎤 Gấu đóng vai MC hỏi, bé trả lời",tip:"💡 Mẹo phát âm: backpack đọc là BACK-pack, nhấn âm đầu.",lines:[
-[0,"Hi {name}! Your backpack is so cute! What picture is on it?","Chào {name}! Ba lô của con dễ thương quá! Trên ba lô có hình gì?"],
+{p:"mcp3",emo:"🎒",t:"Ba lô kỳ diệu",te:"My Magic Backpack",gesture:"🎤 Gấu Trắng đóng vai MC hỏi, Gấu trả lời",tip:"💡 Mẹo phát âm: backpack đọc là BACK-pack, nhấn âm đầu.",lines:[
+[0,"Hi {name}! Your backpack is so cute! What picture is on it?","Chào {name}! Ba lô của Gấu dễ thương quá! Trên ba lô có hình gì?"],
 [1,"It is a {bpColor} {bpPic}!","Đó là hình {bpPic} màu {bpColor} ạ!"],
 [0,"I love it! What is inside your magic backpack?","MC thích lắm! Trong chiếc ba lô kỳ diệu có gì?"],
-[1,"I have a box of milk for my afternoon snack.","Con có một hộp sữa cho bữa xế ạ."],
-[0,"What else do you have in there?","Con còn mang gì nữa?"],
-[1,"I have extra clothes and my own water bottle.","Con có quần áo dự phòng và bình nước của con ạ."],
+[1,"I have a box of milk for my afternoon snack.","Gấu có một hộp sữa cho bữa xế ạ."],
+[0,"What else do you have in there?","Gấu còn mang gì nữa?"],
+[1,"I have extra clothes and my own water bottle.","Gấu có quần áo dự phòng và bình nước của mình ạ."],
 [0,"Who carries this backpack to school every morning?","Ai đeo chiếc ba lô này đến trường mỗi sáng?"],
-[1,"I carry it all by myself because I am a big kid!","Con tự đeo vì con lớn rồi ạ!"],
-[0,"Where do you put it when you get to class?","Đến lớp con để ba lô ở đâu?"],
-[1,"I put it neatly in my own cubby!","Con cất gọn vào ngăn tủ của con ạ!"]]},
-{p:"mcp3",emo:"🚗",t:"Chuyến đi cuối tuần vui vẻ",te:"A Fun Weekend Trip",gesture:"🎤 Gấu đóng vai MC hỏi, bé trả lời",tip:"💡 Mẹo phát âm: weekend đọc là WEEK-end, nhấn âm đầu.",lines:[
-[0,"Hi {name}! Did you go anywhere fun last weekend?","Chào {name}! Cuối tuần trước con có đi đâu vui không?"],
-[1,"Yes! My parents took me to {tripPlace}.","Có ạ! Ba mẹ đưa con đi {tripPlace}."],
-[0,"How fun! Who did you go with?","Vui quá! Con đi với ai?"],
-[1,"I went with my dad, mom, and {sibling} by {tripTransport}.","Con đi với bố, mẹ và {sibling} bằng {tripTransport} ạ."],
-[0,"What was your favorite thing to do there?","Ở đó con thích làm gì nhất?"],
-[1,"I loved {tripActivity}!","Con thích {tripActivity} lắm!"],
+[1,"I carry it all by myself because I am a big kid!","Gấu tự đeo vì Gấu lớn rồi ạ!"],
+[0,"Where do you put it when you get to class?","Đến lớp Gấu để ba lô ở đâu?"],
+[1,"I put it neatly in my own cubby!","Gấu cất gọn vào ngăn tủ của mình ạ!"]]},
+{p:"mcp3",emo:"🚗",t:"Chuyến đi cuối tuần vui vẻ",te:"A Fun Weekend Trip",gesture:"🎤 Gấu Trắng đóng vai MC hỏi, Gấu trả lời",tip:"💡 Mẹo phát âm: weekend đọc là WEEK-end, nhấn âm đầu.",lines:[
+[0,"Hi {name}! Did you go anywhere fun last weekend?","Chào {name}! Cuối tuần trước Gấu có đi đâu vui không?"],
+[1,"Yes! My parents took me to {tripPlace}.","Có ạ! Ba mẹ đưa Gấu đi {tripPlace}."],
+[0,"How fun! Who did you go with?","Vui quá! Gấu đi với ai?"],
+[1,"I went with my dad, mom, and {sibling} by {tripTransport}.","Gấu đi với bố, mẹ và {sibling} bằng {tripTransport} ạ."],
+[0,"What was your favorite thing to do there?","Ở đó Gấu thích làm gì nhất?"],
+[1,"I loved {tripActivity}!","Gấu thích {tripActivity} lắm!"],
 [0,"Did your family take lots of photos?","Cả nhà có chụp nhiều ảnh không?"],
-[1,"Yes, I smiled big and did a superhero pose!","Có ạ, con cười thật tươi và tạo dáng siêu anh hùng!"],
-[0,"Do you want to go back there again?","Con có muốn quay lại đó nữa không?"],
-[1,"Yes! I will be a good kid so we can go again soon!","Có ạ! Con sẽ ngoan để sớm được đi nữa!"]]},
-{p:"mcp3",emo:"🤝",t:"Bạn thân nhất",te:"My Best Friend",gesture:"🎤 Gấu đóng vai MC hỏi, bé trả lời",tip:"💡 Mẹo phát âm: friend không đọc âm /i/ — đọc là /frend/.",lines:[
-[0,"Hi {name}! Who is your best friend in our class?","Chào {name}! Bạn thân nhất của con trong lớp là ai?"],
-[1,"My best friend is {friendName}!","Bạn thân nhất của con là {friendName}!"],
-[0,"Why do you like playing with {friendName}?","Vì sao con thích chơi với {friendName}?"],
-[1,"Because {friendPron} is very kind and shares toys with me.","Vì bạn ấy rất tốt bụng và chia sẻ đồ chơi với con ạ."],
+[1,"Yes, I smiled big and did a superhero pose!","Có ạ, Gấu cười thật tươi và tạo dáng siêu anh hùng!"],
+[0,"Do you want to go back there again?","Gấu có muốn quay lại đó nữa không?"],
+[1,"Yes! I will be a good kid so we can go again soon!","Có ạ! Gấu sẽ ngoan để sớm được đi nữa!"]]},
+{p:"mcp3",emo:"🤝",t:"Bạn thân nhất",te:"My Best Friend",gesture:"🎤 Gấu Trắng đóng vai MC hỏi, Gấu trả lời",tip:"💡 Mẹo phát âm: friend không đọc âm /i/ — đọc là /frend/.",lines:[
+[0,"Hi {name}! Who is your best friend in our class?","Chào {name}! Bạn thân nhất của Gấu trong lớp là ai?"],
+[1,"My best friend is {friendName}!","Bạn thân nhất của Gấu là {friendName}!"],
+[0,"Why do you like playing with {friendName}?","Vì sao Gấu thích chơi với {friendName}?"],
+[1,"Because {friendPron} is very kind and shares toys with me.","Vì bạn ấy rất tốt bụng và chia sẻ đồ chơi với Gấu ạ."],
 [0,"What games do you two play together?","Hai bạn chơi trò gì cùng nhau?"],
-[1,"We build castles, play hide-and-seek, and color pictures.","Tụi con xây lâu đài, chơi trốn tìm và tô màu ạ."],
+[1,"We build castles, play hide-and-seek, and color pictures.","Tụi Gấu xây lâu đài, chơi trốn tìm và tô màu ạ."],
 [0,"Do you ever get mad at each other?","Hai bạn có bao giờ giận nhau không?"],
-[1,"Sometimes a little bit, but we say sorry and play again right away!","Thỉnh thoảng có một chút, nhưng tụi con xin lỗi và chơi lại ngay ạ!"],
-[0,"Do you want to say something sweet to {friendName}?","Con có muốn nói điều gì ngọt ngào với {friendName} không?"],
+[1,"Sometimes a little bit, but we say sorry and play again right away!","Thỉnh thoảng có một chút, nhưng tụi Gấu xin lỗi và chơi lại ngay ạ!"],
+[0,"Do you want to say something sweet to {friendName}?","Gấu có muốn nói điều gì ngọt ngào với {friendName} không?"],
 [1,"Thank you for being my best friend!","Cảm ơn bạn vì đã là bạn thân nhất của mình!","👋 Vẫy tay chào bạn"]]},
-{p:"mcp3",emo:"🌍",t:"Bảo vệ Trái Đất",te:"Protecting the Earth",gesture:"🎤 Gấu đóng vai MC hỏi, bé trả lời",tip:"💡 Mẹo phát âm: Earth đọc là /ɜːθ/, âm cuối thè lưỡi nhẹ.",lines:[
-[0,"Hello, green hero {name}! Are you ready for a little quiz?","Chào anh hùng xanh {name}! Con sẵn sàng cho một câu đố nhỏ chưa?"],
-[1,"Yes, I am ready!","Rồi ạ, con sẵn sàng!"],
-[0,"What do you do with your candy wrapper after eating?","Ăn kẹo xong, con làm gì với vỏ kẹo?"],
-[1,"I throw it in the trash can, never on the street!","Con bỏ vào thùng rác, không bao giờ vứt ra đường ạ!"],
-[0,"Great job! What if you see trash on the schoolyard?","Giỏi lắm! Nếu thấy rác ở sân trường, con làm gì?"],
-[1,"I pick it up, put it in the bin, and wash my hands!","Con nhặt lên, bỏ vào thùng rác và rửa tay ạ!"],
+{p:"mcp3",emo:"🌍",t:"Bảo vệ Trái Đất",te:"Protecting the Earth",gesture:"🎤 Gấu Trắng đóng vai MC hỏi, Gấu trả lời",tip:"💡 Mẹo phát âm: Earth đọc là /ɜːθ/, âm cuối thè lưỡi nhẹ.",lines:[
+[0,"Hello, green hero {name}! Are you ready for a little quiz?","Chào anh hùng xanh {name}! Gấu sẵn sàng cho một câu đố nhỏ chưa?"],
+[1,"Yes, I am ready!","Rồi ạ, Gấu sẵn sàng!"],
+[0,"What do you do with your candy wrapper after eating?","Ăn kẹo xong, Gấu làm gì với vỏ kẹo?"],
+[1,"I throw it in the trash can, never on the street!","Gấu bỏ vào thùng rác, không bao giờ vứt ra đường ạ!"],
+[0,"Great job! What if you see trash on the schoolyard?","Giỏi lắm! Nếu thấy rác ở sân trường, Gấu làm gì?"],
+[1,"I pick it up, put it in the bin, and wash my hands!","Gấu nhặt lên, bỏ vào thùng rác và rửa tay ạ!"],
 [0,"How should we take care of trees and flowers?","Mình chăm sóc cây và hoa như thế nào?"],
 [1,"We water them and never pick the flowers or leaves!","Mình tưới nước cho cây và không hái hoa, bứt lá ạ!"],
 [0,"Why do we need to keep our school clean?","Vì sao mình cần giữ trường sạch?"],
 [1,"So our school is pretty and the Earth stays happy!","Để trường mình đẹp và Trái Đất luôn vui ạ!"]]},
-{p:"mcp3",emo:"✨",t:"Từ kỳ diệu: Cảm ơn và Xin lỗi",te:"Magic Words (Thank You & Sorry)",gesture:"🎤 Gấu đóng vai MC hỏi, bé trả lời",tip:"💡 Mẹo phát âm: polite đọc là po-LITE, nhấn âm hai.",lines:[
+{p:"mcp3",emo:"✨",t:"Từ kỳ diệu: Cảm ơn và Xin lỗi",te:"Magic Words (Thank You & Sorry)",gesture:"🎤 Gấu Trắng đóng vai MC hỏi, Gấu trả lời",tip:"💡 Mẹo phát âm: polite đọc là po-LITE, nhấn âm hai.",lines:[
 [0,"Hi {name}! Let's play a game about polite words!","Chào {name}! Mình chơi trò từ lịch sự nhé!"],
-[1,"Yay! I love this game!","Hoan hô! Con thích trò này lắm!"],
-[0,"If your grandparents give you a gift, what do you say?","Nếu ông bà tặng quà, con nói gì?"],
-[1,"I say, \"Thank you very much, Grandpa and Grandma!\"","Con nói: “Con cảm ơn ông bà rất nhiều ạ!”","🙏 Chắp hai tay cảm ơn"],
-[0,"So polite! What if you accidentally drop your friend's pencil box?","Ngoan quá! Nếu lỡ làm rơi hộp bút của bạn, con làm gì?"],
-[1,"I pick it up and say, \"I am sorry! I didn't mean to!\"","Con nhặt lên và nói: “Mình xin lỗi! Mình không cố ý!” ạ."],
-[0,"What do you say when guests visit your house?","Khi có khách đến nhà, con nói gì?"],
-[1,"I say, \"Hello! Welcome to my house!\"","Con nói: “Con chào cô/chú! Mời cô/chú vào nhà con ạ!”","😊 Mỉm cười lịch sự"],
-[0,"How do people feel when you use magic words?","Khi con dùng những từ kỳ diệu, mọi người cảm thấy thế nào?"],
-[1,"They feel very happy and call me a polite kid!","Mọi người rất vui và khen con là bé ngoan lịch sự ạ!"]]}
+[1,"Yay! I love this game!","Hoan hô! Gấu thích trò này lắm!"],
+[0,"If your grandparents give you a gift, what do you say?","Nếu ông bà tặng quà, Gấu nói gì?"],
+[1,"I say, \"Thank you very much, Grandpa and Grandma!\"","Gấu nói: “Gấu cảm ơn ông bà rất nhiều ạ!”","🙏 Chắp hai tay cảm ơn"],
+[0,"So polite! What if you accidentally drop your friend's pencil box?","Ngoan quá! Nếu lỡ làm rơi hộp bút của bạn, Gấu làm gì?"],
+[1,"I pick it up and say, \"I am sorry! I didn't mean to!\"","Gấu nhặt lên và nói: “Mình xin lỗi! Mình không cố ý!” ạ."],
+[0,"What do you say when guests visit your house?","Khi có khách đến nhà, Gấu nói gì?"],
+[1,"I say, \"Hello! Welcome to my house!\"","Gấu nói: “Gấu chào cô/chú! Mời cô/chú vào nhà Gấu ạ!”","😊 Mỉm cười lịch sự"],
+[0,"How do people feel when you use magic words?","Khi Gấu dùng những từ kỳ diệu, mọi người cảm thấy thế nào?"],
+[1,"They feel very happy and call me a polite kid!","Mọi người rất vui và khen Gấu là bạn nhỏ ngoan và lịch sự ạ!"]]}
 ];
 MC_TOPICS.forEach(function(s,i){ s.id = i; });
 </script>
@@ -2031,7 +1928,7 @@ var LS_KEY = "camnang-giaotiep-be-v1";
    khóa của giá trị mặc định thì trường mới thêm vào đây là tự được khôi
    phục, không còn danh sách thứ hai để quên cập nhật. Kiểu không khớp
    (dữ liệu cũ, dữ liệu hỏng) thì giữ mặc định chứ không làm app gãy. */
-var state = { name:"Bé Yêu", stars:0, stickers:{}, scriptStars:{}, quickDone:{}, history:[], costume:"", dailyDone:{},
+var state = { name:"Gấu", stars:0, stickers:{}, scriptStars:{}, quickDone:{}, history:[], costume:"", dailyDone:{},
   weak:{}, favs:{}, streak:{count:0,last:""}, quest:null, mcProfile:{}, mcDone:{}, conf:{} };
 try {
   var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
@@ -2044,7 +1941,10 @@ try {
           : typeof d === "object" ? (typeof v === "object" && !Array.isArray(v))
           : typeof v === typeof d) state[k] = v;
     });
-    if (!state.name) state.name = "Bé Yêu";
+    /* Người học tên là Gấu, bạn của Gấu Trắng (Linh chốt 21/12). Bản cũ có ô
+       nhập tên ở màn chào; tên đã gõ ngày ấy không giữ lại nữa, để tên thật
+       của bé không nằm trong app. Tiến độ thì còn nguyên từng trường. */
+    state.name = "Gấu";
     if (typeof state.streak.count !== "number") state.streak = { count:0, last:"" };
   }
 } catch(e) {}
@@ -2053,16 +1953,15 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 /* ================= NAVIGATION ================= */
-var SCREENS = ["welcome","home","groups","scripts","chat","qgroups","practice","quiz","trophy","stickers","reflex","review","album","mc","mcprofile","mcpractice","mcstage"];
+var SCREENS = ["home","groups","scripts","chat","qgroups","practice","quiz","trophy","stickers","reflex","review","mc","mcprofile","mcpractice","mcstage"];
 function show(id){
   SCREENS.forEach(function(s){ $("scr-"+s).classList.toggle("on", s===id); });
   stopSpeaking(); stopListening(); stopAllRecorders();
   if (typeof clearAutoTurn === "function") clearAutoTurn();
   if (typeof stopReflexTimer === "function") stopReflexTimer();
-  if (typeof stopAlbumRec === "function") stopAlbumRec();
   window.scrollTo(0,0);
   refreshStars();
-  if (["welcome","home","groups","qgroups","quiz","trophy","stickers","review","album","reflex","mc","mcprofile","mcpractice","mcstage"].indexOf(id) >= 0) document.body.removeAttribute("data-theme");
+  if (["home","groups","qgroups","quiz","trophy","stickers","review","reflex","mc","mcprofile","mcpractice","mcstage"].indexOf(id) >= 0) document.body.removeAttribute("data-theme");
   if (id === "home") renderDaily();
   if (id === "stickers") renderHats();
 }
@@ -2086,7 +1985,6 @@ document.querySelectorAll("[data-go]").forEach(function(b){
     if (go==="quiz") startQuiz();
     if (go==="stickers") renderStickers();
     if (go==="review") renderReview();
-    if (go==="album") renderAlbum();
     if (go==="mc") renderMCList();
     show(go);
   });
@@ -2220,8 +2118,11 @@ function bearGlow(on){
     var el = $(id); if (el) el.classList.toggle("speaking", !!on);
   });
 }
+/* Tên tiếng Anh của Gấu viết không dấu để giọng đọc không vấp: "I'm Gau",
+   "Please welcome Gau!". Chữ tiếng Việt vẫn là Gấu. */
+var NAME_EN = "Gau";
 function personalize(text){
-  return text.replace(/\[Tên bé\]/g, state.name).replace(/I'm Tom/g, "I'm Tom");
+  return text.replace(/\[Tên bé\]/g, NAME_EN);
 }
 
 /* ================= CHẠM VÀO TỪNG TỪ ĐỂ NGHE RIÊNG (Tap-to-Hear Word) ================= */
@@ -2306,24 +2207,24 @@ function listen(targetEn, heardEl, cb){
   function finish(said,score,msg){ if(done) return; done=true; clearTimeout(timer); recogActive=false;
     if(msg && heardEl) heardEl.textContent=msg; if(cb) cb(said,score); }
   var timer=setTimeout(function(){ try{ if(recog) recog.stop(); }catch(e){}
-    finish(null,0,"🐻‍❄️ Tai Gấu Trắng hôm nay hơi ù, chưa nghe được gì. Không phải lỗi của con đâu — con nói lại gần máy hơn nhé, hoặc bấm ghi âm ở dưới."); },10000);
+    finish(null,0,"🐻‍❄️ Tai mình hôm nay hơi ù, chưa nghe được gì. Không phải lỗi của Gấu đâu — Gấu nói lại gần máy hơn nhé, hoặc bấm ghi âm ở dưới."); },10000);
   if (window.GauTrangNative && window.GauTrangNative.listen) {
-    if(heardEl) heardEl.textContent="🎧 Gấu đang nghe con…";
-    try { window.GauTrangNative.listen("en-US", function(txt){ if(txt){ if(heardEl)heardEl.textContent="Gấu nghe được: “"+txt+"”"; finish(txt,scoreSpeech(targetEn,txt)); } else finish(null,0,"🐻‍❄️ Gấu chưa nghe rõ. Con nói lại gần hơn nhé?"); }); return; } catch(e){}
+    if(heardEl) heardEl.textContent="🎧 Mình đang nghe Gấu…";
+    try { window.GauTrangNative.listen("en-US", function(txt){ if(txt){ if(heardEl)heardEl.textContent="Mình nghe được: “"+txt+"”"; finish(txt,scoreSpeech(targetEn,txt)); } else finish(null,0,"🐻‍❄️ Mình chưa nghe rõ. Gấu nói lại gần hơn nhé?"); }); return; } catch(e){}
   }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { clearTimeout(timer); finish(null,-1,"🎙️ Máy này không có tai nhận dạng giọng nói, nên mình ghi âm nhé: bấm Ghi âm, nói câu của con, nghe lại rồi tự đối chiếu với mẫu."); return; }
+  if (!SR) { clearTimeout(timer); finish(null,-1,"🎙️ Máy này không có tai nhận dạng giọng nói, nên hai đứa mình ghi âm nhé: bấm Ghi âm, nói câu của Gấu, nghe lại rồi tự đối chiếu với mẫu."); return; }
   try {
     recog = new SR(); recog.lang="en-US"; recog.interimResults=false; recog.maxAlternatives=3; recogActive=true;
-    if(heardEl) heardEl.textContent="🎧 Gấu đang nghe con… Cứ nói thoải mái nhé!";
+    if(heardEl) heardEl.textContent="🎧 Mình đang nghe Gấu… Cứ nói thoải mái nhé!";
     recog.onresult=function(ev){ var best="",bs=-1;
       for(var i=0;i<ev.results[0].length;i++){ var a=ev.results[0][i].transcript||""; var sc=scoreSpeech(targetEn,a); if(sc>bs){bs=sc;best=a;} }
-      if(!best){ finish(null,0,"🐻‍❄️ Gấu chưa nghe rõ. Con nói lại gần hơn nhé?"); return; }
-      if(heardEl) heardEl.textContent="Gấu nghe được: “"+best+"”"; finish(best,bs); };
+      if(!best){ finish(null,0,"🐻‍❄️ Mình chưa nghe rõ. Gấu nói lại gần hơn nhé?"); return; }
+      if(heardEl) heardEl.textContent="Mình nghe được: “"+best+"”"; finish(best,bs); };
     recog.onerror=function(ev){
-      if(ev.error==="not-allowed"||ev.error==="service-not-allowed") finish(null,-2,"🎙️ Micro chưa được cho phép. Bố mẹ bấm Cho phép micro, hoặc mình ghi âm ở dưới nhé.");
-      else finish(null,0,"🐻‍❄️ Gấu chưa nghe rõ, chắc tại tai Gấu thôi. Con nói lại gần hơn nhé?"); };
-    recog.onend=function(){ recogActive=false; setTimeout(function(){ finish(null,0,"🐻‍❄️ Gấu chưa nghe được gì cả. Không sao đâu, con bấm micro nói lại nhé!"); },350); };
+      if(ev.error==="not-allowed"||ev.error==="service-not-allowed") finish(null,-2,"🎙️ Micro chưa được cho phép. Bố mẹ bấm Cho phép micro, hoặc hai đứa mình ghi âm ở dưới nhé.");
+      else finish(null,0,"🐻‍❄️ Mình chưa nghe rõ, chắc tại tai mình thôi. Gấu nói lại gần hơn nhé?"); };
+    recog.onend=function(){ recogActive=false; setTimeout(function(){ finish(null,0,"🐻‍❄️ Mình chưa nghe được gì cả. Không sao đâu Gấu, bấm micro nói lại nhé!"); },350); };
     recog.start();
   } catch(e){ finish(null,-1,"🎙️ Micro không mở được. Mình ghi âm thay nhé!"); }
 }
@@ -2349,9 +2250,9 @@ function judge(score, fbEl, said){
   sfx("good"); fbEl.className="feedback good";
   var react=["Oh, I love that!","Really? Tell me more!","That sounds great!","Yes! I understand you!","Wow, good talking!"];
   var r=react[Math.floor(Math.random()*react.length)];
-  if (score>=0.6) fbEl.textContent="🐻‍❄️ “"+r+"” — Gấu hiểu con ngay! ⭐";
-  else if (score>=0.3) fbEl.textContent="🐻‍❄️ “"+r+"” Gấu hiểu ý con rồi. Nghe mẫu một lần nữa là câu sẽ còn mượt hơn nhé.";
-  else fbEl.textContent="🐻‍❄️ “Thank you for telling me!” Con dám nói là giỏi nhất rồi. Mình nghe mẫu rồi thử lại phần dễ trước nhé.";
+  if (score>=0.6) fbEl.textContent="🐻‍❄️ “"+r+"” — mình hiểu Gấu ngay! ⭐";
+  else if (score>=0.3) fbEl.textContent="🐻‍❄️ “"+r+"” Mình hiểu ý Gấu rồi. Nghe mẫu một lần nữa là câu sẽ còn mượt hơn nhé.";
+  else fbEl.textContent="🐻‍❄️ “Thank you for telling me!” Gấu dám nói là giỏi nhất rồi. Hai đứa mình nghe mẫu rồi thử lại phần dễ trước nhé.";
   return score>=0.3?1:0.5;
 }
 
@@ -2378,7 +2279,7 @@ function setupRecorder(root){
     R.btnPlay.classList.add("hidden");
     R.btnDl.classList.add("hidden");
     R.timeEl.textContent = "0:00 / 0:15"; R.timeEl.classList.remove("rec");
-    R.noteEl.textContent = "Bấm Ghi âm, bé nói câu trên rồi bấm Dừng (tối đa 15 giây).";
+    R.noteEl.textContent = "Bấm Ghi âm, Gấu nói câu trên rồi bấm Dừng (tối đa 15 giây).";
   };
   R.stopTracks = function(){
     if (R.timer) { clearInterval(R.timer); R.timer = null; }
@@ -2413,7 +2314,7 @@ function setupRecorder(root){
         R.btnPlay.classList.remove("hidden");
         R.btnDl.classList.remove("hidden");
         R.timeEl.classList.remove("rec");
-        R.noteEl.textContent = "Đã ghi xong! Bấm Nghe lại để nghe giọng của bé. 🎧";
+        R.noteEl.textContent = "Đã ghi xong! Bấm Nghe lại để nghe giọng của Gấu. 🎧";
       };
       R.mr.start(250);
       R.busy = true; R.t0 = Date.now();
@@ -2422,7 +2323,7 @@ function setupRecorder(root){
       R.btnPlay.classList.add("hidden");
       R.btnDl.classList.add("hidden");
       R.timeEl.classList.add("rec");
-      R.noteEl.textContent = "🔴 Đang ghi âm... Bé nói đi nào!";
+      R.noteEl.textContent = "🔴 Đang ghi âm... Gấu nói đi nào, mình nghe đây!";
       R.timer = setInterval(function(){
         var el = (Date.now() - R.t0) / 1000;
         R.timeEl.textContent = fmtTime(el) + " / 0:15";
@@ -2451,31 +2352,12 @@ function stopAllRecorders(){ recorders.forEach(function(r){ r.stopTracks(); }); 
 function resetRecorders(){ recorders.forEach(function(r){ r.reset(); }); }
 document.querySelectorAll("[data-recorder]").forEach(setupRecorder);
 
-/* ================= WELCOME ================= */
-$("name-input").value = state.name || "Bé Yêu";
-$("big-name").textContent = "⭐ " + (state.name || "Bé Yêu") + " ⭐";
-$("name-input").addEventListener("input", function(){
-  $("big-name").textContent = "⭐ " + (this.value.trim() || "Bé Yêu") + " ⭐";
-});
-$("btn-test-sound").addEventListener("click", function(){
-  ac(); sfx("ting");
-  speakVI("Chào " + ($("name-input").value.trim() || "Bé Yêu") + "! Mình là Gấu Trắng. Cùng tập nói tiếng Anh nhé!", function(){
-    speakEN("Hello! Let's speak English!");
-  });
-});
-$("btn-start").addEventListener("click", function(){
-  ac(); sfx("good");
-  var n = $("name-input").value.trim();
-  state.name = n || "Bé Yêu"; save();
-  $("home-hello").textContent = "Chào " + state.name + "! 👋";
-  show("home");
-  speakVI("Chào " + state.name + "! Hôm nay bé muốn chơi trò nào nào?");
-});
-$("btn-home-settings").addEventListener("click", function(){
-  $("name-input").value = state.name; show("welcome");
-});
+/* Không còn màn chào mừng (Linh chốt 21/12: nhìn mất thời gian). Mở app là
+   trang chính hiện ngay với nhiệm vụ hôm nay ở đầu, không nút bắt đầu,
+   không lời chào đọc thành tiếng chặn cửa. Kiểm tra loa nằm trong khu phụ
+   huynh; quyền micro chỉ xin đúng lúc Gấu chạm micro lần đầu. */
 
-/* ================= GROUPS & SCRIPT LIST ================= */
+/* ================= GROUPS/* ================= GROUPS & SCRIPT LIST ================= */
 function groupOf(id){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].id===id) return GROUPS[i]; return GROUPS[0]; }
 function renderGroups(){
   $("group-grid").innerHTML = GROUPS.map(function(g){
@@ -2521,7 +2403,7 @@ function startChat(scriptId){
   updateAutoBtn();
   document.body.setAttribute("data-theme", s.g);
   $("chat-title").textContent = s.emo + " " + s.t;
-  $("chat-tip").textContent = s.tip + " Bấm 🔊 nghe lại, bấm 🎤 ở từng câu để bé nói lại ngay và nghe Gấu đáp lại.";
+  $("chat-tip").textContent = s.tip + " Bấm 🔊 nghe lại, bấm 🎤 ở từng câu để Gấu nói lại ngay và nghe mình đáp lại.";
   $("chat-done").classList.add("hidden");
   renderTranscript();
   resetRecorders();
@@ -2577,13 +2459,13 @@ function renderTranscript(){
   box.innerHTML = chat.script.lines.map(function(line, i){
     return '<div class="dlg-row ' + (line[0]===0 ? "bear" : "kid") + '" data-dlg="' + i + '">' +
       '<span class="dlg-num">' + (i+1) + '</span>' +
-      '<span class="chist-who">' + (line[0]===0 ? "🧸 Gấu" : "🧒 Bé") + '</span>' +
+      '<span class="chist-who">' + (line[0]===0 ? "🐻‍❄️ Gấu Trắng" : "🐻 Gấu") + '</span>' +
       '<span class="chist-text"><span class="chist-en">' + esc(line[1]) + '</span><br>' +
       '<span class="chist-vi">' + esc(line[2]) + '</span>' +
       '<span class="line-score hidden"></span></span>' +
       '<span class="dlg-state" aria-hidden="true"></span>' +
       '<button class="replay replay-big" data-en="' + esc(line[1]).replace(/"/g,"&quot;") + '" aria-label="Nghe lại câu ' + (i+1) + '">🔊</button>' +
-      '<button class="replay replay-big dlg-mic" data-mic="' + i + '" aria-label="Bé nói lại câu ' + (i+1) + ' và nghe Gấu đáp lại">🎤</button></div>';
+      '<button class="replay replay-big dlg-mic" data-mic="' + i + '" aria-label="Gấu nói lại câu ' + (i+1) + ' và nghe Gấu Trắng đáp lại">🎤</button></div>';
   }).join("");
   updateDlg(false);
 }
@@ -2635,7 +2517,7 @@ function renderLineScore(i){
   if (!sc) { strip.classList.add("hidden"); strip.innerHTML = ""; enEl.textContent = target; return; }
   strip.classList.remove("hidden");
   if (sc.said === null || sc.said === undefined) {
-    strip.textContent = "🎧 Gấu chưa nghe rõ câu này. Bé bấm 🎤 nói lại to hơn nhé!";
+    strip.textContent = "🎧 Mình chưa nghe rõ câu này. Gấu bấm 🎤 nói lại to hơn nhé!";
     enEl.textContent = target;
     return;
   }
@@ -2648,8 +2530,8 @@ function renderLineScore(i){
     return '<span class="' + (saidSet[clean] ? "wm-ok" : "") + '">' + esc(tok) + '</span>';
   }).join(" ");
   strip.innerHTML = '<span class="ls-stars">' + "⭐".repeat(stars) + "☆".repeat(3 - stars) + '</span>' +
-    ' <span class="ls-pct">Gấu hiểu được những từ màu xanh</span>' +
-    '<span class="ls-said">Bé nói: “' + esc(sc.said) + '”</span>';
+    ' <span class="ls-pct">Mình hiểu được những từ màu xanh</span>' +
+    '<span class="ls-said">Gấu nói: “' + esc(sc.said) + '”</span>';
 }
 /* Bé nói lại một câu bất kỳ trong bài (câu đã qua, câu hiện tại hay câu sắp tới đều được),
    máy nghe, chấm điểm và so sánh phát âm ngay trên dòng câu đó */
@@ -2660,7 +2542,7 @@ function practiceLine(i){
   var row = $("dlg-list").querySelector('[data-dlg="' + i + '"]');
   var strip = row ? row.querySelector(".line-score") : null;
   if (chat.waiting) {
-    if (strip) { strip.classList.remove("hidden"); strip.textContent = "⏳ Đợi Gấu nói xong câu này đã nhé, " + state.name + "!"; }
+    if (strip) { strip.classList.remove("hidden"); strip.textContent = "⏳ Đợi mình nói xong câu này đã nhé, Gấu!"; }
     return;
   }
   /* Đúng câu đang đến lượt bé nói trong bài: tính như bé trả lời câu đó luôn */
@@ -2720,11 +2602,11 @@ $("btn-model").addEventListener("click", function(){
 function handleKidAnswer(said, score, line){
   if (!chat || chat.answered) return;
   clearAutoTurn();
-  $("btn-mic").textContent = "🎤 Bé nói";
+  $("btn-mic").textContent = "🎤 Gấu nói";
   if (!chat.lineScores) chat.lineScores = {};
   if (said === null) { /* máy không nghe: không qua cổng, không phạt, mời ghi âm */
     $("feedback").className="feedback try";
-    $("feedback").textContent = score<0 ? "🎙️ Cổng nói vẫn mở bằng ghi âm: con ghi câu này, nghe lại, rồi bấm “Con ghi xong, nghe rồi”." : "🐻‍❄️ Tại tai Gấu thôi. Con nói lại gần hơn, hoặc ghi âm ở dưới nhé — Gấu chờ được.";
+    $("feedback").textContent = score<0 ? "🎙️ Cổng nói vẫn mở bằng ghi âm: Gấu ghi câu này, nghe lại, rồi bấm “Gấu ghi xong, nghe lại rồi”." : "🐻‍❄️ Tại tai mình thôi. Gấu nói lại gần hơn, hoặc ghi âm ở dưới nhé — mình chờ bạn được mà.";
     if(window.noteStuck) noteStuck(line[1],line[2],"may-khong-nghe");
     return;
   }
@@ -2780,13 +2662,13 @@ $("btn-auto-toggle").addEventListener("click", function(){
   updateAutoBtn();
   sfx("pop");
   if (autoMode) {
-    speakVI("Đã bật đóng vai tự động! Gấu nói xong, bé cứ trả lời luôn, Gấu tự chuyển câu nhé!");
+    speakVI("Đã bật đóng vai tự động! Mình nói xong, Gấu cứ trả lời luôn, mình tự chuyển câu nhé!");
     if (chat && !chat.finished && !chat.answered && !$("kid-panel").classList.contains("hidden")) {
       setTimeout(function(){ if (chat && chat.auto && !chat.answered) startAutoTurn(); }, 2600);
     }
   } else {
     clearAutoTurn();
-    speakVI("Đã tắt đóng vai tự động. Bé bấm nút Bé nói như bình thường nhé.");
+    speakVI("Đã tắt đóng vai tự động. Gấu bấm nút Gấu nói như bình thường nhé.");
   }
 });
 function clearAutoTurn(){
@@ -2804,14 +2686,14 @@ function startAutoTurn(){
   var el = $("auto-count");
   autoLeft = 8;
   el.classList.remove("hidden");
-  el.innerHTML = '🎤 Bé nói đi! <span class="ring">8</span>';
+  el.innerHTML = '🎤 Gấu nói đi! <span class="ring">8</span>';
   $("btn-mic").textContent = "🎧 Đang nghe...";
   listen(line[1], $("heard"), function(said, score){ handleKidAnswer(said, score, line); });
   if (autoTick) clearInterval(autoTick);
   autoTick = setInterval(function(){
     autoLeft--;
     if (autoLeft > 0) {
-      el.innerHTML = '🎤 Bé nói đi! <span class="ring">' + autoLeft + '</span>';
+      el.innerHTML = '🎤 Gấu nói đi! <span class="ring">' + autoLeft + '</span>';
     } else {
       clearInterval(autoTick); autoTick = null;
       el.innerHTML = "⏰ Hết giờ! Mình chuyển câu nhé...";
@@ -2828,7 +2710,7 @@ function startAutoTurn(){
 }
 function advanceLine(){
   if (!chat || chat.finished) return;
-  if (!chat.answered) { var l0=chat.script.lines[chat.idx]; if(l0&&l0[0]===1){ $("feedback").textContent="🐻‍❄️ Con nói một câu đã nhé — micro hoặc ghi âm đều được. Gấu đang chờ nghe con đấy!"; return; } }
+  if (!chat.answered) { var l0=chat.script.lines[chat.idx]; if(l0&&l0[0]===1){ $("feedback").textContent="🐻‍❄️ Gấu nói một câu đã nhé — micro hoặc ghi âm đều được. Mình đang chờ nghe bạn đấy!"; return; } }
   chat.idx++; chatStep();
 }
 $("btn-next-line").addEventListener("click", function(){ sfx("pop"); advanceLine(); });
@@ -2852,12 +2734,12 @@ function finishChat(){
   if (chat.isDaily) {
     state.dailyDone[todayKey()] = true;
     state.stars += 2;
-    bonus = " Bé còn hoàn thành Nhiệm Vụ Hôm Nay và được thưởng thêm 2 sao nữa! 🎯";
+    bonus = " Gấu còn hoàn thành Nhiệm Vụ Hôm Nay và được thưởng thêm 2 sao nữa! 🎯";
   }
   logHistory("chat", s.t, stars);
   markQuestScript(s.id);
   save(); refreshStars();
-  var praiseText = "Bé đã trò chuyện xong bài “" + s.t + "” cùng Gấu rồi! " + state.name + " nói tiếng Anh tự tin lắm. Ba mẹ ôm bé một cái thật to nhé! 🎉" + bonus;
+  var praiseText = "Hai đứa mình vừa trò chuyện xong bài “" + s.t + "” rồi! Gấu nói tiếng Anh tự tin lắm, mình tự hào về bạn ghê. Ba mẹ ôm Gấu một cái thật to nhé! 🎉" + bonus;
   /* Hết bài giao lưu: KHÔNG tự nhảy sang bài phản xạ nữa. Bé ở lại màn trò chuyện,
      xem lại toàn bộ hội thoại và nghỉ một chút; khi sẵn sàng mới bấm nút chuyển bài. */
   clearAutoTurn();
@@ -2867,7 +2749,7 @@ function finishChat(){
   $("chat-done").classList.remove("hidden");
   chat.doneChoice = { stars: stars, praiseText: praiseText };
   sfx("good");
-  speakVI("Bé trò chuyện xong rồi, giỏi lắm " + state.name + "! Bé nghỉ một chút nhé. Khi nào muốn chơi tiếp, bấm nút Chơi bài phản xạ hoặc Nhận Cúp Vàng nhé!");
+  speakVI("Trò chuyện xong rồi, giỏi lắm Gấu! Bạn nghỉ một chút nhé. Khi nào muốn chơi tiếp, bấm Chơi bài phản xạ hoặc Nhận Cúp Vàng nhé!");
 }
 /* Từ khung "trò chuyện xong": sang Cúp Vàng, cộng sao phản xạ nếu bé có chơi */
 function chatToTrophy(reflexRight, reflexTotal){
@@ -2877,7 +2759,7 @@ function chatToTrophy(reflexRight, reflexTotal){
   var rb = "";
   if (reflexTotal > 0) {
     state.stars += reflexRight; save(); refreshStars();
-    rb = " Bé còn làm được " + reflexRight + "/" + reflexTotal + " câu phản xạ nhanh và được cộng thêm " + reflexRight + " sao! ⚡";
+    rb = " Gấu còn làm được " + reflexRight + "/" + reflexTotal + " câu phản xạ nhanh và được cộng thêm " + reflexRight + " sao! ⚡";
   }
   showTrophy({
     sticker: s.emo,
@@ -2929,7 +2811,7 @@ function renderPracHistory(){
   var box = $("prac-history");
   if (!box || !prac) return;
   if (!prac.hist.length) {
-    box.innerHTML = '<p class="parent-note" style="margin:4px 0">Các câu sẽ hiện ở đây khi bé bắt đầu luyện nhé.</p>';
+    box.innerHTML = '<p class="parent-note" style="margin:4px 0">Các câu sẽ hiện ở đây khi Gấu bắt đầu luyện nhé.</p>';
     return;
   }
   box.innerHTML = prac.hist.map(function(l){
@@ -2950,7 +2832,7 @@ function pracStep(announce){
   prac.kidLine = kidLine; prac.bearLine=bearLine; prac.kidFirst=(item[1][0]===1); prac.answered=false;
   renderDots($("practice-dots"), list.length, prac.idx, prac.idx);
   $("p-bear-en").textContent = prac.kidFirst ? "Your turn! You start! 🐻‍❄️" : bearLine[1];
-  $("p-bear-vi").textContent = prac.kidFirst ? "Câu này con mở lời trước. Nói xong Gấu mới đáp!" : bearLine[2];
+  $("p-bear-vi").textContent = prac.kidFirst ? "Câu này Gấu mở lời trước. Gấu nói xong mình mới đáp!" : bearLine[2];
   $("p-emo").textContent = item[0];
   renderWords($("p-en"), kidLine[1]);
   $("p-vi").textContent = kidLine[2];
@@ -2972,9 +2854,9 @@ $("btn-p-mic").addEventListener("click", function(){
   ac();
   $("btn-p-mic").textContent = "🎧 Đang nghe...";
   listen(prac.kidLine[1], $("p-heard"), function(said, score){
-    $("btn-p-mic").textContent = "🎤 Bé nói";
+    $("btn-p-mic").textContent = "🎤 Gấu nói";
     var key = prac.gid + ":" + prac.idx;
-    if (said === null) { $("p-feedback").textContent = score<0?"🎙️ Ghi âm ở dưới, nghe lại, rồi bấm “Con ghi xong, nghe rồi” nhé.":"🐻‍❄️ Tại tai Gấu thôi. Con nói lại gần hơn nhé?"; return; }
+    if (said === null) { $("p-feedback").textContent = score<0?"🎙️ Ghi âm ở dưới, nghe lại, rồi bấm “Gấu ghi xong, nghe lại rồi” nhé.":"🐻‍❄️ Tại tai mình thôi. Gấu nói lại gần hơn nhé?"; return; }
     if (score<0.3 && prac.__tries!==prac.idx){ prac.__tries=prac.idx; $("p-feedback").textContent="🐻‍❄️ “Thank you!” Nghe mẫu rồi nói phần đầu trước nhé."; speakEN(prac.kidLine[1]); if(window.noteStuck)noteStuck(prac.kidLine[1],prac.kidLine[2],"vấp"); return; }
     prac.answered=true; if(prac.kidFirst){ $("p-bear-en").textContent=prac.bearLine[1]; $("p-bear-vi").textContent=prac.bearLine[2]; setTimeout(function(){speakEN(prac.bearLine[1])},500); }
     if(window.noteTurn) noteTurn("quick",score);
@@ -2996,7 +2878,7 @@ $("btn-p-fav").addEventListener("click", function(){
 });
 $("btn-p-next").addEventListener("click", function(){
   if (!prac) return;
-  if(!prac.answered && !state.quickDone[prac.gid+":"+prac.idx]){ $("p-feedback").textContent="🐻‍❄️ Con nói câu này đã nhé — micro hoặc ghi âm đều qua được."; return; }
+  if(!prac.answered && !state.quickDone[prac.gid+":"+prac.idx]){ $("p-feedback").textContent="🐻‍❄️ Gấu nói câu này đã nhé — micro hoặc ghi âm đều qua được."; return; }
   sfx("pop");
   var list = QUICK[prac.gid];
   if (prac.idx >= list.length - 1) {
@@ -3011,11 +2893,11 @@ $("btn-p-next").addEventListener("click", function(){
       var rb = "";
       if (reflexTotal > 0) {
         state.stars += reflexRight; save(); refreshStars();
-        rb = " Bé còn làm được " + reflexRight + "/" + reflexTotal + " câu phản xạ nhanh và được cộng thêm " + reflexRight + " sao! ⚡";
+        rb = " Gấu còn làm được " + reflexRight + "/" + reflexTotal + " câu phản xạ nhanh và được cộng thêm " + reflexRight + " sao! ⚡";
       }
       showTrophy({
         sticker: "🔊", stars: stars,
-        praise: state.name + " đã luyện xong 10 câu rồi! Nói mỗi ngày một chút, bé sẽ bật phản xạ tiếng Anh thật nhanh. 🌟" + rb,
+        praise: "Gấu đã luyện xong 10 câu rồi! Mỗi ngày hai đứa mình nói một chút, phản xạ tiếng Anh của Gấu sẽ nhanh lắm. 🌟" + rb,
         again: function(){ startPractice(gid, 0); },
         more: function(){ renderQGroups(); show("qgroups"); }
       });
@@ -3044,12 +2926,12 @@ function nextQuizRound(){
   if (!quiz) return;
   if (quiz.round >= quiz.total) {
     var stars = quiz.right >= 9 ? 3 : (quiz.right >= 6 ? 2 : 1);
-    var r = quiz.right, t = quiz.total; var quizFirstNote = quiz.first>=8 ? "Phần lớn con chạm đúng ngay lần đầu!" : "Có hình phải nghe lại, thế mới là luyện tai thật."; if(window.noteQuiz) noteQuiz(quiz.first,t);
+    var r = quiz.right, t = quiz.total; var quizFirstNote = quiz.first>=8 ? "Phần lớn Gấu chạm đúng ngay lần đầu!" : "Có hình phải nghe lại, thế mới là luyện tai thật."; if(window.noteQuiz) noteQuiz(quiz.first,t);
     quiz = null;
     logHistory("quiz", "Nghe & Chạm", stars); save();
     showTrophy({
       sticker: "👂", stars: stars,
-      praise: "Con đã nghe và tìm đủ " + t + " hình! " + (quizFirstNote||"") + " Tai tiếng Anh của con ngày càng thính rồi đấy! 🎧",
+      praise: "Gấu đã nghe và tìm đủ " + t + " hình! " + (quizFirstNote||"") + " Tai tiếng Anh của bạn ngày càng thính rồi đấy! 🎧",
       again: function(){ show("quiz"); startQuiz(); },
       more: function(){ show("home"); }
     });
@@ -3105,7 +2987,7 @@ function showTrophy(o){
   $("trophy-praise").textContent = o.praise;
   show("trophy");
   sfx("fanfare");
-  speakVI("Hoan hô! " + state.name + " nhận Cúp Vàng Giao Tiếp rồi! Bé giỏi lắm!");
+  speakVI("Hoan hô! Gấu nhận Cúp Vàng Giao Tiếp rồi! Mình vỗ tay thật to cho bạn đây!");
   startFireworks();
 }
 $("btn-trophy-again").addEventListener("click", function(){ stopFireworks(); sfx("pop"); if (trophyCb.again) trophyCb.again(); });
@@ -3161,15 +3043,15 @@ function renderStickers(){
     return '<div class="sticker-cell'+(got ? "" : " lock")+'">'+(got ? s.emo : "❔")+'<span>'+(got ? esc(s.t) : "Chưa mở")+'</span></div>';
   }).join("");
 }
-$("btn-reset").addEventListener("click", function(){ if(!confirm("Bố mẹ chắc chắn xóa toàn bộ tiến độ, sao và cột mốc của con? Hành động này không hoàn lại được.")) return; if(prompt("Gõ XOA để xác nhận")!=="XOA") return;
+window.resetProgress = function(){ if(!confirm("Bố mẹ chắc chắn xóa toàn bộ tiến độ, sao và cột mốc của bé? Hành động này không hoàn lại được.")) return; if(prompt("Gõ XOA để xác nhận")!=="XOA") return;
   state = { name: state.name, stars: 0, stickers: {}, scriptStars: {}, quickDone: {}, history: [], costume: state.costume, dailyDone: {},
     weak: {}, favs: {}, streak: { count: 0, last: "" }, quest: null, mcProfile: state.mcProfile || {}, mcDone: {}, conf: {} };
   /* Lớp luyện giữ conf trong một tham chiếu riêng; không xóa tại chỗ thì
      lần lưu kế tiếp sẽ dựng lại toàn bộ buổi luyện vừa bị xóa. */
   if (window.__resetConf) window.__resetConf();
   save(); refreshStars(); renderStickers(); renderHats(); renderDaily();
-  speakVI("Đã xóa tiến độ rồi. Mình chơi lại từ đầu nhé, " + state.name + "!");
-});
+  speakVI("Đã xóa tiến độ rồi. Hai đứa mình chơi lại từ đầu nhé, Gấu!");
+};
 
 /* ================= NHIỆM VỤ MỖI NGÀY ================= */
 function todayKey(){
@@ -3226,7 +3108,7 @@ function checkQuestComplete(){
     state.stars += 3;
     save(); refreshStars();
     sfx("fanfare");
-    speakVI("Hoan hô! " + state.name + " đã hoàn thành nhiệm vụ hôm nay! Ngọn lửa chăm chỉ đã sáng lên, chuỗi " + state.streak.count + " ngày rồi! Bé được thưởng thêm 3 sao!");
+    speakVI("Hoan hô! Gấu đã hoàn thành nhiệm vụ hôm nay! Ngọn lửa chăm chỉ đã sáng lên, chuỗi " + state.streak.count + " ngày rồi! Bạn được thưởng thêm 3 sao!");
   }
 }
 function markQuestQuick(gid, idx){
@@ -3258,7 +3140,7 @@ function renderDaily(){
       var done = !!q.doneQuick[it.gid + ":" + it.idx];
       html += '<span class="quest-step' + (done ? " done" : "") + '">' + (done ? "✅" : "⬜") + ' Tình huống ' + (i+1) + ': “' + esc(questQuickLabel(it)) + '”</span>';
     });
-    html += '<span class="quest-step' + (q.doneScript ? " done" : "") + '">' + (q.doneScript ? "✅" : "⬜") + ' Đóng vai cùng Gấu: “' + esc(s.t) + '” ' + s.emo + '</span>';
+    html += '<span class="quest-step' + (q.doneScript ? " done" : "") + '">' + (q.doneScript ? "✅" : "⬜") + ' Đóng vai cùng Gấu Trắng: “' + esc(s.t) + '” ' + s.emo + '</span>';
     if (q.mcTopicId === undefined || !MC_TOPICS[q.mcTopicId]) q.mcTopicId = MC_TOPICS[dateHash(q.date) % MC_TOPICS.length].id;
     var mcT = MC_TOPICS[q.mcTopicId];
     html += '<span class="quest-step' + (q.doneMC ? " done" : "") + '">' + (q.doneMC ? "✅" : "🎤") + ' Bài thêm MC Nhí: “' + esc(mcT.t) + '” ' + mcT.emo + '</span>';
@@ -3280,7 +3162,7 @@ function openNextQuestStep(){
   }
   if (q.mcTopicId === undefined || !MC_TOPICS[q.mcTopicId]) q.mcTopicId = MC_TOPICS[dateHash(q.date) % MC_TOPICS.length].id;
   if (!q.doneMC) { startMCPractice(q.mcTopicId, "single"); return; }
-  speakVI("Hôm nay bé đã hoàn thành hết nhiệm vụ rồi! Giỏi lắm, " + state.name + "!");
+  speakVI("Hôm nay Gấu đã hoàn thành hết nhiệm vụ rồi! Giỏi lắm, bạn của mình!");
   show("home");
 }
 $("btn-daily").addEventListener("click", function(){ sfx("pop"); openNextQuestStep(); });
@@ -3312,9 +3194,9 @@ function renderHats(){
   grid.querySelectorAll("[data-hat]").forEach(function(b){
     b.addEventListener("click", function(){
       var h = HATS[parseInt(b.getAttribute("data-hat"), 10)];
-      if (state.stars < h.need) { speakVI("Cần " + h.need + " sao mới mở được món này. Bé chơi thêm nhé, " + state.name + "!"); return; }
+      if (state.stars < h.need) { speakVI("Cần " + h.need + " sao mới mở được món này. Hai đứa mình chơi thêm nhé, Gấu!"); return; }
       state.costume = h.emo; save(); applyCostume(); renderHats(); sfx("pop");
-      speakVI(h.emo ? "Gấu đội " + h.name + " trông thật xinh!" : "Gấu cởi mũ ra rồi!");
+      speakVI(h.emo ? "Cảm ơn Gấu! Mình đội " + h.name + " trông thật xinh!" : "Mình cởi mũ ra rồi!");
     });
   });
 }
@@ -3323,13 +3205,13 @@ function renderHats(){
    Nghe câu hỏi, chạm hình/emoji đúng — bé chưa đọc sõi vẫn chơi được. */
 var REFLEX_Q = [
   { q:"What's for breakfast?", vi:"Bữa sáng ăn gì nào?", opts:[["🍳🥐","Trứng và bánh mì",1],["🚲","Xe đạp",0],["🐱","Con mèo",0]] },
-  { q:"What do you wear on your feet?", vi:"Bé đi gì ở chân?", opts:[["👟","Giày",1],["🍎","Quả táo",0],["📖","Quyển sách",0]] },
+  { q:"What do you wear on your feet?", vi:"Gấu đi gì ở chân?", opts:[["👟","Giày",1],["🍎","Quả táo",0],["📖","Quyển sách",0]] },
   { q:"Which animal says meow?", vi:"Con vật nào kêu meo meo?", opts:[["🐱","Con mèo",1],["🐶","Con chó",0],["🐷","Con heo",0]] },
-  { q:"What do you drink?", vi:"Bé uống gì nào?", opts:[["🥛","Sữa",1],["🧢","Cái mũ",0],["⚽","Quả bóng",0]] },
-  { q:"Where do you sleep?", vi:"Bé ngủ ở đâu?", opts:[["🛏️","Cái giường",1],["🚗","Ô tô",0],["🌳","Cái cây",0]] },
-  { q:"What do you eat for a snack?", vi:"Bé ăn vặt món gì?", opts:[["🍓","Dâu tây",1],["🚌","Xe buýt",0],["🌙","Mặt trăng",0]] },
+  { q:"What do you drink?", vi:"Gấu uống gì nào?", opts:[["🥛","Sữa",1],["🧢","Cái mũ",0],["⚽","Quả bóng",0]] },
+  { q:"Where do you sleep?", vi:"Gấu ngủ ở đâu?", opts:[["🛏️","Cái giường",1],["🚗","Ô tô",0],["🌳","Cái cây",0]] },
+  { q:"What do you eat for a snack?", vi:"Gấu ăn vặt món gì?", opts:[["🍓","Dâu tây",1],["🚌","Xe buýt",0],["🌙","Mặt trăng",0]] },
   { q:"Which one can fly?", vi:"Cái nào biết bay?", opts:[["🦆","Con vịt",1],["🐟","Con cá",0],["🚕","Taxi",0]] },
-  { q:"What do you brush every morning?", vi:"Mỗi sáng bé đánh gì?", opts:[["🪥","Đánh răng",1],["🎂","Bánh kem",0],["🧸","Gấu bông",0]] }
+  { q:"What do you brush every morning?", vi:"Mỗi sáng Gấu đánh gì?", opts:[["🪥","Đánh răng",1],["🎂","Bánh kem",0],["🧸","Gấu bông",0]] }
 ];
 var reflex = null, reflexTimerInt = null;
 function stopReflexTimer(){
@@ -3339,7 +3221,6 @@ function startReflex(doneCb){
   var pool = shuffle(REFLEX_Q).slice(0, 2);
   reflex = { qs: pool, i: 0, right: 0, left: 30, lock: false, cb: doneCb };
   show("reflex");
-  speakVI("Thử thách phản xạ nhanh 30 giây! Nghe Gấu hỏi rồi chạm vào hình đúng nhé, " + state.name + "!");
   stopReflexTimer();
   reflexTimerInt = setInterval(function(){
     if (!reflex) { stopReflexTimer(); return; }
@@ -3350,7 +3231,9 @@ function startReflex(doneCb){
   }, 1000);
   $("reflex-time").textContent = "30";
   $("reflex-fill").style.width = "100%";
-  setTimeout(reflexStep, 1800);
+  /* Câu hỏi tiếng Anh vang lên ngay; trước đây app đọc lời dẫn tiếng Việt
+     rồi chờ 1,8 giây trong lúc đồng hồ 30 giây đã chạy. */
+  reflexStep();
 }
 function reflexStep(){
   if (!reflex) return;
@@ -3375,7 +3258,7 @@ function reflexStep(){
         $("reflex-feedback").textContent = "⭐ Đúng rồi! Phản xạ nhanh lắm, " + state.name + "!";
         speakEN("Yes! Great job!", function(){ if (reflex) { reflex.i++; reflexStep(); } });
       } else {
-        b.classList.add("wrong"); quiz.tried=true; sfx("pop");
+        b.classList.add("wrong"); sfx("pop");
         $("reflex-feedback").className = "feedback try";
         $("reflex-feedback").textContent = "Gần rồi! Nghe lại nhé.";
         reflex.lock = false;
@@ -3417,7 +3300,7 @@ function renderReview(){
     : '<p class="parent-note" style="margin:6px 0">Chưa có câu nào đang chờ nghe lại.</p>';
   $("fav-list").innerHTML = favs.length
     ? favs.map(function(f){ return revRowHTML(f, false); }).join("")
-    : '<p class="parent-note" style="margin:6px 0">Chưa có câu yêu thích nào. Khi luyện, bấm nút ☆ Đánh dấu yêu thích ở câu bé thích nhé.</p>';
+    : '<p class="parent-note" style="margin:6px 0">Chưa có câu yêu thích nào. Khi luyện, bấm nút ☆ Đánh dấu yêu thích ở câu Gấu thích nhé.</p>';
   $("rev-feedback").textContent = "";
   $("rev-heard").textContent = "";
 }
@@ -3431,12 +3314,12 @@ function revHandleClick(e){
     ac();
     speakEN(en, function(){
       listen(en, $("rev-heard"), function(said, score){
-        if (said === null) { $("rev-feedback").textContent = "Gấu chưa nghe rõ, ba mẹ bấm Luyện ngay để thử lại nhé."; return; }
+        if (said === null) { $("rev-feedback").textContent = "Mình chưa nghe rõ, Gấu bấm Luyện ngay để thử lại nhé."; return; }
         var pts = judge(score, $("rev-feedback"));
         recordSentenceResult(en, vi, score);
         if (pts >= 0.5) { state.stars += (pts === 1 ? 1 : 0); save(); refreshStars(); }
         renderReview();
-        if (starsOf(score) >= 2) $("rev-feedback").textContent = "⭐ Gấu nghe rõ câu này rồi! Giỏi lắm, " + state.name + "!";
+        if (starsOf(score) >= 2) $("rev-feedback").textContent = "⭐ Mình nghe rõ câu này rồi! Câu này Gấu thắng hẳn rồi đấy!";
       });
     });
   }
@@ -3444,163 +3327,16 @@ function revHandleClick(e){
 $("weak-list").addEventListener("click", revHandleClick);
 $("fav-list").addEventListener("click", revHandleClick);
 
-/* ================= ALBUM GIỌNG NÓI KỶ NIỆM (IndexedDB) ================= */
-var IDB_NAME = "camnang-album-be", idbPromise = null;
-function idbOpen(){
-  if (idbPromise) return idbPromise;
-  idbPromise = new Promise(function(resolve, reject){
-    if (!window.indexedDB) { reject(new Error("no-idb")); return; }
-    var req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = function(){
-      var db = req.result;
-      if (!db.objectStoreNames.contains("recordings")) db.createObjectStore("recordings", { keyPath: "id", autoIncrement: true });
-    };
-    req.onsuccess = function(){ resolve(req.result); };
-    req.onerror = function(){ reject(req.error); };
-  });
-  return idbPromise;
-}
-function idbAdd(rec){
-  return idbOpen().then(function(db){
-    return new Promise(function(resolve, reject){
-      var tx = db.transaction("recordings", "readwrite");
-      tx.objectStore("recordings").add(rec);
-      tx.oncomplete = resolve; tx.onerror = function(){ reject(tx.error); };
-    });
-  });
-}
-function idbAll(){
-  return idbOpen().then(function(db){
-    return new Promise(function(resolve, reject){
-      var out = [];
-      var req = db.transaction("recordings", "readonly").objectStore("recordings").openCursor(null, "prev");
-      req.onsuccess = function(){
-        var cur = req.result;
-        if (cur) { out.push(cur.value); cur.continue(); } else resolve(out);
-      };
-      req.onerror = function(){ reject(req.error); };
-    });
-  }).catch(function(){ return null; });
-}
-function idbDelete(id){
-  return idbOpen().then(function(db){
-    return new Promise(function(resolve){
-      var tx = db.transaction("recordings", "readwrite");
-      tx.objectStore("recordings").delete(id);
-      tx.oncomplete = resolve; tx.onerror = resolve;
-    });
-  });
-}
-/* Ghi âm cả bài đóng vai ngay trong màn chat, lưu vào Album */
-var albRec = { stream:null, mr:null, chunks:[], blob:null, url:null, audio:null, timer:null, t0:0, busy:false };
-function stopAlbumRec(){
-  if (albRec.timer) { clearInterval(albRec.timer); albRec.timer = null; }
-  if (albRec.mr && albRec.mr.state !== "inactive") { try { albRec.mr.stop(); } catch(e) {} }
-  if (albRec.stream) { albRec.stream.getTracks().forEach(function(t){ t.stop(); }); albRec.stream = null; }
-  albRec.busy = false;
-  var st = $("alb-start"), sp = $("alb-stop");
-  if (st) st.classList.remove("hidden");
-  if (sp) sp.classList.add("hidden");
-  var tm = $("alb-time");
-  if (tm) tm.style.color = "";
-}
-$("alb-start").addEventListener("click", function(){
-  ac(); stopSpeaking(); stopListening();
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-    $("alb-note").textContent = "Máy này chưa hỗ trợ ghi âm. Ba mẹ mở app bằng Chrome trên Android nhé!";
-    return;
+/* Album giọng nói đã bỏ (Linh chốt 21/12: cho gọn). Gấu vẫn ghi âm và nghe
+   lại câu vừa nói ngay trong bài — cổng nói dựa vào đó, nhất là trên
+   Huawei — chỉ không còn thư viện lưu theo ngày nữa. Bản ghi cũ của các
+   bản trước được dọn một lần để máy không ôm dữ liệu không ai mở được. */
+try {
+  if (window.indexedDB && !localStorage.getItem(LS_KEY + "-album-da-don")) {
+    var _del = indexedDB.deleteDatabase("camnang-album-be");
+    _del.onsuccess = _del.onerror = function(){ try { localStorage.setItem(LS_KEY + "-album-da-don", "1"); } catch(e) {} };
   }
-  navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
-    albRec.stream = stream; albRec.chunks = []; albRec.blob = null;
-    if (albRec.url) { try { URL.revokeObjectURL(albRec.url); } catch(e) {} albRec.url = null; }
-    var mime = "";
-    ["audio/webm","audio/mp4","audio/ogg"].forEach(function(m){
-      if (!mime && MediaRecorder.isTypeSupported(m)) mime = m;
-    });
-    try { albRec.mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-    catch(e) { albRec.mr = new MediaRecorder(stream); }
-    albRec.mr.ondataavailable = function(ev){ if (ev.data && ev.data.size) albRec.chunks.push(ev.data); };
-    albRec.mr.onstop = function(){
-      var type = (albRec.mr && albRec.mr.mimeType) || "audio/webm";
-      albRec.blob = new Blob(albRec.chunks, { type: type });
-      albRec.url = URL.createObjectURL(albRec.blob);
-      albRec.audio = new Audio(albRec.url);
-      stopAlbumRec();
-      $("alb-play").classList.remove("hidden");
-      $("alb-save").classList.remove("hidden");
-      $("alb-note").textContent = "Đã ghi xong cả bài! Bấm Nghe thử, rồi Lưu vào Album để giữ làm kỷ niệm nhé. 💾";
-    };
-    albRec.mr.start(250);
-    albRec.busy = true; albRec.t0 = Date.now();
-    $("alb-start").classList.add("hidden");
-    $("alb-stop").classList.remove("hidden");
-    $("alb-play").classList.add("hidden");
-    $("alb-save").classList.add("hidden");
-    $("alb-time").style.color = "#e23b3b";
-    $("alb-note").textContent = "🔴 Đang ghi âm cả bài... Ba mẹ và bé cứ đóng vai như thật nhé! (tối đa 3 phút)";
-    albRec.timer = setInterval(function(){
-      var el = (Date.now() - albRec.t0) / 1000;
-      $("alb-time").textContent = fmtTime(el) + " / 3:00";
-      if (el >= 180) $("alb-stop").click();
-    }, 200);
-  }).catch(function(){
-    $("alb-note").textContent = "Chưa mở được Micro. Ba mẹ bấm Cho phép Micro rồi thử lại nhé!";
-  });
-});
-$("alb-stop").addEventListener("click", function(){
-  if (albRec.mr && albRec.mr.state !== "inactive") { try { albRec.mr.stop(); } catch(e) { stopAlbumRec(); } }
-  $("alb-time").style.color = "";
-});
-$("alb-play").addEventListener("click", function(){
-  if (albRec.audio) { albRec.audio.currentTime = 0; albRec.audio.play().catch(function(){}); }
-});
-$("alb-save").addEventListener("click", function(){
-  if (!albRec.blob) return;
-  var label = chat ? ("Đóng vai: " + chat.script.t) : "Đóng vai cùng Gấu";
-  idbAdd({ t: Date.now(), label: label, blob: albRec.blob, type: albRec.blob.type || "audio/webm" }).then(function(){
-    $("alb-note").textContent = "💾 Đã lưu vào Album Giọng Nói rồi! Ba mẹ mở mục Album Giọng Nói ở trang chính để nghe lại theo ngày nhé.";
-    $("alb-save").classList.add("hidden");
-    sfx("good");
-    speakVI("Đã lưu bản ghi âm vào Album rồi! Kỷ niệm đẹp lắm!");
-  }).catch(function(){
-    $("alb-note").textContent = "Máy này không lưu được vào Album (trình duyệt không hỗ trợ IndexedDB). Ba mẹ dùng nút tải về ở hộp ghi âm 15 giây để giữ bản ghi nhé.";
-  });
-});
-var albumUrls = [];
-function renderAlbum(){
-  var box = $("album-list");
-  if (!box) return;
-  albumUrls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e) {} });
-  albumUrls = [];
-  box.innerHTML = '<p class="parent-note" style="text-align:center">Đang mở Album...</p>';
-  idbAll().then(function(list){
-    if (list === null) {
-      box.innerHTML = '<div class="card"><p class="parent-note" style="margin:0">Trình duyệt này không hỗ trợ IndexedDB nên chưa lưu được Album trên máy. Ba mẹ mở app bằng Chrome trên Android để dùng Album nhé.</p></div>';
-      return;
-    }
-    if (!list.length) {
-      box.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:3.4rem">🎙️</div><p class="parent-note" style="margin:6px 0 0">Album đang trống. Vào một bài Trò Chuyện Cùng Gấu, kéo xuống hộp “Album Giọng Nói Kỷ Niệm”, ghi âm cả bài đóng vai của hai ba mẹ con rồi lưu vào đây nhé!</p></div>';
-      return;
-    }
-    box.innerHTML = list.map(function(r){
-      var url = URL.createObjectURL(r.blob);
-      albumUrls.push(url);
-      var d = new Date(r.t);
-      var when = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear() + " • " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
-      return '<div class="alb-row"><div class="at">🎙️ ' + esc(r.label || "Đóng vai cùng Gấu") + '</div>' +
-        '<div class="ad">📅 ' + when + '</div>' +
-        '<audio controls src="' + url + '"></audio>' +
-        '<div class="btn-row" style="margin-top:8px">' +
-        '<a class="btn btn-blue" style="text-decoration:none" href="' + url + '" download="giong-cua-be-' + r.t + '.webm">⬇️ Tải về</a>' +
-        '<button class="btn btn-ghost" data-alb-del="' + r.id + '">🗑️ Xóa</button></div></div>';
-    }).join("");
-    box.querySelectorAll("[data-alb-del]").forEach(function(b){
-      b.addEventListener("click", function(){
-        idbDelete(parseInt(b.getAttribute("data-alb-del"), 10)).then(renderAlbum);
-      });
-    });
-  });
-}
+} catch(e) {}
 
 /* ================= MC NHÍ =================
    18 bài thuyết trình & hỏi đáp. Chỗ trống {…} được điền tự động:
@@ -3610,15 +3346,15 @@ function renderAlbum(){
    chung chung — app không tự bịa tên riêng của gia đình. */
 var MC_FIELD_GROUPS = [
   { name:"👶 Chung & gia đình", fields:[
-    {k:"age", label:"Tuổi của bé", hint:"Mặc định: 6"},
-    {k:"className", label:"Lớp của bé", hint:"Mặc định: Lớp 1"},
+    {k:"age", label:"Tuổi của Gấu", hint:"Mặc định: 6"},
+    {k:"className", label:"Lớp của Gấu", hint:"Mặc định: Lớp 1"},
     {k:"nickname", label:"Biệt danh ở nhà", hint:"Ví dụ: Bear, Bunny"},
     {k:"familyNum", label:"Số người trong gia đình (tiếng Anh)", hint:"Ví dụ: four"},
-    {k:"sibling", label:"Anh/chị/em của bé (tiếng Anh)", hint:"brother hoặc sister"},
+    {k:"sibling", label:"Anh/chị/em của Gấu (tiếng Anh)", hint:"brother hoặc sister"},
     {k:"dadName", label:"Tên bố", hint:"Tên thật của bố"},
     {k:"momName", label:"Tên mẹ", hint:"Tên thật của mẹ"},
-    {k:"momDish", label:"Món mẹ nấu bé thích nhất (tiếng Anh)", hint:"Ví dụ: chicken soup"} ]},
-  { name:"🧸 Sở thích của bé", fields:[
+    {k:"momDish", label:"Món mẹ nấu Gấu thích nhất (tiếng Anh)", hint:"Ví dụ: chicken soup"} ]},
+  { name:"🧸 Sở thích của Gấu", fields:[
     {k:"toy", label:"Đồ chơi yêu thích (tiếng Anh)", hint:"Ví dụ: teddy bear, toy car"},
     {k:"toyColor", label:"Màu của đồ chơi (tiếng Anh)", hint:"Ví dụ: brown, red"},
     {k:"toyGiver", label:"Người tặng món đồ chơi đó", hint:"dad hoặc mom"},
@@ -3627,14 +3363,14 @@ var MC_FIELD_GROUPS = [
     {k:"animalSingular", label:"Con vật yêu thích — số ít (tiếng Anh)", hint:"cat / dog / dinosaur"},
     {k:"animalSound", label:"Tiếng kêu của con vật đó", hint:"Meow meow / Woof woof"},
     {k:"animalFood", label:"Thức ăn con vật thích (tiếng Anh)", hint:"fish / bones"},
-    {k:"favFood", label:"Món ăn bé thích nhất (tiếng Anh)", hint:"fried chicken / watermelon"},
+    {k:"favFood", label:"Món ăn Gấu thích nhất (tiếng Anh)", hint:"fried chicken / watermelon"},
     {k:"foodLook", label:"Món ăn trông thế nào (tiếng Anh)", hint:"yellow / red"},
     {k:"foodTaste", label:"Vị của món ăn (tiếng Anh)", hint:"sweet / crispy / delicious"},
-    {k:"favColor", label:"Màu bé thích nhất (tiếng Anh)", hint:"Blue / Red / Yellow"},
+    {k:"favColor", label:"Màu Gấu thích nhất (tiếng Anh)", hint:"Blue / Red / Yellow"},
     {k:"colorLike", label:"Màu đó giống gì (tiếng Anh)", hint:"the sky / a sweet apple / the bright sun"} ]},
   { name:"🚀 Ước mơ & phóng viên thời tiết", fields:[
     {k:"dreamJob", label:"Nghề mơ ước (tiếng Anh)", hint:"doctor / police officer / teacher / pilot"},
-    {k:"dreamAction", label:"Việc bé muốn làm ở nghề đó (tiếng Anh)", hint:"help sick people / catch bad guys / fly big airplanes"},
+    {k:"dreamAction", label:"Việc Gấu muốn làm ở nghề đó (tiếng Anh)", hint:"help sick people / catch bad guys / fly big airplanes"},
     {k:"weatherToday", label:"Thời tiết trong bài phóng viên (tiếng Anh)", hint:"sunny and bright / cloudy and rainy"},
     {k:"weatherFeel", label:"Cảm giác thời tiết (tiếng Anh)", hint:"warm / cool / a bit cold"},
     {k:"weatherTip", label:"Lời khuyên khi ra ngoài (tiếng Anh)", hint:"wear a hat and drink water / wear a raincoat"} ]},
@@ -3652,7 +3388,7 @@ MC_FIELD_GROUPS.forEach(function(g){ g.fields.forEach(function(f){ MC_FIELDS.pus
 
 function mcFill(text, lang){
   var p = state.mcProfile || {};
-  var name = state.name || "Bé Yêu";
+  var name = lang === "vi" ? "Gấu" : NAME_EN;
   var sibLow = String(p.sibling || "").toLowerCase();
   var sibVi = p.sibling ? (sibLow.indexOf("sister") === 0 ? "chị gái" : (sibLow.indexOf("brother") === 0 ? "anh trai" : p.sibling)) : "anh/chị/em";
   var giverLow = String(p.toyGiver || "").toLowerCase();
@@ -3698,8 +3434,8 @@ function mcFill(text, lang){
 /* Hai câu ghi tên bố/mẹ: chưa có tên thật thì đổi sang câu khen chung chung, không bịa tên */
 function mcSentence(enTpl, viTpl){
   var p = state.mcProfile || {};
-  if (enTpl.indexOf("{dadName}") >= 0 && !p.dadName) return { en:"He is my dad, my superhero!", vi:"Bố là siêu anh hùng của con!" };
-  if (enTpl.indexOf("{momName}") >= 0 && !p.momName) return { en:"She is my wonderful mom!", vi:"Mẹ là người mẹ tuyệt vời nhất của con!" };
+  if (enTpl.indexOf("{dadName}") >= 0 && !p.dadName) return { en:"He is my dad, my superhero!", vi:"Bố là siêu anh hùng của Gấu!" };
+  if (enTpl.indexOf("{momName}") >= 0 && !p.momName) return { en:"She is my wonderful mom!", vi:"Mẹ là người mẹ tuyệt vời nhất của Gấu!" };
   return { en: mcFill(enTpl, "en"), vi: mcFill(viTpl, "vi") };
 }
 function mcFilledLines(topic){
@@ -3722,8 +3458,8 @@ function mcMarkQuestDone(topicId){
 function mcProfileNoteText(){
   var p = state.mcProfile || {};
   var filled = MC_FIELDS.filter(function(f){ return p[f.k]; }).length;
-  if (!filled) return "📝 Ba mẹ chưa điền Thông tin của bé — các bài đang dùng cách nói chung chung. Điền một lần để bài nói đúng tên bố mẹ, biệt danh, món ăn và đồ chơi của bé nhé!";
-  return "✔️ Đã điền " + filled + "/" + MC_FIELDS.length + " mục trong Thông tin của bé — các bài MC Nhí đang tự dùng những thông tin này.";
+  if (!filled) return "📝 Ba mẹ chưa điền Thông tin của Gấu — các bài đang dùng cách nói chung chung. Điền một lần để bài nói đúng tên bố mẹ, biệt danh, món ăn và đồ chơi của Gấu nhé!";
+  return "✔️ Đã điền " + filled + "/" + MC_FIELDS.length + " mục trong Thông tin của Gấu — các bài MC Nhí đang tự dùng những thông tin này.";
 }
 
 /* ---------- Danh sách 18 bài theo 3 phần ---------- */
@@ -3783,7 +3519,7 @@ $("btn-mc-profile-save").addEventListener("click", function(){
   $("mc-profile-feedback").className = "feedback good";
   $("mc-profile-feedback").textContent = "💾 Đã lưu rồi! Các bài MC Nhí sẽ tự dùng thông tin này.";
   sfx("good");
-  speakVI("Đã lưu thông tin của bé rồi! Giờ mở một bài MC Nhí, bé sẽ thấy tên bố mẹ và những thứ bé thích ở trong bài luôn!");
+  speakVI("Đã lưu thông tin của Gấu rồi! Giờ mở một bài MC Nhí, Gấu sẽ thấy tên bố mẹ và những thứ mình thích ở trong bài luôn!");
 });
 
 /* ---------- Khung danh sách câu dùng chung cho màn luyện & sân khấu ---------- */
@@ -3791,14 +3527,14 @@ function mcRenderLines(box, filled){
   box.innerHTML = filled.map(function(line, i){
     return '<div class="dlg-row ' + (line.who === 0 ? "bear" : "kid") + '" data-mrow="' + i + '">' +
       '<span class="dlg-num">' + (i + 1) + "</span>" +
-      '<span class="chist-who">' + (line.who === 0 ? "🎤 MC" : "🧒 Bé") + "</span>" +
+      '<span class="chist-who">' + (line.who === 0 ? "🎤 MC" : "🐻 Gấu") + "</span>" +
       '<span class="chist-text"><span class="chist-en">' + esc(line.en) + '</span><br>' +
       '<span class="chist-vi">' + esc(line.vi) + "</span>" +
       (line.gesture ? '<br><span class="gesture-chip">' + esc(line.gesture) + "</span>" : "") +
       '<span class="line-score hidden"></span></span>' +
       '<span class="dlg-state" aria-hidden="true"></span>' +
       '<button class="replay replay-big" data-mreplay="' + i + '" aria-label="Nghe lại câu ' + (i + 1) + '">🔊</button>' +
-      (line.who === 1 ? '<button class="replay replay-big dlg-mic" data-mmic="' + i + '" aria-label="Bé nói lại câu ' + (i + 1) + ' và nghe Gấu đáp lại">🎤</button>' : "") + "</div>";
+      (line.who === 1 ? '<button class="replay replay-big dlg-mic" data-mmic="' + i + '" aria-label="Gấu nói lại câu ' + (i + 1) + ' và nghe Gấu Trắng đáp lại">🎤</button>' : "") + "</div>";
   }).join("");
 }
 function mcUpdateRows(box, isDone, nowLi){
@@ -3831,7 +3567,7 @@ function mcRenderScoreIn(box, filled, lineScores, li){
   if (!sc) { strip.classList.add("hidden"); strip.innerHTML = ""; enEl.textContent = target; return; }
   strip.classList.remove("hidden");
   if (sc.said === null || sc.said === undefined) {
-    strip.textContent = "🎧 Gấu chưa nghe rõ câu này. Bé bấm 🎤 nói lại to hơn nhé!";
+    strip.textContent = "🎧 Mình chưa nghe rõ câu này. Gấu bấm 🎤 nói lại to hơn nhé!";
     enEl.textContent = target;
     return;
   }
@@ -3845,7 +3581,7 @@ function mcRenderScoreIn(box, filled, lineScores, li){
   }).join(" ");
   strip.innerHTML = '<span class="ls-stars">' + "⭐".repeat(stars) + "☆".repeat(3 - stars) + "</span>" +
     ' <span class="ls-pct">' + Math.round(sc.score * 100) + "% giống mẫu</span>" +
-    '<span class="ls-said">Bé nói: “' + esc(sc.said) + '”</span>';
+    '<span class="ls-said">Gấu nói: “' + esc(sc.said) + '”</span>';
 }
 function mcSaveLineScore(topicId, li, filledLine, score){
   var d = mcDoneOf(topicId);
@@ -3912,7 +3648,7 @@ function startMCPractice(topicId, mode){
   t.lines.forEach(function(l, i){ if (l[0] === 1) mcP.kidIdxs.push(i); });
   mcP.curLine = mcP.kidIdxs[0];
   $("mc-title").textContent = t.emo + " " + t.t;
-  $("mc-tip").textContent = t.tip + " Bấm ▶️ Nghe cả bài để nghe hết bài một lượt, chạm vào một câu của bé để nhảy tới luyện câu đó ngay; bấm 🔊 nghe lại, 🎤 nói lại từng câu.";
+  $("mc-tip").textContent = t.tip + " Bấm ▶️ Nghe cả bài để nghe hết bài một lượt, chạm vào một câu của Gấu để nhảy tới luyện câu đó ngay; bấm 🔊 nghe lại, 🎤 nói lại từng câu.";
   $("mc-btn-playall").style.display = mcP.mode === "chat" ? "none" : "";
   $("mc-done").classList.add("hidden");
   $("mc-kid-panel").classList.remove("hidden");
@@ -3925,15 +3661,14 @@ function startMCPractice(topicId, mode){
   resetRecorders();
   show("mcpractice");
   mcP.started = true;
-  speakVI("Bài MC Nhí: " + t.t + ". " + (mcP.mode === "chat" ? "Gấu đóng vai MC hỏi, bé trả lời Gấu nhé!" : "Bé nghe mẫu rồi nói theo từng câu nhé, " + state.name + "!"), function(){
-    if (!mcP || mcP.finished) return;
-    if (mcP.mode === "chat") mcChatStep(); else mcShowTarget(true);
-  });
+  /* Vào thẳng câu đầu tiên; trước đây Gấu phải chờ app đọc xong lời giới
+     thiệu tiếng Việt mới thấy câu cần nói. */
+  if (mcP.mode === "chat") mcChatStep(); else mcShowTarget(true);
 }
 function mcContextFor(li){
   var t = mcP.topic;
   for (var i = li - 1; i >= 0; i--) { if (mcP.filled[i].who === 0) return mcP.filled[i]; }
-  return { en: "Today, " + state.name + " presents: " + t.te + "!", vi: (t.gesture ? t.gesture + " • " : "") + t.t + " — bé tự tin lên nào!" };
+  return { en: "Today, " + NAME_EN + " presents: " + t.te + "!", vi: (t.gesture ? t.gesture + " • " : "") + t.t + " — Gấu tự tin lên nào, mình cổ vũ đây!" };
 }
 function mcShowTarget(announce){
   if (!mcP) return;
@@ -3961,9 +3696,9 @@ function mcBuildSeq(){
   if (t.p === "mcp3") {
     mcP.filled.forEach(function(l, i){ mcP.seq.push({ li: i }); });
   } else {
-    mcP.seq.push({ prompt: true, en: "Hello everyone! Today, " + state.name + " presents: " + t.te + "!", vi: "Chào mọi người! Hôm nay " + state.name + " sẽ biểu diễn bài: " + t.t + "!" });
+    mcP.seq.push({ prompt: true, en: "Hello everyone! Today, " + NAME_EN + " presents: " + t.te + "!", vi: "Chào mọi người! Hôm nay Gấu sẽ biểu diễn bài: " + t.t + "!" });
     mcP.filled.forEach(function(l, i){
-      mcP.seq.push({ prompt: true, en: "Line " + (i + 1) + "! Say it loud and clear!", vi: "Câu " + (i + 1) + " — bé nói to và rõ nhé! " + (l.gesture || "") });
+      mcP.seq.push({ prompt: true, en: "Line " + (i + 1) + "! Say it loud and clear!", vi: "Câu " + (i + 1) + " — Gấu nói to và rõ nhé! " + (l.gesture || "") });
       mcP.seq.push({ li: i });
     });
   }
@@ -3995,11 +3730,11 @@ function mcChatStep(){
 function mcHandleAnswer(said, score){
   if (!mcP || mcP.answered) return;
   var li = mcP.curLine, line = mcP.filled[li];
-  $("mc-btn-mic").textContent = "🎤 Bé nói";
+  $("mc-btn-mic").textContent = "🎤 Gấu nói";
   if (said === null && score === 0) {
     mcP.lineScores[li] = { score: 0, said: null };
     mcRenderScoreIn($("mc-lines"), mcP.filled, mcP.lineScores, li);
-    if(window.noteStuck)noteStuck(line.en,line.vi,"may-khong-nghe"); $("mc-feedback").textContent="🐻‍❄️ Gấu chưa nghe được — con nói lại hoặc ghi âm ở dưới nhé."; return; mcP.answered = true;
+    if(window.noteStuck)noteStuck(line.en,line.vi,"may-khong-nghe"); $("mc-feedback").textContent="🐻‍❄️ Mình chưa nghe được — Gấu nói lại hoặc ghi âm ở dưới nhé."; return; mcP.answered = true;
     mcP.scores.push(0.5);
     $("mc-btn-next").classList.remove("hidden");
     mcUpdateRows($("mc-lines"), function(i){ return !!mcP.lineScores[i] || !!mcP.spoken[i]; }, li);
@@ -4053,9 +3788,9 @@ function mcFinishSingle(){
   var stars = doneCount >= 9 ? 3 : (doneCount >= 5 ? 2 : 1);
   logHistory("mc", mcP.topic.t, stars); save();
   sfx("good");
-  mcShowDone("Bé luyện xong bài rồi!", stars,
-    state.name + " đã luyện " + doneCount + "/" + mcP.kidIdxs.length + " câu của bài “" + mcP.topic.t + "”. Giờ bé thử Đối thoại cùng Gấu-MC hoặc Lên Sân Khấu nói cả bài nhé! 🎤");
-  speakVI("Bé luyện xong bài " + mcP.topic.t + " rồi, giỏi lắm " + state.name + "!");
+  mcShowDone("Gấu luyện xong bài rồi!", stars,
+    "Gấu đã luyện " + doneCount + "/" + mcP.kidIdxs.length + " câu của bài “" + mcP.topic.t + "”. Giờ Gấu thử Đối thoại với mình trong vai MC, hoặc Lên Sân Khấu nói cả bài nhé! 🎤");
+  speakVI("Gấu luyện xong bài " + mcP.topic.t + " rồi, giỏi lắm bạn của mình!");
 }
 function mcFinishChat(){
   if (!mcP) return;
@@ -4068,9 +3803,9 @@ function mcFinishChat(){
   d.chat = true;
   logHistory("mcchat", mcP.topic.t, stars); save(); refreshStars();
   sfx("clap");
-  mcShowDone("Bé đối thoại xong rồi!", stars,
-    "Bé đã đối thoại xong bài “" + mcP.topic.t + "” cùng Gấu-MC rồi! " + state.name + " trả lời tự tin lắm. Giờ lên sân khấu biểu diễn cả bài để nhận Cúp MC Nhí nhé! 🎤");
-  speakVI("Bé đối thoại xong rồi, giỏi lắm " + state.name + "! Bấm Lên Sân Khấu để biểu diễn cả bài và nhận Cúp MC Nhí nhé!");
+  mcShowDone("Hai đứa mình đối thoại xong rồi!", stars,
+    "Hai đứa mình vừa đối thoại xong bài “" + mcP.topic.t + "” rồi! Gấu trả lời tự tin lắm, MC là mình cũng phải nể. Giờ lên sân khấu biểu diễn cả bài để nhận Cúp MC Nhí nhé! 🎤");
+  speakVI("Đối thoại xong rồi, giỏi lắm Gấu! Bấm Lên Sân Khấu, mình ngồi hàng đầu cổ vũ cho bạn nhé!");
 }
 /* Bấm 🎤 ở một câu bất kỳ trong danh sách để nói lại câu đó ngay */
 function mcPracticeLine(li){
@@ -4187,17 +3922,15 @@ function startMCStage(topicId){
   mcS = { topic: t, filled: mcFilledLines(t), kidIdxs: [], pos: 0, scores: [], lineScores: {}, answered: false, finished: false };
   t.lines.forEach(function(l, i){ if (l[0] === 1) mcS.kidIdxs.push(i); });
   $("mcstage-title").textContent = "🎤 " + t.t;
-  $("mcstage-intro-en").textContent = "Please welcome " + state.name + "!";
-  $("mcstage-intro-vi").textContent = "Mời " + state.name + " lên sân khấu biểu diễn bài “" + t.t + "”! " + (t.gesture || "");
+  $("mcstage-intro-en").textContent = "Please welcome " + NAME_EN + "!";
+  $("mcstage-intro-vi").textContent = "Gấu Trắng vỗ tay thật to ở hàng đầu! Gấu lên sân khấu biểu diễn bài “" + t.t + "” nhé! " + (t.gesture || "");
   mcRenderLines($("mcstage-lines"), mcS.filled);
   stopMCStageRec();
   $("mc-alb-time").textContent = "0:00 / 3:00";
-  $("mc-alb-note").textContent = "Bấm Ghi âm cả bài trước khi bé biểu diễn, bé nói hết bài rồi bấm Dừng và Lưu vào Album nhé.";
+  $("mc-alb-note").textContent = "Bấm Ghi âm cả bài trước khi Gấu biểu diễn, nói hết bài rồi bấm Dừng và nghe lại mình nhé.";
   show("mcstage");
   sfx("clap");
-  speakVI("Xin mời " + state.name + " lên sân khấu! Cả nhà vỗ tay cổ vũ nào!", function(){
-    speakEN("Please welcome " + state.name + "!");
-  });
+  speakEN("Please welcome " + NAME_EN + "!");
   mcStageShow();
 }
 function mcStageShow(){
@@ -4224,7 +3957,7 @@ function mcStageAdvance(){
 function mcStageAnswer(said, score){
   if (!mcS || mcS.answered) return;
   var li = mcS.kidIdxs[mcS.pos], line = mcS.filled[li];
-  $("mcstage-btn-mic").textContent = "🎤 Bé nói";
+  $("mcstage-btn-mic").textContent = "🎤 Gấu nói";
   if (said === null && score === 0) {
     mcS.lineScores[li] = { score: 0, said: null };
     mcRenderScoreIn($("mcstage-lines"), mcS.filled, mcS.lineScores, li);
@@ -4294,7 +4027,7 @@ $("mcstage-lines").addEventListener("click", function(e){
   }
   var b = e.target.closest("[data-mreplay]");
   if (b) { mcStopPlayAll(); sfx("pop"); speakEN(mcS.filled[parseInt(b.getAttribute("data-mreplay"), 10)].en); return; }
-  /* Chạm vào một câu của bé để nhảy tới biểu diễn câu đó ngay */
+  /* Chạm vào một câu của Gấu để nhảy tới biểu diễn câu đó ngay */
   var row = e.target.closest(".dlg-row");
   if (row && !mcS.finished) {
     var rli = parseInt(row.getAttribute("data-mrow"), 10);
@@ -4332,12 +4065,12 @@ function finishMCStage(){
     title: "Cúp MC Nhí! 🎤",
     sticker: "🎤",
     stars: stars,
-    praise: state.name + " vừa biểu diễn xong cả bài “" + t.t + "” trên sân khấu như một MC nhí thật — nói liền từ đầu đến cuối, tự tin lắm! Cả nhà vỗ tay thật to cho bé nào! 👏",
+    praise: "Gấu vừa biểu diễn xong cả bài “" + t.t + "” trên sân khấu như một MC nhí thật — nói liền từ đầu đến cuối, tự tin lắm! Cả nhà vỗ tay thật to cho Gấu nào — Gấu Trắng vỗ to nhất! 👏",
     again: function(){ startMCStage(tid); },
     more: function(){ renderMCList(); show("mc"); }
   });
 }
-/* Ghi âm cả bài biểu diễn MC, lưu vào Album Giọng Nói (IndexedDB) */
+/* Ghi âm cả bài biểu diễn MC để Gấu nghe lại ngay (không lưu thư viện) */
 var mcAlbRec = { stream:null, mr:null, chunks:[], blob:null, url:null, audio:null, timer:null, t0:0, busy:false };
 function stopMCStageRec(){
   if (mcAlbRec.timer) { clearInterval(mcAlbRec.timer); mcAlbRec.timer = null; }
@@ -4373,17 +4106,15 @@ $("mc-alb-start").addEventListener("click", function(){
       mcAlbRec.audio = new Audio(mcAlbRec.url);
       stopMCStageRec();
       $("mc-alb-play").classList.remove("hidden");
-      $("mc-alb-save").classList.remove("hidden");
-      $("mc-alb-note").textContent = "Đã ghi xong cả bài biểu diễn! Bấm Nghe thử, rồi Lưu vào Album để giữ làm kỷ niệm nhé. 💾";
+      $("mc-alb-note").textContent = "Đã ghi xong cả bài biểu diễn! Bấm Nghe thử để nghe lại giọng Gấu nhé. 🎧";
     };
     mcAlbRec.mr.start(250);
     mcAlbRec.busy = true; mcAlbRec.t0 = Date.now();
     $("mc-alb-start").classList.add("hidden");
     $("mc-alb-stop").classList.remove("hidden");
     $("mc-alb-play").classList.add("hidden");
-    $("mc-alb-save").classList.add("hidden");
     $("mc-alb-time").style.color = "#e23b3b";
-    $("mc-alb-note").textContent = "🔴 Đang ghi âm cả bài biểu diễn... Bé cứ biểu diễn tự tin như MC nhí nhé! (tối đa 3 phút)";
+    $("mc-alb-note").textContent = "🔴 Đang ghi âm cả bài biểu diễn... Gấu cứ biểu diễn tự tin như MC nhí nhé! (tối đa 3 phút)";
     mcAlbRec.timer = setInterval(function(){
       var el = (Date.now() - mcAlbRec.t0) / 1000;
       $("mc-alb-time").textContent = fmtTime(el) + " / 3:00";
@@ -4400,21 +4131,9 @@ $("mc-alb-stop").addEventListener("click", function(){
 $("mc-alb-play").addEventListener("click", function(){
   if (mcAlbRec.audio) { mcAlbRec.audio.currentTime = 0; mcAlbRec.audio.play().catch(function(){}); }
 });
-$("mc-alb-save").addEventListener("click", function(){
-  if (!mcAlbRec.blob) return;
-  var label = "🎤 MC Nhí: " + (mcS ? mcS.topic.t : "Biểu diễn sân khấu");
-  idbAdd({ t: Date.now(), label: label, blob: mcAlbRec.blob, type: mcAlbRec.blob.type || "audio/webm" }).then(function(){
-    $("mc-alb-note").textContent = "💾 Đã lưu vào Album Giọng Nói rồi! Ba mẹ mở mục Album Giọng Nói ở trang chính để nghe lại theo ngày nhé.";
-    $("mc-alb-save").classList.add("hidden");
-    sfx("good");
-    speakVI("Đã lưu bản biểu diễn vào Album rồi! Kỷ niệm đẹp lắm!");
-  }).catch(function(){
-    $("mc-alb-note").textContent = "Máy này không lưu được vào Album (trình duyệt không hỗ trợ IndexedDB). Ba mẹ mở app bằng Chrome trên Android để dùng Album nhé.";
-  });
-});
 
 /* ================= INIT ================= */
-$("home-hello").textContent = "Chào " + state.name + "! 👋";
+$("home-hello").textContent = "Chào Gấu! 👋";
 refreshStars();
 applyCostume();
 renderDaily();

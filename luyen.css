@@ -3,7 +3,6 @@ body{background:linear-gradient(165deg,#cdeefb 0%,#e8f7ff 42%,#fff3e6 100%) fixe
 @media(prefers-color-scheme:dark){body{background:linear-gradient(165deg,#0b2740,#123350 55%,#1d2b4d) fixed}}
 .gau-face{background:none!important;font-size:0!important}
 .gau-svg{max-width:100%;height:auto;display:block}
-.bear-hero{font-size:0!important}
 .lv-hero{background:linear-gradient(120deg,#0b3b5e,#0e7d8c 60%,#1aa3a0)!important;color:#fff!important;border:none!important}
 .lv-hero .mt,.lv-hero .md{color:#fff!important}.lv-hero .md{opacity:.92}
 .lv-hero .memo{font-size:0}
@@ -46,5 +45,5 @@ body{background:linear-gradient(165deg,#cdeefb 0%,#e8f7ff 42%,#fff3e6 100%) fixe
 @media(max-width:640px){.lv-en{font-size:1.35rem}.lv-target{font-size:1.5rem}.lv-bear-img .gau-svg{width:84px}.lv-grid{grid-template-columns:1fr 1fr}}
 #card-map{background:linear-gradient(120deg,#2563eb,#0ea5e9)!important;color:#fff}
 #card-rescue{background:linear-gradient(120deg,#d94f3d,#ff8a3d)!important;color:#fff}
-#card-parent{background:linear-gradient(120deg,#475569,#0e7d8c)!important;color:#fff}
-#card-map .mt,#card-map .md,#card-rescue .mt,#card-rescue .md,#card-parent .mt,#card-parent .md{color:#fff!important}
+#card-map .mt,#card-map .md,#card-rescue .mt,#card-rescue .md{color:#fff!important}
+#home-hello{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
