@@ -36,4 +36,4 @@ Chuyển tiến độ giữa web và APK ở khu phụ huynh, bằng file hoặc
 
 Tài liệu: [phân tích bản gốc](docs/phan-tich.md) · [điểm chạm native cho APK](docs/diem-cham-native.md)
 
-Phiên bản 2.0.1 — sửa lỗi lớp luyện (buổi luyện, cổng, hộp ôn, cột mốc) không được đọc lại khi mở lại app, và gộp đủ mọi trường khi nhập tiến độ.
+Phiên bản 2.1.0 — giao diện gọn một khung nhìn trên máy tính bảng (nhiệm vụ hôm nay lên đầu trang chính, chọn nơi và bốn chặng thành lưới, khu phụ huynh thu thành nút nhỏ; nội dung và tiến độ giữ nguyên). Bản 2.0.1 — sửa lỗi lớp luyện (buổi luyện, cổng, hộp ôn, cột mốc) không được đọc lại khi mở lại app, và gộp đủ mọi trường khi nhập tiến độ.

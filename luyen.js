@@ -60,16 +60,22 @@ document.querySelectorAll("[data-back2]").forEach(function(b){ b.addEventListene
 
 /* ---------- trang chủ: buổi luyện lên đầu ---------- */
 var home=document.getElementById("home-modes");
-home.insertAdjacentHTML("afterbegin",`
+/* Trang chính gọn một khung nhìn: nhiệm vụ hôm nay lên đầu cạnh buổi luyện,
+   các mục còn lại là lưới, khu phụ huynh chỉ còn một nút nhỏ trên thanh trên. */
+home.insertAdjacentHTML("beforebegin",'<div class="home-top" id="home-top"></div>');
+var homeTop=document.getElementById("home-top");
+homeTop.appendChild(document.getElementById("btn-daily"));
+homeTop.insertAdjacentHTML("beforeend",`
 <button class="mode-card lv-hero" id="card-session"><span class="memo" id="hero-bear"></span>
 <span><span class="mt" id="session-title">💪 Buổi luyện hôm nay</span>
-<span class="md" id="session-sub">Ôn câu cũ · 2 cuộc trò chuyện thật · phản xạ có đồng hồ</span></span></button>
+<span class="md" id="session-sub">Ôn câu cũ · 2 cuộc trò chuyện · phản xạ có đồng hồ</span></span></button>`);
+home.insertAdjacentHTML("afterbegin",`
 <button class="mode-card" id="card-map"><span class="memo">🗺️</span><span><span class="mt">Bốn chặng nói chuyện</span>
-<span class="md">24 nhiệm vụ · chi tiết đổi mỗi lần · thử thách cuối chặng</span></span></button>
+<span class="md">24 nhiệm vụ · thử thách cuối chặng</span></span></button>
 <button class="mode-card" id="card-rescue"><span class="memo">🆘</span><span><span class="mt">Câu cứu nguy</span>
-<span class="md">8 câu để con không bao giờ bị bí trước người thật</span></span></button>
-<button class="mode-card" id="card-parent"><span class="memo">👨‍👩‍👧</span><span><span class="mt">Khu phụ huynh</span>
-<span class="md">Liều luyện thật · nhiệm vụ đời thật 2 phút · chuyển tiến độ</span></span></button>`);
+<span class="md">8 câu, không bao giờ bị bí</span></span></button>`);
+document.getElementById("btn-home-settings").insertAdjacentHTML("beforebegin",
+ '<button class="icon-btn" id="card-parent" title="Khu phụ huynh" aria-label="Khu phụ huynh">👨‍👩‍👧</button>');
 document.getElementById("hero-bear").innerHTML=gauTrang("hello",74);
 var hero=document.querySelector(".bear-hero"); if(hero) hero.innerHTML=gauTrang("hello",190);
 ["bear-face","bear-face2","mc-bear-face","mc-bear-face2"].forEach(function(id){ var e=$(id); if(e){ e.innerHTML=gauTrang("listen",92); e.classList.add("gau-face"); }});
@@ -78,7 +84,7 @@ function refreshSessionCard(){
   var due=dueItems().length;
   if(C.resume){ t.textContent="▶️ Tiếp buổi luyện đang dở"; s.textContent="Gấu giữ đúng chỗ con dừng. Mở ra là có một câu dễ để lấy đà."; }
   else { t.textContent="💪 Buổi luyện hôm nay";
-    s.textContent=(due?due+" câu cũ quay lại · ":"")+"2 cuộc trò chuyện thật · phản xạ có đồng hồ · 13 lượt nói và 6 câu phản xạ"; }
+    s.textContent=(due?due+" câu cũ quay lại · ":"")+"2 cuộc trò chuyện · phản xạ có đồng hồ"; }
 }
 function dueItems(){ var t=today(); return Object.keys(C.srs).map(function(k){return C.srs[k]}).filter(function(x){return x.due<=t}); }
 

@@ -743,6 +743,112 @@
         .garden .cloud{animation:none;}
         .fly-star{display:none;}
       }
+
+      /* ================= GỌN MỘT KHUNG NHÌN (Linh chỉ ra 20/12) =================
+         Màn chọn không cuộn trên MatePad: bỏ khoảng trống và chữ giải thích,
+         không thu nhỏ chữ hay nút. Màn luyện nói giữ nguyên độ rộng rãi. */
+      .wrap{max-width:1180px;padding:10px 16px 16px;}
+      .topbar{margin:2px 0 10px;}
+      .topbar .icon-btn{width:3rem;height:3rem;font-size:1.25rem;}
+      #scr-home>p{display:none;}
+      .home-top{display:grid;gap:10px;margin-bottom:10px;}
+      .daily-card{margin:0;padding:12px 14px;border-radius:22px;align-items:flex-start;gap:10px;}
+      #daily-emo{display:none;}
+      .daily-card .mt{font-size:1.15rem;}
+      .daily-card .md{font-size:.88rem;margin-top:1px;}
+      .quest-steps{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px;}
+      .quest-step{padding:5px 9px;font-size:.84rem;border-radius:11px;line-height:1.25;gap:6px;}
+      .lv-hero{padding:12px 16px!important;border-radius:22px;gap:12px;}
+      #home-modes{gap:10px!important;}
+      #home-modes .mode-card{padding:12px 14px;border-radius:20px;gap:11px;min-height:96px;}
+      #home-modes .mode-card .memo{font-size:2.5rem;}
+      #home-modes .mode-card .mt{font-size:1.16rem;line-height:1.2;}
+      #home-modes .mode-card .md{font-size:.88rem;margin-top:2px;line-height:1.25;}
+      /* Chọn nơi: lưới thật, bỏ con đường so le tốn nửa chiều rộng */
+      .path-map{display:grid;gap:10px;padding:0;}
+      .path-map::before{display:none;}
+      .island{width:auto!important;justify-self:stretch;flex-direction:column;align-items:center;
+        text-align:center;gap:5px;padding:16px 10px;border-radius:22px;min-height:148px;justify-content:center;}
+      .island .emo{font-size:3.1rem;}
+      .island .tname{font-size:1.12rem;}
+      .island .tsub{font-size:.82rem;}
+      .stone{margin:0!important;}
+      #scr-qgroups .tile{min-height:132px;display:flex;flex-direction:column;justify-content:center;}
+      /* Bốn chặng */
+      #map-body{display:grid;gap:10px;align-items:start;}
+      .lv-stage{margin:0;padding:12px 14px;border-radius:22px;}
+      .lv-stage-h{margin-bottom:8px;align-items:center;}
+      .lv-stage-h b{font-size:1.08rem;}
+      .lv-stage-h .parent-note{font-size:.82rem;line-height:1.25;}
+      .lv-stage-h .star-pill{min-height:2.2rem;padding:.15rem .7rem;font-size:.95rem;}
+      .lv-grid{display:grid;gap:8px;}
+      .lv-mission{display:block;padding:9px 11px;min-height:0;border-radius:16px;}
+      .lv-mission .lv-emo{font-size:1.35rem;margin-right:6px;vertical-align:-3px;}
+      .lv-mission .lv-mt{font-size:1rem;line-height:1.2;}
+      .lv-mission .lv-ms{display:block;margin-top:3px;font-size:.8rem;line-height:1.25;}
+      .lv-chal{margin-top:9px;min-height:2.9rem;font-size:1rem;padding:.5rem .8rem;}
+      #map-body>.card:last-child{padding:12px 16px;border-radius:22px;}
+      #map-body>.card:last-child p{margin:4px 0 0;}
+      @media (min-width:760px){
+        .wrap{padding:12px 20px 18px;}
+        .home-top{grid-template-columns:1.35fr 1fr;}
+        #home-modes{grid-template-columns:repeat(3,1fr);}
+        .path-map{grid-template-columns:repeat(4,1fr);}
+        #scr-qgroups .grid{grid-template-columns:repeat(4,1fr);}
+        .stone-path{grid-template-columns:1fr 1fr;gap:10px;}
+        .lv-grid{grid-template-columns:repeat(3,1fr);}
+        #home-modes .mode-card .mt{font-size:1.18rem;}
+      }
+      @media (min-width:1000px){
+        #map-body{grid-template-columns:1fr 1fr;}
+        #map-body>.card:last-child{grid-column:1/-1;}
+      }
+      @media (max-width:759px){
+        .wrap{padding:8px 10px 14px;}
+        .quest-steps{grid-template-columns:1fr 1fr;}
+        .quest-step{font-size:.78rem;padding:4px 7px;}
+        #home-modes{grid-template-columns:1fr 1fr;}
+        #home-modes .mode-card{min-height:78px;padding:10px 12px;gap:9px;border-radius:18px;}
+        #home-modes .mode-card .memo{font-size:2rem;}
+        #home-modes .mode-card .mt{font-size:1rem;}
+        #home-modes .mode-card .md{display:none;}
+        .lv-hero{min-height:0;}
+        .path-map{grid-template-columns:1fr 1fr;}
+        .island{min-height:128px;padding:12px 8px;}
+        .island .emo{font-size:2.6rem;}
+        #scr-qgroups .grid{grid-template-columns:1fr 1fr;}
+        .lv-grid{grid-template-columns:1fr 1fr;}
+        .topbar .ttl{font-size:1.12rem;}
+      }
+
+      #card-parent{background:var(--card)!important;color:inherit;}
+      @media (min-width:760px){
+        #home-modes .mode-card{min-height:118px;}
+        .island{min-height:225px;} .island .emo{font-size:3.8rem;}
+        #scr-qgroups .tile{min-height:200px;}
+        #scr-scripts .list-row{min-height:96px;}
+      }
+      @media (min-width:760px) and (orientation:portrait){
+        #home-modes .mode-card{min-height:168px;}
+        #home-modes .mode-card .memo{font-size:2.9rem;}
+        .quest-step{font-size:.9rem;padding:7px 10px;}
+        .path-map{grid-template-columns:1fr 1fr;}
+        .island{min-height:205px;}
+        #scr-qgroups .grid{grid-template-columns:1fr 1fr;}
+        #scr-qgroups .tile{min-height:190px;}
+        .stone-path{grid-template-columns:1fr;}
+        #scr-scripts .list-row{min-height:110px;}
+      }
+      @media (max-width:759px){
+        #home-modes .mode-card{min-height:70px;}
+        .daily-card{padding:10px 12px;} .lv-hero{padding:8px 14px!important;}
+        .lv-hero .gau-svg{width:56px;}
+      }
+      @media (min-width:760px) and (max-width:999px){
+        .lv-stage{padding:9px 12px;} .lv-stage-h{margin-bottom:6px;}
+        .lv-mission{padding:7px 10px;} .lv-chal{min-height:2.85rem;margin-top:7px;}
+        #map-body{gap:8px;}
+      }
     </style>
   </head>
   <body>
@@ -787,37 +893,37 @@
           <button class="mode-card mc-bear" data-go="groups">
             <span class="memo">🧸</span>
             <span><span class="mt">Trò Chuyện Cùng Gấu</span>
-            <span class="md">40 kịch bản đóng vai • Gấu hỏi, bé trả lời</span></span>
+            <span class="md">40 kịch bản đóng vai</span></span>
           </button>
           <button class="mode-card mc-listen" data-go="qgroups">
             <span class="memo">🔊</span>
             <span><span class="mt">Nghe &amp; Nói Theo</span>
-            <span class="md">80 câu ngắn mỗi ngày • Ở nhà, ở trường, công viên</span></span>
+            <span class="md">80 câu ngắn mỗi ngày</span></span>
           </button>
           <button class="mode-card mc-touch" data-go="quiz">
             <span class="memo">👂</span>
             <span><span class="mt">Nghe &amp; Chạm</span>
-            <span class="md">Nghe tiếng Anh rồi chạm vào hình đúng</span></span>
+            <span class="md">Nghe rồi chạm hình đúng</span></span>
           </button>
           <button class="mode-card mc-sticker" data-go="stickers">
             <span class="memo">🏆</span>
             <span><span class="mt">Bộ Sưu Tập Của Bé</span>
-            <span class="md">Sao, hình dán và tủ đồ mới cho Gấu</span></span>
+            <span class="md">Sao · hình dán · tủ đồ</span></span>
           </button>
           <button class="mode-card mc-review" data-go="review">
             <span class="memo">📝</span>
             <span><span class="mt">Câu Cần Ôn Lại</span>
-            <span class="md">Câu bé nói chưa rõ + câu yêu thích ⭐ của bé</span></span>
+            <span class="md">Câu chưa rõ + yêu thích ⭐</span></span>
           </button>
           <button class="mode-card mc-album" data-go="album">
             <span class="memo">🎙️</span>
             <span><span class="mt">Album Giọng Nói</span>
-            <span class="md">Bản thu đóng vai của bé lưu theo ngày, nghe lại bất cứ lúc nào</span></span>
+            <span class="md">Nghe lại giọng của con</span></span>
           </button>
           <button class="mode-card mc-mcnhi" data-go="mc">
             <span class="memo">🎤</span>
             <span><span class="mt">MC Nhí</span>
-            <span class="md">18 bài thuyết trình &amp; MC hỏi đáp • Học từng câu, đối thoại cùng Gấu-MC rồi lên sân khấu nhận Cúp MC Nhí</span></span>
+            <span class="md">18 bài · lên sân khấu nhận Cúp</span></span>
           </button>
         </div>
         <div class="daily-card" id="btn-daily" role="button" tabindex="0" aria-label="Nhiệm vụ hôm nay">
@@ -3141,10 +3247,10 @@ function renderDaily(){
   $("daily-emo").textContent = allDone ? "🔥" : "🎯";
   $("daily-title").textContent = allDone
     ? ("Đã hoàn thành nhiệm vụ hôm nay! Chuỗi chăm chỉ: " + state.streak.count + " ngày 🔥")
-    : ("Hôm nay bé chỉ cần: 2 tình huống ngắn + 1 kịch bản đóng vai");
+    : ("2 tình huống ngắn + 1 kịch bản đóng vai");
   $("daily-sub").textContent = allDone
     ? "Giỏi lắm! Mai quay lại giữ lửa tiếp nhé. 🎉"
-    : ("Chuỗi ngày chăm chỉ hiện tại: 🔥 " + (state.streak.count || 0) + " ngày • Xong cả 3 phần được thưởng +3 ⭐ và thắp sáng ngọn lửa Streak!");
+    : ("🔥 " + (state.streak.count || 0) + " ngày chăm chỉ • xong cả 3 phần +3 ⭐");
   var steps = $("quest-steps");
   if (steps) {
     var html = "";
@@ -3156,7 +3262,6 @@ function renderDaily(){
     if (q.mcTopicId === undefined || !MC_TOPICS[q.mcTopicId]) q.mcTopicId = MC_TOPICS[dateHash(q.date) % MC_TOPICS.length].id;
     var mcT = MC_TOPICS[q.mcTopicId];
     html += '<span class="quest-step' + (q.doneMC ? " done" : "") + '">' + (q.doneMC ? "✅" : "🎤") + ' Bài thêm MC Nhí: “' + esc(mcT.t) + '” ' + mcT.emo + '</span>';
-    html += '<span class="quest-step">' + (allDone ? "🔥" : "🕯️") + ' Bấm vào thẻ này để bắt đầu phần chưa xong</span>';
     steps.innerHTML = html;
   }
   refreshStars();
